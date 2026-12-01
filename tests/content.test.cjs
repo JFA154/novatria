@@ -55,14 +55,19 @@ function problemAt(r, rule, path, re, severity) {
   return hit;
 }
 
-s.test('the inlined town is the only town: index.html holds exactly one JSON pack element, its JSON deep-equals packs/low-water.json and node tests/pack-inline.cjs --check passes; no placeholder data and no content/ or content-modern/ staging folder', async h => {
+s.test('the inlined stories are the only towns: index.html holds exactly two JSON pack elements, pack-low-water and pack-hollow, each deep-equal to its file in packs/, and node tests/pack-inline.cjs --check passes; no placeholder data and no content/ or content-modern/ staging folder', async h => {
   const html = fs.readFileSync(GAME_PATH, 'utf8');
   const pack = JSON.parse(fs.readFileSync(PACK_FILE, 'utf8'));
   // Wave 37, Creator Mode (plan decision A): the town is one inert JSON element, a copy of packs/low-water.json, where the content block of constants was.
-  assert.equal(html.split('<script type="application/json"').length - 1, 1, 'exactly one JSON element');
-  assert.equal(html.split(OPEN).length - 1, 1, 'and it is pack-low-water');
+  // Wave 41: the Hollow, the story New game plays by default, ships beside it as a second element, a copy of packs/hollow.json.
+  assert.equal(html.split('<script type="application/json"').length - 1, 2, 'exactly two JSON elements');
+  assert.equal(html.split(OPEN).length - 1, 1, 'one is pack-low-water');
   const start = html.indexOf(OPEN) + OPEN.length;
   assert.deepEqual(JSON.parse(html.slice(start, html.indexOf('</script>', start))), pack, 'the element is packs/low-water.json');
+  const OPEN_H = '<script type="application/json" id="pack-hollow">';
+  assert.equal(html.split(OPEN_H).length - 1, 1, 'the other is pack-hollow');
+  const startH = html.indexOf(OPEN_H) + OPEN_H.length;
+  assert.deepEqual(JSON.parse(html.slice(startH, html.indexOf('</script>', startH))), JSON.parse(fs.readFileSync(path.join(ROOT, 'packs', 'hollow.json'), 'utf8')), 'the element is packs/hollow.json');
   const inline = spawnSync(process.execPath, [path.join(__dirname, 'pack-inline.cjs'), '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(inline.status, 0, inline.stdout + inline.stderr);
   for (const gone of ['Tallow Ford', 'Hobb Tanner', 'Jory Pike', 'placeholder data']) assert.ok(!html.includes(gone), 'leftover: ' + gone);

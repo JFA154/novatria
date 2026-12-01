@@ -1,0 +1,3817 @@
+{
+  "packFormat": 1,
+  "meta": {
+    "id": "hollow",
+    "title": "The Hollow",
+    "author": "Novatria",
+    "version": "1.0.0",
+    "description": "A walled city at the bottom of a crater, sealed for three hundred years under falling ash, where one person from each of its seven districts is taken up the Spire every autumn. You are the first stranger to climb down in living memory.",
+    "language": "en",
+    "rating": "mature",
+    "contentWarnings": ["violence", "death", "captivity", "religious zealotry", "grief"],
+    "tags": ["fantasy", "walled city", "districts", "rebellion", "rare magic"],
+    "lints": [],
+    "notes": "The default story. Money is copper chits, written after the number (\"12 chits\"). The law is the Wardens under Captain Ivo Sarn at the Warden Hall, with the High Warden above him. Each district is walled off from the next and a Warden gate stands on every crossing: crossing needs a pass, a bribe, a forged seal or a tunnel. Magic (ashcraft) is rare, licensed by the Spire, costs the body and draws the Wardens. The lot is drawn on day 8, the water is halved on day 14 and the Tithed go up the Old Stair on day 20.",
+    "storyText": "The Hollow is a city at the bottom of a crater, a mile across and a thousand feet deep, walled in by black cliffs and roofed by a sky that is always grey. Ash falls on it, fine as flour, every day of the year. About six thousand people live there in seven districts, each walled off from the next, each with its own work: the pickers of the Scree at the foot of the cliff, the miners of the Delvings, the pump-keepers of the Cisterns on the Black Mere, the smiths and glassblowers of the Kilns, the lamp-makers and the licensed ashwrights of the Lanterns, the farmers of the Terraces, and the Wardens of the Spire in the middle of it all, under a violet star that never sets.\n\nThe Covenant of the Sealing says the founders fled down here three hundred years ago from the Thorn Kings, that the Ashfall burned the world above to nothing, and that the ward on top of the Spire is all that keeps the Hollow hidden. To keep the ward lit, the Spire takes one person from each district every autumn, drawn by lot at the Tithing Court, and the Tithed walk up the Old Stair and are never seen again. They are said to serve. Nobody has ever been told what.\n\nNone of it is true. The Thorn Kings fell two hundred years ago. The Tithed are not serving: they are asleep in the Ward Chamber at the top of the Spire, ring on ring of them, and the ash that falls on the Hollow rises off their dreaming. The ward does not hide the Hollow from anyone. It keeps the Wardens in power, and High Warden Cassian Rhee has read the founders' own journal and knows it.\n\nThen you climb down the wall.\n\nYou are an outsider, the first in living memory: proof walking that the world above is still there. The Wardens want you found and gone before anyone believes what you are. The Undertow, the miners and smiths who mean to break the Spire open on Tithing night, want you as their banner. The Tunnel Kin, who own every crossing under the city, want to know how you got in. The Ashen Choir, who sing that the ash is holy, want to give you to the Spire. This year's lot is drawn on day eight, and the Tithed go up the Stair on day twenty.\n\nEvery district is open to you, and every crossing between them is a Warden gate. Ashcraft is real and rare, and it costs. The ending is whatever you leave behind."
+  },
+  "setting": {
+    "era": "fantasy",
+    "blurb": "A walled city of seven districts at the bottom of an ash-grey crater, sealed from the world for three hundred years, in the autumn of the Tithing.",
+    "vocabulary": {
+      "police": ["Warden", "Wardens", "the grey", "sergeant", "captain"],
+      "essentials": ["a bowl of soup", "water ration", "lamp oil", "a pass", "a cot"],
+      "teen": ["picker", "youngster", "kid"],
+      "lodging": ["cot", "bunk", "pallet", "room"]
+    },
+    "phaseLabels": {
+      "morning": "First bell",
+      "afternoon": "High grey",
+      "evening": "Lamplighting",
+      "night": "The dark"
+    },
+    "locale": {
+      "nameAllow": [
+        "Warden",
+        "Wardens",
+        "Tithe",
+        "Tithed",
+        "Tithing",
+        "Tithings",
+        "Covenant",
+        "Sealing",
+        "Ashfall",
+        "Thorn",
+        "Kings",
+        "King",
+        "Kin",
+        "Choir",
+        "Ashwright",
+        "Ashwrights",
+        "Captain",
+        "Sergeant",
+        "Sister",
+        "Mother",
+        "Magister",
+        "Cantor",
+        "Guildmaster",
+        "Reeve",
+        "Rising",
+        "Marcher",
+        "Marchers"
+      ],
+      "brandPhrases": [
+        "High Warden",
+        "Thorn Kings",
+        "Old Stair",
+        "Shaft Six",
+        "Grey Eye",
+        "Ring road",
+        "Warden gate",
+        "Warden gates",
+        "Ward Chamber"
+      ],
+      "givenNames": [
+        "Ottilie",
+        "Bran",
+        "Wren",
+        "Dace",
+        "Harrow",
+        "Silas",
+        "Orla",
+        "Jory",
+        "Moth",
+        "Tobiah",
+        "Lisbet",
+        "Dorrit",
+        "Fenn",
+        "Ilse",
+        "Bastian",
+        "Tamar",
+        "Ewan",
+        "Aurelian",
+        "Ysolde",
+        "Agathe",
+        "Pell",
+        "Nika",
+        "Odalys",
+        "Aldous",
+        "Maren",
+        "Gideon",
+        "Cassian",
+        "Ivo",
+        "Petra",
+        "Odo",
+        "Ilsabet",
+        "Kit",
+        "Bram",
+        "Tam",
+        "Isaura",
+        "Ilsa",
+        "Brenna"
+      ]
+    }
+  },
+  "world": {
+    "name": "The Hollow",
+    "setting": "The Hollow is a walled city of about six thousand people at the bottom of a crater a mile across and a thousand feet deep, sealed from the world for three hundred years. Ash falls on it every day out of a grey sky. It is split into seven districts, each walled off from the next with a Warden gate on every crossing: the Scree of the pickers at the foot of the cliff, the Delvings of the miners, the Cisterns on the Black Mere, the Kilns of the smiths and glassblowers, the Lanterns of the lamp-makers and the licensed Ashwrights, the Terraces of grain and the Ashen Choir, and the Spire of the Wardens in the middle of it all, under a violet star that never sets. Every autumn the Spire takes one person from each district, drawn by lot, and the Tithed go up the Old Stair and are never seen again. The Covenant says the world above burned in the Ashfall and that nothing up there survived. Ashcraft is real, rare and licensed, and the unlicensed hang. Business is done face to face, at the Kettle, the Undercroft, the Cinder and the Night Market, because every gate has a Warden and every tavern has an ear.",
+    "currency": {
+      "symbol": "chits",
+      "name": "copper chits",
+      "before": false,
+      "words": ["chit", "chits", "copper chit", "copper chits"]
+    },
+    "startLocationIds": { "gate": "loc_rockfall", "docks": "loc_sump" },
+    "romance": [
+      {
+        "npcId": "npc_lisbet",
+        "sparkRate": 0.9,
+        "opensAt": { "knows": 15 },
+        "difficulty": "normal"
+      },
+      { "npcId": "npc_nika", "sparkRate": 1.2, "opensAt": { "knows": 10 }, "difficulty": "easy" },
+      {
+        "npcId": "npc_bastian",
+        "sparkRate": 1,
+        "opensAt": { "knows": 10 },
+        "difficulty": "normal"
+      },
+      { "npcId": "npc_moth", "sparkRate": 0.8, "opensAt": { "knows": 20 }, "difficulty": "hard" }
+    ],
+    "policeHead": "npc_ivo",
+    "ties": [
+      {
+        "from": "npc_ilse",
+        "to": "npc_ivo",
+        "kind": "enemy",
+        "w": -60,
+        "t": -60,
+        "why": "His Wardens took her husband to the cells and he never came out."
+      },
+      {
+        "from": "npc_ivo",
+        "to": "npc_ilse",
+        "kind": "enemy",
+        "w": -20,
+        "t": -50,
+        "why": "He knows she is arming the Undertow and cannot prove it."
+      },
+      {
+        "from": "npc_harrow",
+        "to": "npc_orla",
+        "w": 20,
+        "t": -20,
+        "why": "They grew up two doors apart; he knows she keeps the roll and hates her for it, a little."
+      },
+      {
+        "from": "npc_bastian",
+        "to": "npc_jory",
+        "kind": "lover",
+        "w": 40,
+        "t": 30,
+        "why": "He has been sweet on Jory since the spring."
+      },
+      {
+        "from": "npc_ysolde",
+        "to": "npc_sallow",
+        "kind": "other",
+        "w": 10,
+        "t": -40,
+        "why": "She took his licence and still reads his old notes."
+      },
+      {
+        "from": "npc_sallow",
+        "to": "npc_ysolde",
+        "kind": "enemy",
+        "w": -50,
+        "t": -50,
+        "why": "She took his licence and let the Wardens break his hands."
+      },
+      {
+        "from": "npc_aldous",
+        "to": "npc_cassian",
+        "kind": "other",
+        "w": 30,
+        "t": 20,
+        "why": "The High Warden listens to him, which nobody else in the Spire does."
+      },
+      {
+        "from": "npc_silas",
+        "to": "npc_petra",
+        "kind": "payer",
+        "w": 0,
+        "t": 20,
+        "why": "He pays her to look away at the Delvings gate."
+      },
+      {
+        "from": "npc_maren",
+        "to": "npc_aldous",
+        "kind": "other",
+        "w": 30,
+        "t": 10,
+        "why": "He told her her daughter was taken somewhere holy, and she wants it to be true."
+      }
+    ],
+    "secretTies": [
+      {
+        "secretOf": "npc_ewan",
+        "learnedBy": "npc_ilse",
+        "ties": [{ "from": "npc_ilse", "to": "npc_ewan", "w": -50, "t": -80 }],
+        "why": "the Cinder's back room"
+      },
+      {
+        "secretOf": "npc_ivo",
+        "learnedBy": "npc_jory",
+        "ties": [{ "from": "npc_jory", "to": "npc_ivo", "w": -40, "t": -60 }],
+        "why": "the name in the urn"
+      },
+      {
+        "secretOf": "npc_orla",
+        "learnedBy": "npc_harrow",
+        "ties": [{ "from": "npc_harrow", "to": "npc_orla", "w": -30, "t": -50 }],
+        "why": "the tiles she writes"
+      }
+    ],
+    "year": 302,
+    "calendar": { "season": "autumn", "startDate": "0302-10-08" },
+    "history": "The founders came down the crater wall three hundred years ago, fleeing the Thorn Kings, and Ilsabet Varr wrote the Covenant of the Sealing in the first winter: nobody climbs the wall, nobody digs toward it, and every autumn each district gives one of its own to the Spire to keep the ward lit. The seven districts were walled off from one another in the fortieth year, after riots in the Lanterns, and the Warden gates have stood on every crossing since. The Old Stair was cut up the cliff in the founders' time and has been forbidden for as long as anyone has been counting. The licences came in the year 211: since then only the Ashwrights of the Lanterns may work ashcraft, and the rest hang. The Delvings rose once, in 274, over Shaft Six, and the Wardens put it down in a night. There have been three hundred and one Tithings. Every district keeps its own board of names.",
+    "recent": [
+      {
+        "when": "Last autumn",
+        "what": "The three hundred and first Tithing took seven, among them Kit Ashby, fifteen, from the Scree."
+      },
+      {
+        "when": "Midwinter",
+        "what": "Shaft Nine fell in at the Pithead, Harrow Pike said, and he sealed it with his own crew."
+      },
+      {
+        "when": "Spring",
+        "what": "The Black Mere began to drop, a little every week, and the Wardens forbade the Cisterns to talk about it."
+      },
+      {
+        "when": "Summer",
+        "what": "The Wardens searched the Great Forge for weapons after a fight at the Cinder, and found nothing."
+      },
+      {
+        "when": "Three days ago",
+        "what": "A rope end was seen hanging from the cliff above the Rockfall, twenty feet up, where no rope had been."
+      }
+    ],
+    "offstage": [
+      {
+        "name": "Kit Ashby",
+        "about": "Wren Ashby's brother, Tithed from the Scree last autumn at fifteen."
+      },
+      {
+        "name": "Bram Gall",
+        "about": "Ottilie Gall's son, Tithed from the Scree thirty years ago at seventeen."
+      },
+      {
+        "name": "Tam Sarn",
+        "about": "Captain Ivo Sarn's son, sixteen, whose name was struck from this year's lot."
+      },
+      {
+        "name": "Isaura Vey",
+        "about": "Sister Vey's daughter, Tithed from the Lanterns twenty years ago."
+      },
+      {
+        "name": "Ilsa Coyle",
+        "about": "Maren Coyle's daughter, Tithed from the Terraces three years ago."
+      },
+      {
+        "name": "Brenna Fell",
+        "about": "Odo Fell's sister, Tithed from the Terraces two years ago."
+      }
+    ],
+    "map": {
+      "width": 400,
+      "height": 350,
+      "roads": [],
+      "labels": [],
+      "subtitle": "and its seven districts, under the ash",
+      "scale": { "units": 40, "text": "a quarter mile" },
+      "areas": [
+        {
+          "name": "The Lanterns",
+          "kind": "district",
+          "d": "M96.1,71.1 L103.7,64.0 L111.7,57.5 L120.2,51.5 L129.2,46.2 L138.4,41.5 L148.0,37.5 L157.8,34.2 L167.9,31.6 L178.1,29.6 L188.4,28.5 L198.8,28.0 L209.2,28.3 L219.5,29.3 L229.7,31.0 L239.8,33.5 L249.7,36.7 L259.3,40.5 L268.7,45.0 L277.7,50.2 L286.3,56.0 L294.5,62.4 L237.3,130.6 L234.1,128.0 L230.7,125.8 L227.1,123.7 L223.4,121.9 L219.6,120.4 L215.7,119.2 L211.7,118.2 L207.7,117.5 L203.6,117.1 L199.5,117.0 L195.4,117.2 L191.4,117.6 L187.3,118.4 L183.4,119.4 L179.5,120.7 L175.7,122.3 L172.0,124.2 L168.5,126.3 L165.2,128.6 L162.0,131.2 L159.0,134.0 Z",
+          "note": "Light is a trade here: lamplighters, glassblown lanterns, and the licensed Ashwrights who work ash for the Spire.",
+          "label": {
+            "x": 131,
+            "y": 57.5,
+            "path": "M113.8,64.7 L119.7,60.3 L125.8,56.3 L132.1,52.6 L138.6,49.2 L145.3,46.1 L152.1,43.4 L159.1,41.1 L166.1,39.2 L173.3,37.6 L180.5,36.4 L187.8,35.5 L195.1,35.1 L202.4,35.0 L209.8,35.3 L217.1,36.0 L224.3,37.1 L231.5,38.6 L238.6,40.4 L245.6,42.6 L252.4,45.2 L259.2,48.1 L265.7,51.4 L272.1,55.0 L278.3,58.9"
+          }
+        },
+        {
+          "name": "The Kilns",
+          "kind": "district",
+          "d": "M294.5,62.4 L302.1,69.3 L309.2,76.6 L315.8,84.5 L321.9,92.8 L327.3,101.5 L332.1,110.6 L336.3,119.9 L339.8,129.6 L342.6,139.4 L344.8,149.5 L346.2,159.6 L346.9,169.9 L346.9,180.1 L346.2,190.4 L344.8,200.5 L342.6,210.6 L339.8,220.4 L255.2,192.9 L256.3,189.0 L257.1,185.1 L257.7,181.1 L258.0,177.0 L258.0,173.0 L257.7,168.9 L257.1,164.9 L256.3,161.0 L255.2,157.1 L253.8,153.3 L252.1,149.6 L250.2,146.0 L248.1,142.6 L245.7,139.3 L243.1,136.2 L240.3,133.3 L237.3,130.6 Z",
+          "note": "Forges and glassworks, smoke and heat. The Kilns make every tool, blade and pane in the Hollow, and are proud of it.",
+          "label": {
+            "x": 320.8,
+            "y": 157.2,
+            "path": "M297.3,74.3 L302.5,79.6 L307.4,85.2 L312.0,91.1 L316.4,97.1 L320.3,103.4 L324.0,110.0 L327.3,116.7 L330.2,123.5 L332.7,130.5 L334.9,137.6 L336.7,144.9 L338.1,152.2 L339.2,159.6 L339.8,167.0 L340.0,174.5 L339.8,181.9 L339.3,189.4 L338.3,196.8 L336.9,204.1"
+          }
+        },
+        {
+          "name": "The Cisterns",
+          "kind": "district",
+          "d": "M339.8,220.4 L336.3,230.1 L332.1,239.4 L327.3,248.5 L321.9,257.2 L315.8,265.5 L309.2,273.4 L302.1,280.7 L294.5,287.6 L286.4,293.9 L277.9,299.7 L269.0,304.8 L259.8,309.3 L250.3,313.1 L240.5,316.3 L230.6,318.8 L212.1,231.7 L216.0,230.8 L219.8,229.5 L223.6,228.0 L227.2,226.2 L230.7,224.2 L234.1,221.9 L237.3,219.4 L240.3,216.7 L243.1,213.8 L245.7,210.7 L248.1,207.4 L250.2,204.0 L252.1,200.4 L253.8,196.7 L255.2,192.9 Z",
+          "note": "Rain catchment, the crater lake and the deep pumps. Whoever holds the water holds the Hollow.",
+          "label": {
+            "x": 248.2,
+            "y": 273.9,
+            "path": "M327.9,231.9 L324.6,238.8 L320.9,245.5 L316.9,252.0 L312.5,258.3 L307.8,264.3 L302.8,270.0 L297.5,275.5 L291.8,280.7 L286.0,285.5 L279.8,290.0 L273.4,294.2 L266.8,298.0 L260.0,301.5 L253.0,304.6 L245.9,307.3 L238.6,309.6"
+          }
+        },
+        {
+          "name": "The Delvings",
+          "kind": "district",
+          "d": "M230.6,318.8 L220.5,320.6 L210.3,321.6 L200.0,322.0 L189.7,321.6 L179.5,320.6 L169.4,318.8 L159.5,316.3 L149.7,313.1 L140.2,309.3 L131.0,304.8 L122.1,299.7 L169.3,224.2 L172.8,226.2 L176.4,228.0 L180.2,229.5 L184.0,230.8 L187.9,231.7 L191.9,232.4 L196.0,232.9 L200.0,233.0 L204.0,232.9 L208.1,232.4 L212.1,231.7 Z",
+          "note": "Mines on the lowest ground: the poorest district, and the one the Tithing takes from most.",
+          "label": {
+            "x": 238.3,
+            "y": 314.9,
+            "path": "M227.6,316.8 L220.1,318.1 L212.6,319.0 L205.0,319.4 L197.5,319.5 L189.9,319.1 L182.4,318.4 L174.9,317.3 L167.5,315.8 L160.2,313.9 L153.0,311.6 L145.9,309.0 L138.9,306.0 L132.2,302.6 L125.6,298.9"
+          }
+        },
+        {
+          "name": "The Scree",
+          "kind": "district",
+          "d": "M122.1,299.7 L113.8,294.1 L105.9,288.0 L98.5,281.3 L91.5,274.2 L85.0,266.6 L79.1,258.6 L73.7,250.2 L68.9,241.5 L64.7,232.4 L61.1,223.1 L58.2,213.6 L55.9,203.9 L54.2,194.0 L53.3,184.1 L53.0,174.1 L53.4,164.2 L54.5,154.3 L56.2,144.4 L110.0,155.9 L108.9,162.0 L108.2,168.2 L108.0,174.5 L108.2,180.7 L108.8,186.9 L109.8,193.1 L111.2,199.2 L113.1,205.1 L115.3,210.9 L117.9,216.6 L121.0,222.1 L124.3,227.3 L128.1,232.3 L132.1,237.1 L136.5,241.5 L141.1,245.7 L146.1,249.5 L151.2,253.0 Z",
+          "note": "Rubble-pickers and exiles at the foot of the crater wall. No gate post and no law: the one place a stranger can stand without papers.",
+          "label": {
+            "x": 62.1,
+            "y": 199.3,
+            "path": "M110.0,282.2 L104.3,277.2 L98.9,271.9 L93.8,266.2 L89.0,260.3 L84.5,254.2 L80.4,247.8 L76.6,241.2 L73.2,234.4 L70.2,227.4 L67.5,220.3 L65.3,213.1 L63.4,205.7 L61.9,198.2 L60.9,190.7 L60.2,183.1 L60.0,175.5 L60.2,167.9 L60.8,160.4"
+          }
+        },
+        {
+          "name": "The Terraces",
+          "kind": "district",
+          "d": "M56.2,144.4 L58.8,134.2 L62.1,124.1 L66.1,114.3 L70.8,104.9 L76.2,95.7 L82.2,87.0 L88.8,78.8 L96.1,71.1 L159.0,134.0 L156.3,136.9 L153.7,140.0 L151.4,143.3 L149.3,146.7 L147.5,150.3 L145.9,154.0 L144.6,157.8 L143.6,161.6 L142.8,165.6 L142.3,169.6 L142.0,173.6 L142.1,177.6 L142.4,181.6 L143.0,185.5 L143.8,189.4 L145.0,193.3 L146.4,197.1 L148.0,200.7 L149.9,204.2 L152.0,207.6 L154.4,210.9 L157.0,213.9 L159.8,216.8 L162.8,219.5 L165.9,221.9 L169.3,224.2 L151.2,253.0 L146.1,249.5 L141.1,245.7 L136.5,241.5 L132.1,237.1 L128.1,232.3 L124.3,227.3 L121.0,222.1 L117.9,216.6 L115.3,210.9 L113.1,205.1 L111.2,199.2 L109.8,193.1 L108.8,186.9 L108.2,180.7 L108.0,174.5 L108.2,168.2 L108.9,162.0 L110.0,155.9 Z",
+          "note": "Grey wheat and mushroom beds under lamps, on stepped ground. The Terraces feed everyone, and are hungry.",
+          "label": {
+            "x": 87.3,
+            "y": 98.9,
+            "path": "M59.4,155.2 L60.6,147.7 L62.3,140.2 L64.4,132.9 L66.8,125.7 L69.7,118.6 L72.9,111.6 L76.5,104.9 L80.5,98.4 L84.8,92.0 L89.4,86.0 L94.3,80.1 L99.6,74.6"
+          }
+        },
+        {
+          "name": "The Spire",
+          "kind": "district",
+          "d": "M257.0,175.0 L256.8,180.0 L256.1,184.9 L255.1,189.8 L253.6,194.5 L251.7,199.1 L249.4,203.5 L246.7,207.7 L243.7,211.6 L240.3,215.3 L236.6,218.7 L232.7,221.7 L228.5,224.4 L224.1,226.7 L219.5,228.6 L214.8,230.1 L209.9,231.1 L205.0,231.8 L200.0,232.0 L195.0,231.8 L190.1,231.1 L185.2,230.1 L180.5,228.6 L175.9,226.7 L171.5,224.4 L167.3,221.7 L163.4,218.7 L159.7,215.3 L156.3,211.6 L153.3,207.7 L150.6,203.5 L148.3,199.1 L146.4,194.5 L144.9,189.8 L143.9,184.9 L143.2,180.0 L143.0,175.0 L143.2,170.0 L143.9,165.1 L144.9,160.2 L146.4,155.5 L148.3,150.9 L150.6,146.5 L153.3,142.3 L156.3,138.4 L159.7,134.7 L163.4,131.3 L167.3,128.3 L171.5,125.6 L175.9,123.3 L180.5,121.4 L185.2,119.9 L190.1,118.9 L195.0,118.2 L200.0,118.0 L205.0,118.2 L209.9,118.9 L214.8,119.9 L219.5,121.4 L224.1,123.3 L228.5,125.6 L232.7,128.3 L236.6,131.3 L240.3,134.7 L243.7,138.4 L246.7,142.3 L249.4,146.5 L251.7,150.9 L253.6,155.5 L255.1,160.2 L256.1,165.1 L256.8,170.0 Z",
+          "note": "The Wardens' tower behind its own wall, and the Tithing Court at its one gate. No one from the districts goes up the Stair.",
+          "label": { "x": 200, "y": 209 }
+        },
+        {
+          "kind": "paved",
+          "d": "M254.0,175.0 L253.8,179.7 L253.2,184.4 L252.2,189.0 L250.7,193.5 L248.9,197.8 L246.8,202.0 L244.2,206.0 L241.4,209.7 L238.2,213.2 L234.7,216.4 L231.0,219.2 L227.0,221.8 L222.8,223.9 L218.5,225.7 L214.0,227.2 L209.4,228.2 L204.7,228.8 L200.0,229.0 L195.3,228.8 L190.6,228.2 L186.0,227.2 L181.5,225.7 L177.2,223.9 L173.0,221.8 L169.0,219.2 L165.3,216.4 L161.8,213.2 L158.6,209.7 L155.8,206.0 L153.2,202.0 L151.1,197.8 L149.3,193.5 L147.8,189.0 L146.8,184.4 L146.2,179.7 L146.0,175.0 L146.2,170.3 L146.8,165.6 L147.8,161.0 L149.3,156.5 L151.1,152.2 L153.2,148.0 L155.8,144.0 L158.6,140.3 L161.8,136.8 L165.3,133.6 L169.0,130.8 L173.0,128.2 L177.2,126.1 L181.5,124.3 L186.0,122.8 L190.6,121.8 L195.3,121.2 L200.0,121.0 L204.7,121.2 L209.4,121.8 L214.0,122.8 L218.5,124.3 L222.8,126.1 L227.0,128.2 L231.0,130.8 L234.7,133.6 L238.2,136.8 L241.4,140.3 L244.2,144.0 L246.8,148.0 L248.9,152.2 L250.7,156.5 L252.2,161.0 L253.2,165.6 L253.8,170.3 Z"
+        },
+        {
+          "kind": "rock",
+          "d": "M373.0,175.0 L372.3,190.1 L370.4,205.0 L367.1,219.8 L362.6,234.2 L356.8,248.1 L349.8,261.5 L341.7,274.2 L332.5,286.2 L322.3,297.3 L311.2,307.5 L299.2,316.7 L286.5,324.8 L273.1,331.8 L259.2,337.6 L244.8,342.1 L230.0,345.4 L215.1,347.3 L200.0,348.0 L184.9,347.3 L170.0,345.4 L155.2,342.1 L140.8,337.6 L126.9,331.8 L113.5,324.8 L100.8,316.7 L88.8,307.5 L77.7,297.3 L67.5,286.2 L58.3,274.2 L50.2,261.5 L43.2,248.1 L37.4,234.2 L32.9,219.8 L29.6,205.0 L27.7,190.1 L27.0,175.0 L27.7,159.9 L29.6,145.0 L32.9,130.2 L37.4,115.8 L43.2,101.9 L50.2,88.5 L58.3,75.8 L67.5,63.8 L77.7,52.7 L88.8,42.5 L100.8,33.3 L113.5,25.2 L126.9,18.2 L140.8,12.4 L155.2,7.9 L170.0,4.6 L184.9,2.7 L200.0,2.0 L215.1,2.7 L230.0,4.6 L244.8,7.9 L259.2,12.4 L273.1,18.2 L286.5,25.2 L299.2,33.3 L311.2,42.5 L322.3,52.7 L332.5,63.8 L341.7,75.8 L349.8,88.5 L356.8,101.9 L362.6,115.8 L367.1,130.2 L370.4,145.0 L372.3,159.9 Z M349.0,175.0 L348.4,162.0 L346.7,149.1 L343.9,136.4 L340.0,124.0 L335.0,112.0 L329.0,100.5 L322.1,89.5 L314.1,79.2 L305.4,69.6 L295.8,60.9 L285.5,52.9 L274.5,46.0 L263.0,40.0 L251.0,35.0 L238.6,31.1 L225.9,28.3 L213.0,26.6 L200.0,26.0 L187.0,26.6 L174.1,28.3 L161.4,31.1 L149.0,35.0 L137.0,40.0 L125.5,46.0 L114.5,52.9 L104.2,60.9 L94.6,69.6 L85.9,79.2 L77.9,89.5 L71.0,100.5 L65.0,112.0 L60.0,124.0 L56.1,136.4 L53.3,149.1 L51.6,162.0 L51.0,175.0 L51.6,188.0 L53.3,200.9 L56.1,213.6 L60.0,226.0 L65.0,238.0 L71.0,249.5 L77.9,260.5 L85.9,270.8 L94.6,280.4 L104.2,289.1 L114.5,297.1 L125.5,304.0 L137.0,310.0 L149.0,315.0 L161.4,318.9 L174.1,321.7 L187.0,323.4 L200.0,324.0 L213.0,323.4 L225.9,321.7 L238.6,318.9 L251.0,315.0 L263.0,310.0 L274.5,304.0 L285.5,297.1 L295.8,289.1 L305.4,280.4 L314.1,270.8 L322.1,260.5 L329.0,249.5 L335.0,238.0 L340.0,226.0 L343.9,213.6 L346.7,200.9 L348.4,188.0 Z"
+        },
+        {
+          "name": "the crater wall",
+          "kind": "cliff",
+          "d": "M349.0,175.0 L348.4,188.0 L346.7,200.9 L343.9,213.6 L340.0,226.0 L335.0,238.0 L329.0,249.5 L322.1,260.5 L314.1,270.8 L305.4,280.4 L295.8,289.1 L285.5,297.1 L274.5,304.0 L263.0,310.0 L251.0,315.0 L238.6,318.9 L225.9,321.7 L213.0,323.4 L200.0,324.0 L187.0,323.4 L174.1,321.7 L161.4,318.9 L149.0,315.0 L137.0,310.0 L125.5,304.0 L114.5,297.1 L104.2,289.1 L94.6,280.4 L85.9,270.8 L77.9,260.5 L71.0,249.5 L65.0,238.0 L60.0,226.0 L56.1,213.6 L53.3,200.9 L51.6,188.0 L51.0,175.0 L51.6,162.0 L53.3,149.1 L56.1,136.4 L60.0,124.0 L65.0,112.0 L71.0,100.5 L77.9,89.5 L85.9,79.2 L94.6,69.6 L104.2,60.9 L114.5,52.9 L125.5,46.0 L137.0,40.0 L149.0,35.0 L161.4,31.1 L174.1,28.3 L187.0,26.6 L200.0,26.0 L213.0,26.6 L225.9,28.3 L238.6,31.1 L251.0,35.0 L263.0,40.0 L274.5,46.0 L285.5,52.9 L295.8,60.9 L305.4,69.6 L314.1,79.2 L322.1,89.5 L329.0,100.5 L335.0,112.0 L340.0,124.0 L343.9,136.4 L346.7,149.1 L348.4,162.0 L349.0,175.0"
+        },
+        {
+          "kind": "cliff",
+          "d": "M373.0,175.0 L372.3,190.1 L370.4,205.0 L367.1,219.8 L362.6,234.2 L356.8,248.1 L349.8,261.5 L341.7,274.2 L332.5,286.2 L322.3,297.3 L311.2,307.5 L299.2,316.7 L286.5,324.8 L273.1,331.8 L259.2,337.6 L244.8,342.1 L230.0,345.4 L215.1,347.3 L200.0,348.0 L184.9,347.3 L170.0,345.4 L155.2,342.1 L140.8,337.6 L126.9,331.8 L113.5,324.8 L100.8,316.7 L88.8,307.5 L77.7,297.3 L67.5,286.2 L58.3,274.2 L50.2,261.5 L43.2,248.1 L37.4,234.2 L32.9,219.8 L29.6,205.0 L27.7,190.1 L27.0,175.0 L27.7,159.9 L29.6,145.0 L32.9,130.2 L37.4,115.8 L43.2,101.9 L50.2,88.5 L58.3,75.8 L67.5,63.8 L77.7,52.7 L88.8,42.5 L100.8,33.3 L113.5,25.2 L126.9,18.2 L140.8,12.4 L155.2,7.9 L170.0,4.6 L184.9,2.7 L200.0,2.0 L215.1,2.7 L230.0,4.6 L244.8,7.9 L259.2,12.4 L273.1,18.2 L286.5,25.2 L299.2,33.3 L311.2,42.5 L322.3,52.7 L332.5,63.8 L341.7,75.8 L349.8,88.5 L356.8,101.9 L362.6,115.8 L367.1,130.2 L370.4,145.0 L372.3,159.9 L373.0,175.0"
+        },
+        {
+          "name": "the Ashfall",
+          "kind": "ash",
+          "d": "M-260,-200 L660,-200 L660,560 L-260,560 Z M376.0,175.0 L375.3,159.7 L373.3,144.4 L370.0,129.4 L365.4,114.8 L359.5,100.6 L352.4,87.0 L344.2,74.1 L334.8,61.9 L324.5,50.5 L313.1,40.2 L300.9,30.8 L288.0,22.6 L274.4,15.5 L260.2,9.6 L245.6,5.0 L230.6,1.7 L215.3,-0.3 L200.0,-1.0 L184.7,-0.3 L169.4,1.7 L154.4,5.0 L139.8,9.6 L125.6,15.5 L112.0,22.6 L99.1,30.8 L86.9,40.2 L75.5,50.5 L65.2,61.9 L55.8,74.1 L47.6,87.0 L40.5,100.6 L34.6,114.8 L30.0,129.4 L26.7,144.4 L24.7,159.7 L24.0,175.0 L24.7,190.3 L26.7,205.6 L30.0,220.6 L34.6,235.2 L40.5,249.4 L47.6,263.0 L55.8,275.9 L65.2,288.1 L75.5,299.5 L86.9,309.8 L99.1,319.2 L112.0,327.4 L125.6,334.5 L139.8,340.4 L154.4,345.0 L169.4,348.3 L184.7,350.3 L200.0,351.0 L215.3,350.3 L230.6,348.3 L245.6,345.0 L260.2,340.4 L274.4,334.5 L288.0,327.4 L300.9,319.2 L313.1,309.8 L324.5,299.5 L334.8,288.1 L344.2,275.9 L352.4,263.0 L359.5,249.4 L365.4,235.2 L370.0,220.6 L373.3,205.6 L375.3,190.3 Z",
+          "label": { "x": 368, "y": 22 }
+        },
+        { "kind": "deadwood", "d": "M0,0 L120,0 C90,8 60,20 44,44 C30,62 20,80 0,96 Z" },
+        {
+          "kind": "deadwood",
+          "d": "M400,250 L400,350 L292,350 C320,338 350,316 368,290 C378,276 386,262 400,250 Z"
+        },
+        {
+          "kind": "rock",
+          "d": "M117.5,294.3 L110.7,287.8 L102.0,282.4 L92.1,275.7 L85.0,267.6 L78.8,257.5 L74.8,252.3 L68.2,240.2 L66.2,234.2 L62.3,221.7 L61.2,209.9 L58.3,200.8 L53.1,189.6 L53.1,182.7 L52.5,170.9 L55.5,159.5 L56.4,147.4 L95.4,155.4 L97.4,164.0 L95.1,172.2 L95.9,178.3 L98.2,187.8 L96.5,194.6 L99.5,203.4 L102.7,207.5 L106.7,213.7 L107.0,223.7 L109.4,228.9 L112.9,236.0 L121.1,241.6 L126.6,245.9 L131.1,252.5 L136.2,256.6 L143.5,263.4 Z"
+        },
+        {
+          "name": "the Black Mere",
+          "kind": "water",
+          "d": "M312.5,250.8 L312.7,252.8 L312.4,254.8 L311.8,256.8 L310.7,258.8 L309.3,260.8 L307.5,262.7 L305.4,264.5 L302.9,266.1 L300.2,267.6 L297.3,268.8 L294.3,269.9 L291.1,270.7 L287.9,271.2 L284.7,271.5 L281.5,271.5 L278.5,271.3 L275.6,270.8 L272.9,270.1 L270.5,269.1 L268.4,267.8 L266.6,266.4 L265.2,264.8 L264.2,263.1 L263.5,261.2 L263.3,259.2 L263.6,257.2 L264.2,255.2 L265.3,253.2 L266.7,251.2 L268.5,249.3 L270.6,247.5 L273.1,245.9 L275.8,244.4 L278.7,243.2 L281.7,242.1 L284.9,241.3 L288.1,240.8 L291.3,240.5 L294.5,240.5 L297.5,240.7 L300.4,241.2 L303.1,241.9 L305.5,242.9 L307.6,244.2 L309.4,245.6 L310.8,247.2 L311.8,248.9 Z",
+          "label": { "x": 289, "y": 260 }
+        },
+        {
+          "name": "grey wheat",
+          "kind": "fields",
+          "d": "M114.6,144.3 L116.8,140.1 L119.5,134.2 L119.8,132.4 L123.0,126.5 L127.8,123.3 L130.1,119.5 L132.5,115.0 L135.7,113.6 L99.4,78.4 L94.8,81.9 L90.5,89.1 L84.7,93.3 L82.4,100.7 L78.3,108.2 L74.8,114.9 L70.8,121.2 L68.2,128.4 Z",
+          "label": { "x": 98.9, "y": 106.8 }
+        },
+        {
+          "kind": "fields",
+          "d": "M154.9,117.1 L158.4,115.0 L160.5,113.6 L166.4,112.9 L169.2,109.5 L172.0,108.0 L152.9,65.2 L147.4,70.2 L143.8,72.7 L138.4,74.0 L131.7,78.7 L128.1,83.1 Z"
+        },
+        {
+          "kind": "woods",
+          "d": "M144.9,207.6 L143.2,204.2 L141.3,200.0 L138.0,194.7 L139.0,190.9 L138.0,185.2 L136.3,181.1 L114.6,184.2 L114.1,189.2 L116.1,196.8 L118.8,200.8 L121.0,206.3 L123.0,211.8 L124.3,218.9 Z"
+        },
+        {
+          "kind": "deadwood",
+          "d": "M-150,-40 C-110,-60 -70,-50 -60,-10 C-50,30 -90,60 -130,40 C-160,20 -170,-20 -150,-40 Z"
+        },
+        {
+          "kind": "deadwood",
+          "d": "M-140,170 C-100,150 -60,170 -56,210 C-52,250 -100,270 -136,250 C-170,230 -176,190 -140,170 Z"
+        },
+        {
+          "kind": "deadwood",
+          "d": "M470,10 C510,-10 560,0 566,40 C572,80 530,100 494,86 C460,72 446,30 470,10 Z"
+        },
+        {
+          "kind": "deadwood",
+          "d": "M460,220 C500,200 550,214 556,256 C562,298 516,316 480,300 C446,284 436,240 460,220 Z"
+        }
+      ],
+      "ways": [
+        {
+          "kind": "road",
+          "name": "the Ring",
+          "d": "M272.0,175.0 L271.7,181.3 L270.9,187.5 L269.5,193.6 L267.7,199.6 L265.3,205.4 L262.4,211.0 L259.0,216.3 L255.2,221.3 L250.9,225.9 L246.3,230.2 L241.3,234.0 L236.0,237.4 L230.4,240.3 L224.6,242.7 L218.6,244.5 L212.5,245.9 L206.3,246.7 L200.0,247.0 L193.7,246.7 L187.5,245.9 L181.4,244.5 L175.4,242.7 L169.6,240.3 L164.0,237.4 L158.7,234.0 L153.7,230.2 L149.1,225.9 L144.8,221.3 L141.0,216.3 L137.6,211.0 L134.7,205.4 L132.3,199.6 L130.5,193.6 L129.1,187.5 L128.3,181.3 L128.0,175.0 L128.3,168.7 L129.1,162.5 L130.5,156.4 L132.3,150.4 L134.7,144.6 L137.6,139.0 L141.0,133.7 L144.8,128.7 L149.1,124.1 L153.7,119.8 L158.7,116.0 L164.0,112.6 L169.6,109.7 L175.4,107.3 L181.4,105.5 L187.5,104.1 L193.7,103.3 L200.0,103.0 L206.3,103.3 L212.5,104.1 L218.6,105.5 L224.6,107.3 L230.4,109.7 L236.0,112.6 L241.3,116.0 L246.3,119.8 L250.9,124.1 L255.2,128.7 L259.0,133.7 L262.4,139.0 L265.3,144.6 L267.7,150.4 L269.5,156.4 L270.9,162.5 L271.7,168.7 Z"
+        },
+        { "kind": "street", "name": "Lamplight Way", "d": "M197.5,103.0 L196.6,79.1 L200.0,63.0" },
+        { "kind": "street", "name": "Cinder Row", "d": "M268.5,152.8 L292.3,148.5 L316.9,122.9" },
+        { "kind": "street", "d": "M248.2,228.5 L264.3,251.6 L271.6,281.1" },
+        { "kind": "street", "name": "the Low Road", "d": "M187.5,245.9 L175.8,272.0 L183.6,291.9" },
+        { "kind": "street", "d": "M134.7,144.6 L110.1,131.2 L87.4,110.0" },
+        { "kind": "lane", "d": "M200.0,118.0 L200.0,103.0" },
+        {
+          "kind": "track",
+          "d": "M137.5,275.1 L122.4,261.2 L91.4,242.8 L90.4,198.3 L76.7,162.0 L84.6,150.5"
+        },
+        { "kind": "track", "d": "M90.4,198.3 L111.1,198.8" },
+        {
+          "kind": "stair",
+          "name": "the Old Stair",
+          "d": "M185.6,37.8 L163.7,29.5 L205.4,19.1 L160.6,16.8 L194.1,5.1 L174.9,-3.2"
+        },
+        {
+          "kind": "wall",
+          "d": "M257.0,175.0 L256.8,180.0 L256.1,184.9 L255.1,189.8 L253.6,194.5 L251.7,199.1 L249.4,203.5 L246.7,207.7 L243.7,211.6 L240.3,215.3 L236.6,218.7 L232.7,221.7 L228.5,224.4 L224.1,226.7 L219.5,228.6 L214.8,230.1 L209.9,231.1 L205.0,231.8 L200.0,232.0 L195.0,231.8 L190.1,231.1 L185.2,230.1 L180.5,228.6 L175.9,226.7 L171.5,224.4 L167.3,221.7 L163.4,218.7 L159.7,215.3 L156.3,211.6 L153.3,207.7 L150.6,203.5 L148.3,199.1 L146.4,194.5 L144.9,189.8 L143.9,184.9 L143.2,180.0 L143.0,175.0 L143.2,170.0 L143.9,165.1 L144.9,160.2 L146.4,155.5 L148.3,150.9 L150.6,146.5 L153.3,142.3 L156.3,138.4 L159.7,134.7 L163.4,131.3 L167.3,128.3 L171.5,125.6 L175.9,123.3 L180.5,121.4 L185.2,119.9 L190.1,118.9 L195.0,118.2 L200.0,118.0 L205.0,118.2 L209.9,118.9 L214.8,119.9 L219.5,121.4 L224.1,123.3 L228.5,125.6 L232.7,128.3 L236.6,131.3 L240.3,134.7 L243.7,138.4 L246.7,142.3 L249.4,146.5 L251.7,150.9 L253.6,155.5 L255.1,160.2 L256.1,165.1 L256.8,170.0 Z"
+        },
+        { "kind": "wall", "d": "M159.0,134.0 L96.1,71.1" },
+        { "kind": "wall", "d": "M237.3,130.6 L294.5,62.4" },
+        { "kind": "wall", "d": "M255.2,192.9 L339.8,220.4" },
+        { "kind": "wall", "d": "M212.1,231.7 L230.6,318.8" },
+        { "kind": "wall", "d": "M169.3,224.2 L122.1,299.7" },
+        { "kind": "wall", "d": "M110.0,155.9 L56.2,144.4" },
+        {
+          "kind": "wall",
+          "d": "M151.2,253.0 L144.6,248.5 L138.4,243.4 L132.7,237.7 L127.5,231.6 L122.8,225.1 L118.8,218.2 L115.3,210.9 L112.5,203.4 L110.4,195.7 L108.9,187.8 L108.1,179.8 L108.1,171.8 L108.7,163.8 L110.0,155.9"
+        },
+        {
+          "kind": "tunnel",
+          "d": "M98.9,259.8 L122.8,289.4 L136.0,306.2 L134.1,323.0 L131.8,343.7"
+        },
+        { "kind": "tunnel", "d": "M62.8,160.6 L67.5,223.2 L108.7,283.8 L180.8,311.7 L256.9,302.9" },
+        { "kind": "canal", "d": "M370.3,198.9 L348.7,206.6 L329.8,227.4 L314.3,241.0" },
+        { "kind": "canal", "d": "M266.5,260.1 L260.0,278.9 L250.4,288.3" }
+      ],
+      "marks": [
+        { "kind": "gate", "x": 149.1, "y": 124.1 },
+        { "kind": "gate", "x": 246.3, "y": 119.8 },
+        { "kind": "gate", "x": 268.5, "y": 197.2 },
+        { "kind": "gate", "x": 215, "y": 245.4 },
+        { "kind": "gate", "x": 200, "y": 118 },
+        { "kind": "gate", "x": 137.5, "y": 275.1 },
+        { "kind": "gate", "x": 111.1, "y": 198.8 },
+        { "kind": "lamp", "x": 181.9, "y": 72.6 },
+        { "kind": "lamp", "x": 210.9, "y": 71.6 },
+        { "kind": "lamp", "x": 184.4, "y": 86.4 },
+        { "kind": "lamp", "x": 215.6, "y": 86.4 },
+        { "kind": "lamp", "x": 241, "y": 62.2 },
+        { "kind": "lamp", "x": 161, "y": 78.6 },
+        { "kind": "boat", "x": 296, "y": 259, "rotate": -20 },
+        { "kind": "rock", "x": 91.2, "y": 266.3 },
+        { "kind": "rock", "x": 60.3, "y": 184.8 },
+        { "kind": "rock", "x": 105, "y": 217.3 },
+        { "kind": "rock", "x": 133.2, "y": 254.7 }
+      ],
+      "weather": "ash"
+    },
+    "locations": [
+      {
+        "id": "loc_rockfall",
+        "name": "The Rockfall",
+        "type": "rockfall",
+        "typeLabel": "Rockfall",
+        "map": { "x": 86.4, "y": 246, "label": "Rockfall", "anchor": "w" },
+        "description": "A spill of boulders at the foot of the crater wall, where the cliff shed half a ledge in some storm nobody remembers. Ash lies in every crack, and the wall goes up into the grey further than the eye will follow.",
+        "details": "A frayed rope end hangs twenty feet up the rock, out of reach, still swinging a little. The pickers come here at first light to see what the night let fall.",
+        "hours": "Always open",
+        "history": "The rockfall came down in the year of the long rain, and the pickers have been sorting it ever since.",
+        "aka": ["the rocks", "the foot of the wall"],
+        "exits": ["loc_kettle", "loc_picker_yards"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_wren"],
+          "afternoon": [],
+          "evening": [],
+          "night": []
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_kettle",
+        "name": "Gall's Kettle",
+        "type": "shanty",
+        "typeLabel": "Soup kitchen",
+        "map": { "x": 90.4, "y": 198.3, "label": "Gall's Kettle", "anchor": "n" },
+        "description": "A huddle of patched lean-tos round a cookfire, and on the fire an iron kettle big enough to bathe in. Anyone who comes to Gall's Kettle with a bowl goes away with something in it.",
+        "details": "Mother Gall stirs with a paddle and keeps a ledger of nobody's debts. Pickers sleep under the tarps on the cold nights, and a board by the fire lists the Tithed of the Scree, thirty years of names.",
+        "hours": "Dawn to late night",
+        "history": "Ottilie Gall lit the first fire here the winter her son was Tithed, and has not let it go out since.",
+        "aka": ["the Kettle", "Gall's", "the soup fire"],
+        "exits": ["loc_rockfall", "loc_picker_yards", "loc_sump", "loc_seed_hall"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_gall"],
+          "afternoon": ["npc_gall"],
+          "evening": ["npc_wren", "npc_gall", "npc_sallow"],
+          "night": ["npc_wren", "npc_gall"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_picker_yards",
+        "name": "The Picker Yards",
+        "type": "yard",
+        "typeLabel": "Salvage yard",
+        "map": { "x": 122.4, "y": 261.2, "label": "Picker Yards", "anchor": "s" },
+        "description": "Heaps of what the wall lets fall, sorted by hand into stone, wood, iron and things nobody has a word for. A timber hoist creaks over the biggest heap.",
+        "details": "Rook buys by weight at a plank table and pays in chits; relics go into a locked box under it and never onto the scale. The gate into the Delvings is a stone's throw off, under a Warden's lamp.",
+        "hours": "Dawn to dusk",
+        "history": "The yards were a quarry once, before the Covenant forbade digging toward the wall.",
+        "aka": ["the yards", "Rook's yard", "the heaps"],
+        "exits": ["loc_rockfall", "loc_kettle", "loc_undercroft", "loc_shaft_nine"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_rook"],
+          "afternoon": ["npc_wren", "npc_rook", "npc_moth", "npc_petra"],
+          "evening": [],
+          "night": ["npc_rook"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_sump",
+        "name": "The Sump",
+        "type": "drain",
+        "typeLabel": "Old drain",
+        "map": { "x": 68.7, "y": 161.2, "label": "The Sump", "anchor": "n" },
+        "description": "The arched mouth of a drain older than the Hollow, in a bank of black stone, with a trickle of grey water running out of the dark. It smells of wet ash and old iron.",
+        "details": "Dace Sallow sleeps on a dry shelf just inside, among bottles and burned-out tallow ends. Chalk marks on the arch point further in, in a hand that is not his.",
+        "hours": "Always open",
+        "history": "The Sump drained the crater before the Hollow had a name; the Tunnel Kin say its tunnels reach every district.",
+        "aka": ["the drain", "the Sump mouth"],
+        "exits": ["loc_kettle", "loc_undercistern"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_sallow"],
+          "afternoon": ["npc_sallow"],
+          "evening": [],
+          "night": ["npc_sallow"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_pithead",
+        "name": "The Pithead",
+        "type": "mine",
+        "typeLabel": "Mine head",
+        "map": { "x": 185.7, "y": 291.1, "label": "Pithead", "anchor": "s" },
+        "description": "The headframe of the great mine over its shaft, a wheel turning on the cable, carts of grey ore rattling out to the tally sheds. The whole Delvings works this hole.",
+        "details": "Shift bells ring the hours here, and the Delvings set their days by them. Harrow Pike keeps a slate of every name that goes down and every name that comes up.",
+        "hours": "Shifts from dawn to dusk",
+        "history": "The Pithead has been sunk four times deeper since the founding, following the ore down.",
+        "aka": ["the pit", "the mine", "the headframe"],
+        "exits": ["loc_undercroft", "loc_tally_house", "loc_shaft_nine"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_harrow", "npc_jory"],
+          "afternoon": ["npc_harrow", "npc_jory"],
+          "evening": [],
+          "night": ["npc_harrow", "npc_jory"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_undercroft",
+        "name": "The Undercroft",
+        "type": "tavern",
+        "typeLabel": "Tavern",
+        "map": { "x": 167.8, "y": 254.7, "label": "Undercroft", "anchor": "w" },
+        "description": "A cellar tavern under a timber house on the Low Road, low-beamed and smoky, where the miners drink off their shifts. Bone dice click at the back tables from noon to curfew.",
+        "details": "Silas Dray keeps the bar and the book, and the knucklebones table is his too. A door behind the cellar racks is always locked, and the Kin come and go by it.",
+        "hours": "Noon to the curfew bell",
+        "history": "The Undercroft was a store cellar until the year the Kin needed a front door.",
+        "aka": ["the cellar", "Dray's"],
+        "exits": [
+          "loc_pithead",
+          "loc_tally_house",
+          "loc_picker_yards",
+          "loc_warden_hall",
+          "loc_tithing_court"
+        ],
+        "npcIdsBySchedule": {
+          "morning": ["npc_silas", "npc_moth"],
+          "afternoon": ["npc_silas"],
+          "evening": ["npc_rook", "npc_harrow", "npc_silas", "npc_moth", "npc_petra"],
+          "night": ["npc_silas"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_tally_house",
+        "name": "The Tally House",
+        "type": "office",
+        "typeLabel": "Tally house",
+        "map": { "x": 220.4, "y": 270.9, "label": "Tally House", "anchor": "e" },
+        "description": "A brick office where every cart of ore is weighed and written against the Delvings' quota. Behind its counter hangs the Delvings' lot drum, chained to the wall.",
+        "details": "Orla Venn writes the quota on a slate outside each morning, and the number only ever goes up. The Tithing rolls for the district sit in an iron box on her desk.",
+        "hours": "Dawn to dusk; closed on Sundays",
+        "history": "The Spire built the Tally House the year the Delvings first fell short.",
+        "aka": ["the tally", "the quota office"],
+        "exits": ["loc_pithead", "loc_undercroft", "loc_undercistern", "loc_pumphouse"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_orla"],
+          "afternoon": ["npc_orla"],
+          "evening": ["npc_orla"],
+          "night": ["npc_orla"]
+        },
+        "discovered": true,
+        "closed": false,
+        "closedOn": ["Sunday"]
+      },
+      {
+        "id": "loc_shaft_nine",
+        "name": "Shaft Nine",
+        "type": "mine",
+        "typeLabel": "Old shaft",
+        "map": { "x": 149.2, "y": 294.7, "label": "Shaft Nine", "anchor": "w" },
+        "description": "A boarded shaft head at the foot of the wall, its timbers grey with ash and its warning sign gone white. Everyone says it fell in nine years ago and took four men with it.",
+        "details": "The boards are newer than they look, and someone has oiled the hinge of a hatch you would only find by kneeling. Cold air breathes out between the planks.",
+        "hours": "Always open",
+        "history": "Harrow Pike's crew opened Shaft Nine toward the wall, against the Covenant, and the Spire says it collapsed.",
+        "aka": ["the ninth shaft", "the old shaft"],
+        "exits": ["loc_pithead", "loc_picker_yards"],
+        "npcIdsBySchedule": {
+          "morning": [],
+          "afternoon": [],
+          "evening": [],
+          "night": ["npc_moth"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_pumphouse",
+        "name": "The Pumphouse",
+        "type": "pumphouse",
+        "typeLabel": "Pumphouse",
+        "map": { "x": 256.6, "y": 247.5, "label": "Pumphouse", "anchor": "s" },
+        "description": "A stone pumphouse on the shore of the Black Mere, its great wheel turning in the water and the deep pumps thudding somewhere underneath. Every cup of water in the Hollow passes through here.",
+        "details": "Tobiah Marsh has chalked a line on the inside wall where the mere stood in spring, and another three hands lower. Spare parts are stacked by the door: cracked, patched, cracked again.",
+        "hours": "Always manned",
+        "history": "The founders built the deep pumps; nobody since has known how to make new ones.",
+        "aka": ["the pumps", "the wheelhouse"],
+        "exits": ["loc_weir", "loc_bathhouse", "loc_undercistern", "loc_tally_house"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_tobiah", "npc_lisbet"],
+          "afternoon": ["npc_tobiah"],
+          "evening": ["npc_tobiah"],
+          "night": ["npc_tobiah", "npc_lisbet"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_weir",
+        "name": "The Weir",
+        "type": "weir",
+        "typeLabel": "Weir",
+        "map": { "x": 318.3, "y": 237.9, "label": "The Weir", "anchor": "e" },
+        "description": "A stone dam across the mere's outflow, the water sheeting over its lip into the channel that feeds the Undercistern. Fenn Tully's boat is tied below it.",
+        "details": "From the top of the weir you can see the whole crater floor and the Spire's ward burning above it. The water is lower against the stone than the old marks.",
+        "hours": "Always open",
+        "history": "The weir was raised a course of stone higher in the founders' day and has not been touched since.",
+        "aka": ["the dam", "the outflow"],
+        "exits": ["loc_pumphouse", "loc_bathhouse", "loc_great_forge"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_fenn"],
+          "afternoon": ["npc_fenn"],
+          "evening": [],
+          "night": ["npc_fenn"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_bathhouse",
+        "name": "The Bathhouse",
+        "type": "bathhouse",
+        "typeLabel": "Bathhouse",
+        "map": { "x": 290.2, "y": 207.8, "label": "Bathhouse", "anchor": "n" },
+        "description": "A low stone hall under a dome, its pools fed warm from the forge flues, steam hanging under the roof. Half the gossip in the Hollow is told here first.",
+        "details": "Dorrit Glass sells hot water by the hour and salves by the jar. Wardens bathe here off duty, and they talk more with their boots off.",
+        "hours": "Morning to evening",
+        "history": "The Kilns piped their spare heat to the Cisterns in exchange for water, in a bargain older than anyone's grandmother.",
+        "aka": ["the baths", "the steam house"],
+        "exits": [
+          "loc_pumphouse",
+          "loc_weir",
+          "loc_cinder",
+          "loc_warden_hall",
+          "loc_tithing_court"
+        ],
+        "npcIdsBySchedule": {
+          "morning": ["npc_dorrit"],
+          "afternoon": ["npc_dorrit"],
+          "evening": ["npc_lisbet", "npc_dorrit", "npc_ivo"],
+          "night": ["npc_dorrit"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_undercistern",
+        "name": "The Undercistern",
+        "type": "cistern",
+        "typeLabel": "Cistern",
+        "map": { "x": 253.7, "y": 295.6, "label": "Undercistern", "anchor": "s" },
+        "description": "A round stone drum over the deep tank, an arched stair going down into the dark and the sound of water a long way below. It is cold here even at noon.",
+        "details": "The tank is half the height it should be. A side passage at the bottom of the stair is gated, and the padlock on the gate is new and greased.",
+        "hours": "Dawn to dusk",
+        "history": "The Undercistern was cut before the founding, by whoever made the drains.",
+        "aka": ["the deep tank", "the cistern"],
+        "exits": ["loc_pumphouse", "loc_tally_house", "loc_sump"],
+        "npcIdsBySchedule": {
+          "morning": [],
+          "afternoon": ["npc_lisbet"],
+          "evening": ["npc_fenn"],
+          "night": []
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_great_forge",
+        "name": "The Great Forge",
+        "type": "forge",
+        "typeLabel": "Forge",
+        "map": { "x": 303.8, "y": 133, "label": "Great Forge", "anchor": "e" },
+        "description": "A long stone forge hall, its doors open on the fire and its stack trailing smoke into the ash. Every blade, hinge and lantern frame in the Hollow comes off these anvils.",
+        "details": "Ilse Corran works the great anvil herself. A locked cabinet at the back holds the Kilns' copy of the Warden seal dies, for the gate passes the forge is ordered to strike.",
+        "hours": "Dawn to dusk",
+        "history": "The Great Forge was the founders' first building after the Spire.",
+        "aka": ["the forge", "Corran's forge"],
+        "exits": ["loc_glassworks", "loc_cinder", "loc_weir"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_ilse"],
+          "afternoon": ["npc_ilse"],
+          "evening": [],
+          "night": ["npc_ilse", "npc_bastian"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_glassworks",
+        "name": "The Glassworks",
+        "type": "glassworks",
+        "typeLabel": "Glassworks",
+        "map": { "x": 279.1, "y": 98.6, "label": "Glassworks", "anchor": "e" },
+        "description": "A brick bottle kiln with its mouth aglow, and a shed beside it full of cooling glass. Lantern panes, lenses and bottles all start here.",
+        "details": "Tamar Hale grinds lenses at a bench by the window, the good ones wrapped in rag in a drawer. Bastian Corran blows glass at the kiln mouth, shirtless in the heat.",
+        "hours": "Dawn to dusk",
+        "history": "The Glassworks fired its first pane for the Spire's windows.",
+        "aka": ["the kiln", "the bottle kiln"],
+        "exits": ["loc_great_forge", "loc_cinder", "loc_library"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_bastian", "npc_tamar"],
+          "afternoon": ["npc_bastian", "npc_tamar"],
+          "evening": ["npc_tamar"],
+          "night": ["npc_tamar"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_cinder",
+        "name": "The Cinder",
+        "type": "inn",
+        "typeLabel": "Tavern",
+        "map": { "x": 283.2, "y": 163.3, "label": "The Cinder", "anchor": "s" },
+        "description": "A timber-and-plaster tavern on Cinder Row with a hanging sign of a coal, where the smiths drink their wages. Its fire never goes down, because the Kilns would take it as an insult.",
+        "details": "Ewan Brisk pours and listens. The back room is where the Undertow meets, and everyone in the Kilns knows it except, they hope, the Wardens.",
+        "hours": "Noon to the curfew bell",
+        "history": "The Cinder has stood on Cinder Row longer than the Row has had a name.",
+        "aka": ["the Coal", "Brisk's"],
+        "exits": ["loc_great_forge", "loc_glassworks", "loc_bathhouse", "loc_tithing_court"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_ewan"],
+          "afternoon": ["npc_ewan"],
+          "evening": ["npc_jory", "npc_ilse", "npc_bastian", "npc_ewan"],
+          "night": ["npc_ewan"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_lamp_guild",
+        "name": "The Lamp Guild",
+        "type": "lamphall",
+        "typeLabel": "Guild hall",
+        "map": { "x": 196.1, "y": 63.1, "label": "Lamp Guild", "anchor": "e" },
+        "description": "A tall hall of lit windows at the head of Lamplight Way, lanterns hung along its eaves and one burning on its ridge. Light is a trade in the Hollow, and this is its counting house.",
+        "details": "Lamplighters collect their oil and their rounds here at dusk. Guildmaster Aurelian Lisk keeps the ledger of every lamp in the Hollow and who pays for it.",
+        "hours": "Noon to midnight",
+        "history": "The Lamp Guild was chartered by the Spire in the founders' day, the first guild of the Hollow.",
+        "aka": ["the Guild", "the lamp hall"],
+        "exits": ["loc_night_market", "loc_library", "loc_ashwrights"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_aurelian", "npc_nika"],
+          "afternoon": ["npc_aurelian"],
+          "evening": [],
+          "night": ["npc_aurelian"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_ashwrights",
+        "name": "The Ashwrights' Hall",
+        "type": "ashhall",
+        "typeLabel": "Hall",
+        "map": { "x": 156.1, "y": 76.3, "label": "Ashwrights' Hall", "anchor": "w" },
+        "description": "A black stone hall under a grey dome, the ash-sigil cut over its door, its windows dim. The licensed Ashwrights work here for the Spire, and nobody goes in uninvited.",
+        "details": "Grey dust lies thicker inside than out. Magister Ysolde Varga can feel a working done anywhere in the Lanterns, they say, and some nights she walks to the Spire and does not come back till dawn.",
+        "hours": "By leave of the Magister",
+        "history": "The Ashwrights' Hall was raised the year the Covenant licensed ashcraft and hanged everyone else who worked it.",
+        "aka": ["the Hall", "the grey dome"],
+        "exits": ["loc_lamp_guild", "loc_night_market", "loc_lampfields"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_ysolde"],
+          "afternoon": ["npc_ysolde"],
+          "evening": ["npc_ysolde"],
+          "night": []
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_library",
+        "name": "The Permitted Library",
+        "type": "library",
+        "typeLabel": "Library",
+        "map": { "x": 240.7, "y": 83.6, "label": "Library", "anchor": "e" },
+        "description": "A pillared library at the top of a broad flight of steps, holding every book the Spire permits. The reading room is open to anyone with a district token.",
+        "details": "Archivist Pell Morrow keeps the catalogue and the key to the iron door at the back, which the catalogue does not list.",
+        "hours": "Morning to evening; closed on Sundays",
+        "history": "The library holds what the founders brought down, and what the Spire has not burned.",
+        "aka": ["the Permitted Library", "the stacks"],
+        "exits": ["loc_lamp_guild", "loc_glassworks", "loc_night_market"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_pell"],
+          "afternoon": ["npc_pell"],
+          "evening": ["npc_pell"],
+          "night": ["npc_pell"]
+        },
+        "discovered": true,
+        "closed": false,
+        "closedOn": ["Sunday"]
+      },
+      {
+        "id": "loc_night_market",
+        "name": "The Night Market",
+        "type": "market",
+        "typeLabel": "Market",
+        "map": { "x": 197.1, "y": 91.1, "label": "Night Market", "anchor": "w" },
+        "description": "Stalls under striped awnings on Lamplight Way, strung with lanterns, busiest after dark. You can buy oil, glass, cloth and, if you ask the right stall in the right voice, things that are hanged for.",
+        "details": "Nika Strand's oil stall sells charms under the counter. An old woman in a grey shawl reads ash in a bowl for a chit, and calls herself Sister Vey.",
+        "hours": "Noon to the curfew bell",
+        "history": "The market moved to the Lanterns when the lamps made the night worth staying up in.",
+        "aka": ["the market", "the stalls"],
+        "exits": ["loc_lamp_guild", "loc_ashwrights", "loc_library", "loc_tithing_court"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_vey"],
+          "afternoon": ["npc_vey", "npc_nika"],
+          "evening": ["npc_vey", "npc_nika"],
+          "night": ["npc_vey", "npc_nika"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_granary",
+        "name": "The Granary",
+        "type": "granary",
+        "typeLabel": "Granary",
+        "map": { "x": 93.9, "y": 123.3, "label": "Granary", "anchor": "w" },
+        "description": "Two round stone bins under conical thatch and a barn between them, where the Terraces' grain is counted in and the Spire's share is counted out.",
+        "details": "Gideon Rusk keeps the doors and the scales. The Spire's share is loaded first, onto carts with Warden escorts, and the bins are lower each week.",
+        "hours": "Dawn to dusk",
+        "history": "The Granary was built to hold two years of grain; it has not held one in a generation.",
+        "aka": ["the bins", "the grain store"],
+        "exits": ["loc_lampfields", "loc_seed_hall"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_odalys", "npc_gideon"],
+          "afternoon": ["npc_gideon"],
+          "evening": ["npc_odalys", "npc_gideon"],
+          "night": ["npc_odalys", "npc_gideon"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_lampfields",
+        "name": "The Lampfields",
+        "type": "fields",
+        "typeLabel": "Fields",
+        "map": { "x": 128.7, "y": 110.8, "label": "Lampfields", "anchor": "n" },
+        "description": "Stepped fields of grey wheat and mushroom beds under tall lamps on poles, which burn day and night so anything will grow under the ash. The lamplight makes the whole terrace look like evening.",
+        "details": "Maren Coyle tends the lamps and the beds, and the field hands sing the Choir's hymns as they work. Each lamp is owned by the Lamp Guild and paid for in grain.",
+        "hours": "Always lit",
+        "history": "The first lamps went up in the Lampfields in the third year of the Sealing, when the founders saw that nothing would grow in the grey.",
+        "aka": ["the lamp fields", "the terraces"],
+        "exits": ["loc_granary", "loc_seed_hall", "loc_ashwrights"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_maren"],
+          "afternoon": ["npc_odalys", "npc_maren"],
+          "evening": [],
+          "night": ["npc_maren"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_seed_hall",
+        "name": "The Seed Hall",
+        "type": "temple",
+        "typeLabel": "Seed hall",
+        "map": { "x": 121.2, "y": 152.4, "label": "Seed Hall", "anchor": "s" },
+        "description": "A long stone hall with a round window in its gable and a sheaf carved over the door, where the Terraces bless the seed. The Ashen Choir sings here every dusk.",
+        "details": "Cantor Aldous Wynne leads the hymns of the falling ash. The Tithed of the Terraces are named on the wall behind the altar, each with a sheaf painted beside the name.",
+        "hours": "Dawn to night",
+        "history": "The Seed Hall was a grain store until the Choir took it over and the reeve let them.",
+        "aka": ["the Hall of Seed", "the Choir's hall"],
+        "exits": [
+          "loc_granary",
+          "loc_lampfields",
+          "loc_kettle",
+          "loc_warden_hall",
+          "loc_tithing_court"
+        ],
+        "npcIdsBySchedule": {
+          "morning": ["npc_aldous"],
+          "afternoon": ["npc_aldous"],
+          "evening": ["npc_aldous", "npc_maren"],
+          "night": ["npc_aldous"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_spire",
+        "name": "The Spire",
+        "type": "spire",
+        "typeLabel": "Spire",
+        "map": { "x": 200, "y": 173, "label": "The Spire", "anchor": "e" },
+        "description": "The black tower at the centre of the Hollow, a stair winding up its flank and the ward burning violet around its crown. The ash seems to fall thickest here.",
+        "details": "The door at the foot of the Stair is iron and has no handle on the outside. Two Wardens stand at it day and night, and they do not look at the people who walk past.",
+        "hours": "Closed to the districts",
+        "history": "The Spire was here before the founders; they found it standing in the crater and built the Hollow round it.",
+        "aka": ["the Stair", "the tower", "the Needle"],
+        "exits": ["loc_tithing_court", "loc_warden_hall", "loc_ward_chamber"],
+        "npcIdsBySchedule": {
+          "morning": ["npc_cassian"],
+          "afternoon": ["npc_cassian"],
+          "evening": ["npc_aurelian", "npc_cassian"],
+          "night": ["npc_ysolde", "npc_cassian"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_tithing_court",
+        "name": "The Tithing Court",
+        "type": "court",
+        "typeLabel": "Court",
+        "map": { "x": 200, "y": 125, "label": "Tithing Court", "anchor": "e" },
+        "description": "A paved round at the Spire's one gate, with a dais, the bronze lot-urn on it, and a statue of the first High Warden looking down. On the longest night every district fills it.",
+        "details": "Grey banners hang from the gate towers. Young Warden Odo Fell stands guard by the urn and polishes it when he thinks no one is looking.",
+        "hours": "Dawn to dusk, and on the Tithing night",
+        "history": "The court was paved with stone from the first houses of the Scree, pulled down to make it.",
+        "aka": ["the Court", "the lot", "the round"],
+        "exits": [
+          "loc_spire",
+          "loc_warden_hall",
+          "loc_night_market",
+          "loc_cinder",
+          "loc_bathhouse",
+          "loc_undercroft",
+          "loc_seed_hall"
+        ],
+        "npcIdsBySchedule": {
+          "morning": [],
+          "afternoon": ["npc_ivo", "npc_odo"],
+          "evening": ["npc_odo"],
+          "night": []
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_warden_hall",
+        "name": "The Warden Hall",
+        "type": "fort",
+        "typeLabel": "Warden hall",
+        "map": { "x": 230.6, "y": 200.7, "label": "Warden Hall", "anchor": "e" },
+        "description": "A squat stone keep inside the Spire's wall with a corner tower and a grey flag, the Wardens' barracks, court and cells. Every gate ledger in the Hollow is read here at dusk.",
+        "details": "Captain Ivo Sarn's office looks down on the cells. A board in the hall carries the marks against every name in the Hollow, and new names go up in chalk every evening.",
+        "hours": "Always manned",
+        "history": "The Warden Hall was built from the Spire's own black stone, the only building besides the tower that is.",
+        "aka": ["the Hall", "the keep", "the cells"],
+        "exits": [
+          "loc_spire",
+          "loc_tithing_court",
+          "loc_undercroft",
+          "loc_bathhouse",
+          "loc_seed_hall"
+        ],
+        "npcIdsBySchedule": {
+          "morning": ["npc_ivo", "npc_petra", "npc_odo"],
+          "afternoon": [],
+          "evening": [],
+          "night": ["npc_ivo", "npc_petra", "npc_odo"]
+        },
+        "discovered": true,
+        "closed": false
+      },
+      {
+        "id": "loc_ward_chamber",
+        "name": "The Ward Chamber",
+        "type": "chamber",
+        "typeLabel": "Ward chamber",
+        "map": { "x": 164.3, "y": 188, "label": "Ward Chamber", "anchor": "w" },
+        "description": "A round room at the top of the Spire, under the ward, stepping down in rings of stone couches like a dry well. On the inner rings the Tithed lie asleep, breathing slow, ash settling on their eyelashes; the outer rings hold only bones in rotted grey.",
+        "details": "The ash rises off the sleepers like smoke off a banked fire and drifts up into the ward. Each couch has a name cut into it, and on the outer rings the names are worn smooth.",
+        "hours": "Closed",
+        "history": "The founders made the chamber; the Spire has fed it a sleeper a district every year since the Sealing.",
+        "aka": ["the Chamber", "the top of the Spire"],
+        "exits": ["loc_spire"],
+        "npcIdsBySchedule": { "morning": [], "afternoon": [], "evening": [], "night": [] },
+        "discovered": false,
+        "closed": false
+      },
+      {
+        "id": "loc_rim",
+        "name": "The Rim",
+        "type": "rim",
+        "description": "The lip of the crater a thousand feet up, where your rope is still tied to a dead pine.",
+        "details": "From the Rim you can see the Hollow as a ring of grey with a violet star in the middle.",
+        "hours": "Always open",
+        "history": "The Covenant says nothing above the wall survived the Ashfall.",
+        "aka": ["the top", "the edge"],
+        "exits": [],
+        "npcIdsBySchedule": { "morning": [], "afternoon": [], "evening": [], "night": [] },
+        "discovered": false,
+        "closed": false,
+        "away": true,
+        "distance": "a thousand feet up the crater wall"
+      },
+      {
+        "id": "loc_marches",
+        "name": "The Marches",
+        "type": "region",
+        "description": "The river-lands beyond the crater, where the lords have been fighting for a generation and nobody has heard of the Hollow.",
+        "details": "The Marches are green, wet and loud, and every lord there has a claim on the next one's land.",
+        "hours": "Always open",
+        "history": "The Thorn Kings ruled the Marches until their fall, two hundred years ago.",
+        "aka": ["the world above", "outside", "the river-lands"],
+        "exits": [],
+        "npcIdsBySchedule": { "morning": [], "afternoon": [], "evening": [], "night": [] },
+        "discovered": false,
+        "closed": false,
+        "away": true,
+        "distance": "days of walking beyond the Rim"
+      },
+      {
+        "id": "loc_thorn_ruins",
+        "name": "The Thorn Ruins",
+        "type": "ruins",
+        "description": "The broken halls of the Thorn Kings on the ridge above the crater, overgrown, their banners long rotted.",
+        "details": "Crows nest in the throne room. Shepherds say the kings went mad hunting for a city in a hole.",
+        "hours": "Always open",
+        "history": "The Thorn Kings fell two hundred years ago, and the founders of the Hollow were what they hunted.",
+        "aka": ["the ruins", "the old halls"],
+        "exits": [],
+        "npcIdsBySchedule": { "morning": [], "afternoon": [], "evening": [], "night": [] },
+        "discovered": false,
+        "closed": false,
+        "away": true,
+        "distance": "a day's walk along the ridge from the Rim"
+      }
+    ],
+    "npcs": [
+      {
+        "id": "npc_gall",
+        "name": "Ottilie Gall",
+        "pronouns": "she",
+        "age": 61,
+        "presence": "here",
+        "role": "keeper of Gall's Kettle, who feeds anyone in the Scree",
+        "factionId": null,
+        "tags": ["cook", "owner", "healer", "bereaved"],
+        "look": "Broad, slow woman of sixty-one in a man's coat with the sleeves rolled, grey hair in a rag, forearms scarred from the kettle.",
+        "voice": "Low and unhurried; calls everyone 'pet' and asks if they have eaten before she asks their name.",
+        "personality": ["generous", "stubborn"],
+        "goal": "Keep the Kettle lit and the Scree fed, and live to see one Tithing pass with no name read from the Scree.",
+        "secret": "Thirty years ago she climbed the Old Stair to the Rim and saw green country under a clear sky, and came back down because her son Bram had been Tithed and she would not leave him.",
+        "history": "Ottilie Gall was a picker until her son Bram was Tithed at seventeen; she lit the Kettle that winter and has kept it lit since.",
+        "attitude": 10,
+        "relations": [
+          { "npcId": "npc_wren", "relation": "landlady" },
+          { "npcId": "npc_sallow", "relation": "friend" },
+          { "npcId": "npc_gideon", "relation": "friend" }
+        ],
+        "home": "loc_kettle",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_rook",
+        "name": "Bran Rook",
+        "pronouns": "he",
+        "age": 34,
+        "presence": "here",
+        "role": "boss of the Picker Yards, who buys what the wall lets fall",
+        "factionId": "fac_kin",
+        "tags": ["fence", "merchant", "smuggler", "lender", "enemy"],
+        "look": "Lean, sunburned man of thirty-four with a scarred lip, a brass scale on a chain round his neck and ash ground into every line of his hands.",
+        "voice": "Fast and cheerful, prices everything out loud; says 'weight's weight' when he means no.",
+        "personality": ["greedy", "charming"],
+        "goal": "Buy every relic the wall drops before the Wardens see it, and sell them to the Kin for passage out of the Scree for good.",
+        "secret": "He keeps a box of outside things under his scale (a tin cup, a lens, a printed card) and sells them to the Tunnel Kin, who sell them to the Ashen Choir as holy relics.",
+        "history": "Bran Rook came to the Scree after a mark too many in the Delvings and built the Picker Yards out of a quarry and his own nerve.",
+        "attitude": 0,
+        "relations": [
+          { "npcId": "npc_wren", "relation": "boss" },
+          { "npcId": "npc_silas", "relation": "friend" }
+        ],
+        "home": "loc_picker_yards",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_wren",
+        "name": "Wren Ashby",
+        "pronouns": "she",
+        "age": 15,
+        "presence": "here",
+        "role": "a picker girl, the first person to find you",
+        "factionId": null,
+        "tags": ["teen", "runner", "bereaved"],
+        "look": "Small, quick girl of fifteen with a cropped head, a picker's sack bigger than she is and grey dust to the knees.",
+        "voice": "Asks three questions before you can answer one, and whistles instead of saying yes.",
+        "personality": ["curious", "brave"],
+        "goal": "Find out where the Tithed go, because her brother Kit went up the Stair last winter and she does not believe he is serving anyone.",
+        "secret": "She has a glass bead from outside that fell off the wall a year ago, green as nothing in the Hollow is, and she has never shown it to anyone.",
+        "history": "Wren Ashby has lived at Gall's Kettle since her brother Kit was Tithed from the Scree last winter.",
+        "attitude": 15,
+        "relations": [
+          { "npcId": "npc_gall", "relation": "lodger" },
+          { "npcId": "npc_rook", "relation": "hand" }
+        ],
+        "home": "loc_kettle",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_sallow",
+        "name": "Dace Sallow",
+        "pronouns": "he",
+        "age": 48,
+        "presence": "here",
+        "role": "an exile in the Sump, once a licensed Ashwright",
+        "factionId": null,
+        "tags": ["exile", "drunk", "scholar"],
+        "look": "Gaunt, unshaven man of forty-eight in the rags of a grey Ashwright's coat, eyes pale as if the colour had been rubbed out of them.",
+        "voice": "Mutters, quotes the Covenant word for word, and laughs at the wrong places.",
+        "personality": ["bitter", "clever"],
+        "goal": "Drink enough not to dream, and never be found by Magister Varga again.",
+        "secret": "He was struck from the Ashwrights for saying aloud that the ash does not fall from the sky but rises off the Spire, and he can still work ashcraft, badly.",
+        "history": "Dace Sallow was an Ashwright for twenty years until the Magister took his licence and the Wardens broke his hands; he has lived in the Sump for six.",
+        "attitude": -5,
+        "relations": [{ "npcId": "npc_gall", "relation": "friend" }],
+        "home": "loc_sump",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_harrow",
+        "name": "Harrow Pike",
+        "pronouns": "he",
+        "age": 52,
+        "presence": "here",
+        "role": "delve-boss of the Pithead, who runs the mine",
+        "factionId": "fac_undertow",
+        "tags": ["miner", "master", "union"],
+        "look": "Barrel-chested man of fifty-two with a miner's stoop, a lamp-helmet pushed back on a bald head and a voice worn to gravel.",
+        "voice": "Short sentences; gives orders as if he were asking for help, and swears by the deep.",
+        "personality": ["protective", "secretive"],
+        "goal": "Keep his crews alive and out of the Tithing, and see the Spire pay for every miner it has taken.",
+        "secret": "Shaft Nine did not collapse: it broke through to daylight beyond the wall, and he sealed it himself and told the Spire it fell in, to save his crew from the Covenant.",
+        "history": "Harrow Pike went down the Pithead at twelve and has been delve-boss for nineteen years; four of his crew are on the Tithing wall.",
+        "attitude": 0,
+        "relations": [
+          { "npcId": "npc_jory", "relation": "boss" },
+          { "npcId": "npc_orla", "relation": "friend" },
+          { "npcId": "npc_moth", "relation": "friend" },
+          { "npcId": "npc_ilse", "relation": "friend" }
+        ],
+        "home": "loc_pithead",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_silas",
+        "name": "Silas Dray",
+        "pronouns": "he",
+        "age": 45,
+        "presence": "here",
+        "role": "keeper of the Undercroft and head of the Tunnel Kin",
+        "factionId": "fac_kin",
+        "tags": ["bartender", "dealer", "smuggler", "lender", "cards"],
+        "look": "Soft-spoken man of forty-five, neat in a dark waistcoat, rings on three fingers, the knucklebones always rolling in one hand.",
+        "voice": "Quiet and polite, never raises his voice, and finishes deals with 'between friends'.",
+        "personality": ["shrewd", "patient"],
+        "goal": "Own every crossing in the Hollow, and own the only way out of it before anyone else knows there is one.",
+        "secret": "He pays Warden Petra Lusk to look away at the Delvings gate, and the Kin have been digging out Shaft Nine for a year, a little every night.",
+        "history": "Silas Dray inherited the Undercroft and the Kin from his mother, and has doubled both.",
+        "attitude": 0,
+        "relations": [
+          { "npcId": "npc_rook", "relation": "friend" },
+          { "npcId": "npc_moth", "relation": "boss" },
+          { "npcId": "npc_fenn", "relation": "boss" }
+        ],
+        "home": "loc_undercroft",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_orla",
+        "name": "Orla Venn",
+        "pronouns": "she",
+        "age": 39,
+        "presence": "here",
+        "role": "tally-mistress of the Delvings, who counts the ore and keeps the Tithing roll",
+        "factionId": "fac_wardens",
+        "tags": ["clerk", "official", "records"],
+        "look": "Thin, neat woman of thirty-nine in Warden grey without the cloak, ink on her fingers and her hair pinned so tight it hurts to look at.",
+        "voice": "Precise and formal, quotes the quota to the cart, and says 'I only write it down' when she means she is sorry.",
+        "personality": ["careful", "guilty"],
+        "goal": "Keep the Delvings' quota met and her own name off every list.",
+        "secret": "The lot is rigged: the Wardens send her the names they want drawn, and she writes them on the tiles that go in the urn. Jory Vane's name is on this year's.",
+        "history": "Orla Venn was a miner's daughter who learned her letters at the Tally House and never went back down.",
+        "attitude": -5,
+        "relations": [{ "npcId": "npc_harrow", "relation": "friend" }],
+        "home": "loc_tally_house",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_jory",
+        "name": "Jory Vane",
+        "pronouns": "he",
+        "age": 19,
+        "presence": "here",
+        "role": "a young miner and runner for the Undertow",
+        "factionId": "fac_undertow",
+        "tags": ["miner", "runner", "union"],
+        "look": "Tall, rawboned miner of nineteen, ore dust in his curls, a split knuckle that never heals because he never stops using it.",
+        "voice": "Talks fast and too loud when he is angry, which is often; laughs like he means it when he is not.",
+        "personality": ["reckless", "loyal"],
+        "goal": "Get through one more Tithing, and see the Undertow open the Spire before he is old enough to be safe from it.",
+        "secret": "He knows his name is in the urn this year: Orla Venn's face told him, and he has told no one.",
+        "history": "Jory Vane has worked the Pithead since he was thirteen and run messages for the Undertow since he was sixteen.",
+        "attitude": 5,
+        "relations": [
+          { "npcId": "npc_harrow", "relation": "worker" },
+          { "npcId": "npc_bastian", "relation": "friend" }
+        ],
+        "home": "loc_pithead",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_moth",
+        "name": "Moth Kettering",
+        "pronouns": "they",
+        "age": 27,
+        "presence": "here",
+        "role": "a tunnel guide for the Tunnel Kin",
+        "factionId": "fac_kin",
+        "tags": ["guide", "smuggler", "runner"],
+        "look": "Slight person of twenty-seven in close dark clothes, a lamp shuttered at their belt and chalk on their fingertips.",
+        "voice": "Whispers out of habit, even outdoors; counts steps under their breath.",
+        "personality": ["quiet", "brave"],
+        "goal": "Map every tunnel under the Hollow, and walk out into daylight once before they die.",
+        "secret": "Moth has been to the bottom of Shaft Nine past the new rockfall and seen grey daylight at the far end, and has told only Harrow Pike.",
+        "history": "Moth Kettering was born in the Scree and has been going under the Hollow since they could carry a lamp.",
+        "attitude": 5,
+        "relations": [
+          { "npcId": "npc_harrow", "relation": "friend" },
+          { "npcId": "npc_silas", "relation": "employee" }
+        ],
+        "home": "loc_undercroft",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_tobiah",
+        "name": "Tobiah Marsh",
+        "pronouns": "he",
+        "age": 63,
+        "presence": "here",
+        "role": "pump-master of the Cisterns, who keeps the deep pumps running",
+        "factionId": null,
+        "tags": ["engineer", "elderly", "master"],
+        "look": "Bent, wiry man of sixty-three with spectacles mended with wire, oil to the elbows and a key ring that weighs more than his boots.",
+        "voice": "Explains everything twice, the second time with his hands, and talks to the pumps by name.",
+        "personality": ["dutiful", "frightened"],
+        "goal": "Keep the pumps turning one more year, and hand the Pumphouse to his daughter in working order.",
+        "secret": "The deep pumps are failing and the mere drops every week; the Wardens ordered him to tell no one, and he has obeyed.",
+        "history": "Tobiah Marsh has been pump-master for thirty-one years and learned it from his father, who learned it from his.",
+        "attitude": 5,
+        "relations": [{ "npcId": "npc_lisbet", "relation": "daughter" }],
+        "home": "loc_pumphouse",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_lisbet",
+        "name": "Lisbet Marsh",
+        "pronouns": "she",
+        "age": 30,
+        "presence": "here",
+        "role": "an engineer at the Pumphouse, Tobiah Marsh's daughter",
+        "factionId": null,
+        "tags": ["engineer", "mechanic"],
+        "look": "Strong, sharp-faced woman of thirty in a leather apron, sleeves rolled, a wrench through her belt and grease in her braid.",
+        "voice": "Blunt and quick; corrects you mid-sentence and apologises after.",
+        "personality": ["brilliant", "impatient"],
+        "goal": "Rebuild the deep pumps before the mere runs dry, with Kilns iron the Spire will not release.",
+        "secret": "She has drawn new pumps from a founders' diagram she found in the Undercistern, and needs iron the Spire keeps for its own.",
+        "history": "Lisbet Marsh grew up in the Pumphouse and has been fixing what her father cannot since she was fourteen.",
+        "attitude": 5,
+        "relations": [{ "npcId": "npc_tobiah", "relation": "father" }],
+        "home": "loc_pumphouse",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_dorrit",
+        "name": "Dorrit Glass",
+        "pronouns": "she",
+        "age": 50,
+        "presence": "here",
+        "role": "keeper of the Bathhouse, salve-maker and gossip",
+        "factionId": null,
+        "tags": ["healer", "owner", "gossip"],
+        "look": "Round, pink woman of fifty in a wet apron, her hair frizzed by the steam, smelling of camphor and soap.",
+        "voice": "Talks the whole time she works, about everyone, and stops dead when the subject is herself.",
+        "personality": ["warm", "nosy"],
+        "goal": "Keep her baths hot, her salves selling and her ears open, and never have to choose a side.",
+        "secret": "She hides wanted people in the boiler room for the Undertow, three this year, and the Wardens bathe twenty feet away.",
+        "history": "Dorrit Glass took over the Bathhouse from her aunt and has heard every secret in the Hollow at least once.",
+        "attitude": 10,
+        "relations": [{ "npcId": "npc_fenn", "relation": "cousin" }],
+        "home": "loc_bathhouse",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_fenn",
+        "name": "Fenn Tully",
+        "pronouns": "he",
+        "age": 44,
+        "presence": "here",
+        "role": "weir-keeper and boatman on the Black Mere",
+        "factionId": "fac_kin",
+        "tags": ["boatman", "smuggler", "watch"],
+        "look": "Long, stooped man of forty-four with a fisherman's squint, a quilted coat and hands cracked by cold water.",
+        "voice": "Says little, and says it to the water rather than to you.",
+        "personality": ["solitary", "sly"],
+        "goal": "Keep the weir and his boat, and his cut of every crate the Kin move through the Undercistern.",
+        "secret": "He ferries Kin crates through the culvert under the weir at night and leaves the Undercistern gate unlocked for them.",
+        "history": "Fenn Tully has kept the weir for twenty years and fished the Black Mere for longer.",
+        "attitude": 0,
+        "relations": [
+          { "npcId": "npc_silas", "relation": "employee" },
+          { "npcId": "npc_dorrit", "relation": "cousin" }
+        ],
+        "home": "loc_weir",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_ilse",
+        "name": "Ilse Corran",
+        "pronouns": "she",
+        "age": 47,
+        "presence": "here",
+        "role": "master smith of the Great Forge and quartermaster of the Undertow",
+        "factionId": "fac_undertow",
+        "tags": ["smith", "master", "rebel"],
+        "look": "Big-shouldered woman of forty-seven with a burn-scarred jaw, a leather apron and grey-shot hair tied back with wire.",
+        "voice": "Says exactly what she means, once, and expects it heard; calls the Wardens 'the grey'.",
+        "personality": ["proud", "fierce"],
+        "goal": "Arm the Undertow for the Tithing night, and see the Spire's door hammered off its hinges.",
+        "secret": "She forges Warden pass seals for the Undertow from dies she cut herself, and a hundred spearheads are hidden in the forge's cold flue.",
+        "history": "Ilse Corran has held the great anvil for twenty years; her husband was taken to the Warden cells for a mark too many and never came out.",
+        "attitude": 0,
+        "relations": [
+          { "npcId": "npc_harrow", "relation": "friend" },
+          { "npcId": "npc_bastian", "relation": "son" }
+        ],
+        "home": "loc_great_forge",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_bastian",
+        "name": "Bastian Corran",
+        "pronouns": "he",
+        "age": 22,
+        "presence": "here",
+        "role": "a glassblower at the Glassworks, Ilse Corran's son",
+        "factionId": "fac_undertow",
+        "tags": ["apprentice", "rebel"],
+        "look": "Lean, handsome man of twenty-two with burn-flecked forearms, his mother's jaw and a grin he uses like a lamp.",
+        "voice": "Teasing and warm, quick to boast, quicker to apologise.",
+        "personality": ["brave", "hot-headed"],
+        "goal": "Prove himself to his mother and the Undertow, and see the Tithing ended before it takes anyone else he loves.",
+        "secret": "He is sweet on Jory Vane and knows Jory is frightened of something he will not name.",
+        "history": "Bastian Corran has blown glass since he was ten and joined the Undertow at eighteen, against his mother's wishes, then with them.",
+        "attitude": 10,
+        "relations": [
+          { "npcId": "npc_ilse", "relation": "mother" },
+          { "npcId": "npc_jory", "relation": "friend" },
+          { "npcId": "npc_tamar", "relation": "boss" }
+        ],
+        "home": "loc_glassworks",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_tamar",
+        "name": "Tamar Hale",
+        "pronouns": "she",
+        "age": 58,
+        "presence": "here",
+        "role": "master of the Glassworks, lens-grinder",
+        "factionId": null,
+        "tags": ["craftswoman", "master", "elderly"],
+        "look": "Small, careful woman of fifty-eight with a loupe pushed up on her forehead and fingertips scarred by glass.",
+        "voice": "Precise and gentle, holds everything up to the light before she answers.",
+        "personality": ["patient", "curious"],
+        "goal": "Grind one perfect lens before her eyes fail, and keep the Glassworks out of everyone's war.",
+        "secret": "She grinds scrying lenses for Sister Vey, an unlicensed ashwitch, which is a hanging offence for both of them.",
+        "history": "Tamar Hale was Bastian Corran's age when she fired her first pane for the Spire; she has made every lens in the Lamp Guild since.",
+        "attitude": 5,
+        "relations": [
+          { "npcId": "npc_bastian", "relation": "apprentice" },
+          { "npcId": "npc_vey", "relation": "friend" }
+        ],
+        "home": "loc_glassworks",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_ewan",
+        "name": "Ewan Brisk",
+        "pronouns": "he",
+        "age": 40,
+        "presence": "here",
+        "role": "keeper of the Cinder tavern on Cinder Row",
+        "factionId": null,
+        "tags": ["bartender", "owner", "informant"],
+        "look": "Ruddy, balding man of forty in a clean apron over a dirty shirt, with a laugh too big for the room.",
+        "voice": "Jovial and nosy; remembers everyone's drink and everyone's business.",
+        "personality": ["friendly", "two-faced"],
+        "goal": "Keep the Cinder full and his own name off every list, whatever it costs anyone else.",
+        "secret": "He reports what the Undertow says in his back room to Captain Ivo Sarn for ration chits and a promise his daughter will never be Tithed.",
+        "history": "Ewan Brisk married into the Cinder and has kept it since his wife died.",
+        "attitude": 5,
+        "relations": [],
+        "home": "loc_cinder",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_aurelian",
+        "name": "Aurelian Lisk",
+        "pronouns": "he",
+        "age": 55,
+        "presence": "here",
+        "role": "Guildmaster of the Lamp Guild",
+        "factionId": "fac_wardens",
+        "tags": ["merchant", "official", "wealthy"],
+        "look": "Tall, soft-handed man of fifty-five in a velvet coat the colour of lamp oil, a gold lantern pin at his throat.",
+        "voice": "Courteous and slow; speaks of light the way other men speak of money, because it is.",
+        "personality": ["vain", "cautious"],
+        "goal": "Keep the Guild's monopoly on light and his seat at the High Warden's table.",
+        "secret": "The Guild's lamp oil is pressed from ash, and he has noticed that the ash smells of the Spire's ward; he says nothing, because the oil is his fortune.",
+        "history": "Aurelian Lisk bought his way to Guildmaster eleven years ago and has never paid for his own lamp since.",
+        "attitude": 0,
+        "relations": [{ "npcId": "npc_ysolde", "relation": "rival" }],
+        "home": "loc_lamp_guild",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_ysolde",
+        "name": "Ysolde Varga",
+        "pronouns": "she",
+        "age": 50,
+        "presence": "here",
+        "role": "Magister of the Ashwrights, licensed by the Spire",
+        "factionId": "fac_wardens",
+        "tags": ["ashwright", "magister", "official"],
+        "look": "Tall, grey-robed woman of fifty with ash-grey eyes and a silver chain of office, her fingertips stained dark.",
+        "voice": "Measured and cold; asks questions she already knows the answers to.",
+        "personality": ["disciplined", "troubled"],
+        "goal": "Keep ashcraft licensed and the ward fed, and keep the High Warden from noticing how much she knows.",
+        "secret": "She tends the ward at night and knows the Tithed are asleep in the Ward Chamber, not dead, and that the ash rises off them; she has never told a soul.",
+        "history": "Ysolde Varga came to the Ashwrights at twelve and became Magister at forty; she took Dace Sallow's licence herself.",
+        "attitude": -10,
+        "relations": [
+          { "npcId": "npc_aurelian", "relation": "rival" },
+          { "npcId": "npc_cassian", "relation": "boss" }
+        ],
+        "home": "loc_ashwrights",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_vey",
+        "name": "Agathe Vey",
+        "pronouns": "she",
+        "age": 70,
+        "presence": "here",
+        "role": "Sister Vey, the last unlicensed ashwitch, who reads ash on the Night Market",
+        "factionId": null,
+        "tags": ["ashwitch", "elderly", "fortune-teller", "bereaved"],
+        "look": "Tiny, bright-eyed woman of seventy in a grey shawl, a clay bowl of ash in her lap and too many rings on her knotted hands.",
+        "voice": "Riddling and kind, answers a question with a question, and calls you 'child' whatever your age.",
+        "personality": ["wise", "sly"],
+        "goal": "Teach ashcraft to one person who will use it to wake the Tithed, before the Wardens hang her.",
+        "secret": "Her daughter Isaura was Tithed twenty years ago, and some nights Vey dreams with her through the ash: she knows the Tithed are alive.",
+        "history": "Agathe Vey was an Ashwright before the licences; she has hidden in plain sight on the Night Market for forty years.",
+        "attitude": 5,
+        "relations": [
+          { "npcId": "npc_tamar", "relation": "friend" },
+          { "npcId": "npc_nika", "relation": "friend" }
+        ],
+        "home": "loc_night_market",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_pell",
+        "name": "Pell Morrow",
+        "pronouns": "he",
+        "age": 38,
+        "presence": "here",
+        "role": "Archivist of the Permitted Library",
+        "factionId": null,
+        "tags": ["scholar", "records", "clerk"],
+        "look": "Owlish man of thirty-eight with ink-black fingers, a cardigan darned at both elbows and spectacles he keeps losing on his head.",
+        "voice": "Nervous and precise, says 'strictly speaking' before every true thing.",
+        "personality": ["timid", "honest"],
+        "goal": "Keep the books safe from the Spire's burning, and read the ones behind the iron door before anyone stops him.",
+        "secret": "Behind the iron door is the founders' own journal: they fled the Thorn Kings into the crater, and the Ashfall was a lie told to keep their children hidden.",
+        "history": "Pell Morrow has kept the Library for twelve years and burned nothing he was ordered to; he hides what he is told to burn.",
+        "attitude": 5,
+        "relations": [],
+        "home": "loc_library",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_nika",
+        "name": "Nika Strand",
+        "pronouns": "she",
+        "age": 26,
+        "presence": "here",
+        "role": "an oil trader on the Night Market who sells charms under the counter",
+        "factionId": "fac_kin",
+        "tags": ["merchant", "smuggler", "charm-seller"],
+        "look": "Quick, dark-eyed woman of twenty-six in a patched coat with a dozen pockets, oil on her cuffs and a laugh like a struck match.",
+        "voice": "Flirts with everyone, haggles with everyone, means about half of it.",
+        "personality": ["bold", "mercenary"],
+        "goal": "Get rich enough to buy a house in the Lanterns, and protect Sister Vey while she does it.",
+        "secret": "The charms she sells are made by Sister Vey, and Nika has been learning to make them herself.",
+        "history": "Nika Strand ran away from the Terraces at fourteen and has sold oil on the Night Market since.",
+        "attitude": 10,
+        "relations": [{ "npcId": "npc_vey", "relation": "friend" }],
+        "home": "loc_night_market",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_odalys",
+        "name": "Odalys Fenn",
+        "pronouns": "she",
+        "age": 49,
+        "presence": "here",
+        "role": "reeve of the Terraces, who answers for the grain",
+        "factionId": "fac_wardens",
+        "tags": ["official", "reeve", "farmer"],
+        "look": "Weathered, square woman of forty-nine in a reeve's sash, a tally stick in her belt and earth under her nails.",
+        "voice": "Plain and tired, talks about the weather when she cannot talk about the grain.",
+        "personality": ["honest", "worn down"],
+        "goal": "Feed the Terraces through the winter without the Spire learning how much she has hidden.",
+        "secret": "The grain tallies she sends the Spire are false: she has hidden a winter's grain in the Seed Hall's crypt, and the Choir guards it without knowing.",
+        "history": "Odalys Fenn was elected reeve by the Terraces and confirmed by the Spire, and has been caught between them for eight years.",
+        "attitude": 5,
+        "relations": [
+          { "npcId": "npc_gideon", "relation": "hand" },
+          { "npcId": "npc_aldous", "relation": "rival" }
+        ],
+        "home": "loc_granary",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_aldous",
+        "name": "Aldous Wynne",
+        "pronouns": "he",
+        "age": 60,
+        "presence": "here",
+        "role": "Cantor of the Ashen Choir at the Seed Hall",
+        "factionId": "fac_choir",
+        "tags": ["priest", "chaplain", "zealot"],
+        "look": "Gaunt, silver-bearded man of sixty in a grey cassock dusted with ash he will not brush off, his voice still beautiful.",
+        "voice": "Speaks in the cadence of hymns, gently, and never seems to blink.",
+        "personality": ["devout", "ruthless"],
+        "goal": "Keep the Hollow sealed and the ash holy, and deliver the outsider to the Spire, willing or not, to make the sleepers' dream complete.",
+        "secret": "He knows the Tithed sleep in the Ward Chamber, from a vision he trusts more than any fact, and believes the outsider was sent to join them.",
+        "history": "Aldous Wynne was a lamplighter until the ash spoke to him at thirty; he has led the Choir for twenty years.",
+        "attitude": 0,
+        "relations": [{ "npcId": "npc_odalys", "relation": "rival" }],
+        "home": "loc_seed_hall",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_maren",
+        "name": "Maren Coyle",
+        "pronouns": "she",
+        "age": 35,
+        "presence": "here",
+        "role": "a lamp-farmer in the Lampfields and a singer in the Ashen Choir",
+        "factionId": "fac_choir",
+        "tags": ["farmer", "bereaved", "zealot"],
+        "look": "Sturdy, freckled woman of thirty-five with ash in her lashes, a lamp-pole hook over her shoulder and a mourning ribbon on her wrist.",
+        "voice": "Soft and earnest; hums the Choir's hymns between sentences.",
+        "personality": ["devout", "grieving"],
+        "goal": "Believe that her daughter Ilsa, Tithed three years ago, was taken somewhere holy.",
+        "secret": "She has begun to doubt: Ilsa's ribbon came down the Stair in a Warden's pocket, and Maren found it on the Night Market.",
+        "history": "Maren Coyle has tended the Lampfields since she married, and sung with the Choir since her daughter was Tithed.",
+        "attitude": 5,
+        "relations": [],
+        "home": "loc_lampfields",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_gideon",
+        "name": "Gideon Rusk",
+        "pronouns": "he",
+        "age": 41,
+        "presence": "here",
+        "role": "keeper of the Granary doors and scales",
+        "factionId": null,
+        "tags": ["guard", "porter", "mercenary"],
+        "look": "Huge, slow-moving man of forty-one with a shaved head, a cudgel through his belt and a kind, sleepy face.",
+        "voice": "Says 'that'll be the reeve's say' to everything, and means it.",
+        "personality": ["steady", "simple"],
+        "goal": "Keep the Granary doors, his pay and his quiet.",
+        "secret": "He has let the reeve's hidden grain out to the Kettle a sack at a time, for Mother Gall, who fed him as a boy.",
+        "history": "Gideon Rusk was a Scree boy that Mother Gall fed through a hungry winter; he has kept the Granary doors for fifteen years.",
+        "attitude": 5,
+        "relations": [
+          { "npcId": "npc_gall", "relation": "friend" },
+          { "npcId": "npc_odalys", "relation": "boss" }
+        ],
+        "home": "loc_granary",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_cassian",
+        "name": "Cassian Rhee",
+        "pronouns": "he",
+        "age": 66,
+        "presence": "here",
+        "role": "High Warden of the Hollow, who rules from the Spire",
+        "factionId": "fac_wardens",
+        "tags": ["ruler", "warden", "official"],
+        "look": "Spare, upright man of sixty-six in grey with a black collar, silver hair cropped close, and eyes that do not move when the rest of him does.",
+        "voice": "Gentle, almost kind, and entirely without doubt; speaks of the Covenant as if it were the weather.",
+        "personality": ["cold", "certain"],
+        "goal": "Keep the ward fed and the Tithing held, and the outsider gone before anyone believes what the outsider is.",
+        "secret": "He has read the founders' journal and knows the Thorn Kings fell two hundred years ago; he keeps the ward and the Tithing because without them the Wardens rule nothing.",
+        "history": "Cassian Rhee has been High Warden for twenty-two years, the longest since the founding; he has read every name at every Tithing himself.",
+        "attitude": -20,
+        "relations": [
+          { "npcId": "npc_ysolde", "relation": "employee" },
+          { "npcId": "npc_ivo", "relation": "employee" }
+        ],
+        "home": "loc_spire",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_ivo",
+        "name": "Ivo Sarn",
+        "pronouns": "he",
+        "age": 45,
+        "presence": "here",
+        "role": "Warden-Captain, who commands the district posts from the Warden Hall",
+        "factionId": "fac_wardens",
+        "tags": ["police", "warden", "officer", "chief"],
+        "look": "Solid, grey-cloaked man of forty-five with a close beard, a Warden's mace at his hip and the gate ledgers under his arm.",
+        "voice": "Calm and patient; lets silences run until you fill them, and writes down what you say.",
+        "personality": ["methodical", "conflicted"],
+        "goal": "Find the outsider before the High Warden loses patience, and keep his son's name out of the urn.",
+        "secret": "He has had his son Tam's name struck from this year's lot tiles, and put Jory Vane's in its place.",
+        "history": "Ivo Sarn has worn the grey for twenty-four years and been captain for nine; his wife died of the coughing sickness two winters ago.",
+        "attitude": -10,
+        "relations": [
+          { "npcId": "npc_cassian", "relation": "boss" },
+          { "npcId": "npc_petra", "relation": "employee" },
+          { "npcId": "npc_odo", "relation": "employee" }
+        ],
+        "home": "loc_warden_hall",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_petra",
+        "name": "Petra Lusk",
+        "pronouns": "she",
+        "age": 36,
+        "presence": "here",
+        "role": "a Warden sergeant on the district gates",
+        "factionId": "fac_wardens",
+        "tags": ["warden", "police", "watch", "corrupt", "enemy"],
+        "look": "Rangy woman of thirty-six with a broken nose, a grey cloak worn thin at the hem and a purse heavier than her pay.",
+        "voice": "Bored and sardonic; calls everybody 'citizen' and makes it sound like an insult.",
+        "personality": ["greedy", "pragmatic"],
+        "goal": "Get rich off the gates before the Spire notices, and be out of the grey by forty.",
+        "secret": "Silas Dray pays her to look away at the Delvings gate, and she sells the Kin the gate rota every week.",
+        "history": "Petra Lusk joined the Wardens to eat, and has eaten well ever since.",
+        "attitude": -5,
+        "relations": [{ "npcId": "npc_ivo", "relation": "boss" }],
+        "home": "loc_warden_hall",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_odo",
+        "name": "Odo Fell",
+        "pronouns": "he",
+        "age": 20,
+        "presence": "here",
+        "role": "a young Warden on guard at the Tithing Court",
+        "factionId": "fac_wardens",
+        "tags": ["warden", "police", "guard"],
+        "look": "Lanky Warden of twenty, his grey cloak too big for him, an earnest face and a spear he holds like it might bite.",
+        "voice": "Formal and nervous, recites regulations, and blushes when he forgets one.",
+        "personality": ["earnest", "doubting"],
+        "goal": "Do his duty, and find out why his sister's name was read at the Tithing two years ago when she was promised to the Wardens.",
+        "secret": "He has started counting the tiles that go into the urn, and the count never matches the roll.",
+        "history": "Odo Fell joined the Wardens at seventeen, the year after his sister Brenna was Tithed from the Terraces.",
+        "attitude": 0,
+        "relations": [{ "npcId": "npc_ivo", "relation": "boss" }],
+        "home": "loc_warden_hall",
+        "memories": [],
+        "alive": true,
+        "knownToPlayer": false,
+        "status": "free"
+      },
+      {
+        "id": "npc_founder",
+        "name": "Ilsabet Varr",
+        "pronouns": "she",
+        "age": 58,
+        "presence": "dead",
+        "role": "first High Warden of the Hollow, who led the founders down",
+        "factionId": null,
+        "tags": ["dead", "founder"],
+        "look": "A bronze statue in the Tithing Court: a tall woman in a long coat, one hand raised as if to stop someone.",
+        "voice": "Known only by the Covenant, which is read in her words at every gate each dawn.",
+        "personality": ["resolute", "frightened"],
+        "goal": "Keep her people hidden from the Thorn Kings forever.",
+        "secret": "She wrote in her own journal that the Ashfall was a story told to keep the children from climbing out.",
+        "history": "Ilsabet Varr led the founders down into the crater three hundred years ago and wrote the Covenant of the Sealing.",
+        "attitude": 0,
+        "relations": [],
+        "home": null,
+        "memories": [],
+        "alive": false,
+        "knownToPlayer": false,
+        "status": "dead",
+        "died": "the forty-first year of the Sealing, of age, in the Spire",
+        "buried": "loc_tithing_court"
+      }
+    ],
+    "factions": [
+      {
+        "id": "fac_wardens",
+        "name": "The Wardens of the Spire",
+        "goal": "Hold the Covenant: keep the Hollow sealed, the lot drawn and the ward fed, and be rid of the outsider before the districts believe what the outsider is.",
+        "methods": "A gate on every crossing, passes and ration chits, informers in every tavern, the cells under the Warden Hall, the urn at the Tithing Court and the Covenant read aloud at every gate at first bell.",
+        "clocks": [
+          {
+            "label": "Find the outsider",
+            "segments": 6,
+            "filled": 1,
+            "onComplete": {
+              "text": "Every Warden gate has the outsider's description by first bell: the height, the hair, clothes no loom in the Hollow wove. Captain Sarn has posted a reward of forty chits at each gate, and the pickers are reading it aloud to each other.",
+              "effects": [
+                { "op": "setFlag", "key": "outsiderWanted", "value": true },
+                { "op": "clockAdjust", "factionId": "fac_choir", "delta": 1 },
+                { "op": "playerPrice", "factor": 1.25, "days": 4 },
+                {
+                  "op": "addNews",
+                  "text": "The Wardens have posted the outsider's description at every gate, with forty chits for whoever brings them in.",
+                  "public": true
+                }
+              ]
+            }
+          },
+          {
+            "label": "Break the Undertow",
+            "segments": 8,
+            "filled": 0,
+            "onComplete": {
+              "text": "Wardens take the Great Forge and the Pithead in the same hour before dawn. They find the spearheads in the cold flue, and by first bell a dozen Undertow runners are in the cells under the Warden Hall.",
+              "requires": { "npcFree": ["npc_ivo"] },
+              "effects": [
+                { "op": "setFlag", "key": "undertowBroken", "value": true },
+                { "op": "clockAdjust", "factionId": "fac_undertow", "delta": -2 },
+                { "op": "factionRelation", "a": "fac_wardens", "b": "fac_undertow", "delta": -20 },
+                {
+                  "op": "addNews",
+                  "text": "The Wardens took the Great Forge and the Pithead before dawn, and a dozen Undertow runners are in the cells.",
+                  "public": true
+                }
+              ],
+              "alt": {
+                "text": "The Wardens turn out the Great Forge without Captain Sarn to lead them, find nothing worth hanging anyone for, and go away angrier than they came.",
+                "effects": [
+                  { "op": "factionRelation", "a": "fac_wardens", "b": "fac_undertow", "delta": -10 }
+                ]
+              }
+            }
+          }
+        ],
+        "activeClock": 0,
+        "relations": { "fac_undertow": -60, "fac_kin": -20, "fac_choir": 20 }
+      },
+      {
+        "id": "fac_undertow",
+        "name": "The Undertow",
+        "goal": "End the Tithing: prove the lot is rigged, then break the Spire open on Tithing night and show the districts where the Tithed go.",
+        "methods": "Runners between the districts, pass seals forged at the Great Forge, spearheads in a cold flue, meetings in the Cinder's back room, and the Delvings' long memory of Shaft Six.",
+        "clocks": [
+          {
+            "label": "Prove the lot is rigged",
+            "segments": 6,
+            "filled": 1,
+            "onComplete": {
+              "text": "The Spire's own list of this year's names, in the Wardens' hand, is nailed to the gate of every district by first bell, and beside it a copy of the Delvings roll with Jory Vane's name written in by a different pen.",
+              "requires": { "flagsUnset": ["undertowBroken"] },
+              "effects": [
+                { "op": "setFlag", "key": "lotExposed", "value": true },
+                { "op": "clockAdjust", "factionId": "fac_wardens", "delta": -1 },
+                { "op": "factionRelation", "a": "fac_undertow", "b": "fac_wardens", "delta": -10 },
+                {
+                  "op": "threadUpdate",
+                  "threadId": "thr_tithing",
+                  "status": "open",
+                  "knownToPlayer": true,
+                  "summary": "The Spire's own list of names is nailed to every district gate: the lot is rigged, and the whole Hollow knows it."
+                },
+                {
+                  "op": "addNews",
+                  "text": "Someone nailed the Spire's own list of Tithing names to every district gate: the lot is rigged.",
+                  "public": true
+                }
+              ],
+              "alt": {
+                "text": "Copies of the Spire's list go from hand to hand in the Delvings, but with the Undertow's runners in the cells nobody dares nail one to a gate.",
+                "effects": [
+                  {
+                    "op": "addNews",
+                    "text": "Copies of a list in the Wardens' hand are going round the Delvings; people say it is this year's Tithing.",
+                    "public": false
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Call the Rising",
+            "segments": 8,
+            "filled": 0,
+            "onComplete": {
+              "text": "Ilse Corran strikes the great anvil three times at lamplighting and it is heard in every district. By morning the Undertow have their spears out of the flue and runners at every gate: they will climb the Spire on Tithing night.",
+              "requires": { "npcFree": ["npc_ilse"], "flagsUnset": ["undertowBroken"] },
+              "effects": [
+                { "op": "setFlag", "key": "rising", "value": true },
+                { "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 },
+                { "op": "factionRelation", "a": "fac_undertow", "b": "fac_wardens", "delta": -20 },
+                {
+                  "op": "addNews",
+                  "text": "The great anvil rang three times at lamplighting: the Undertow mean to climb the Spire on Tithing night.",
+                  "public": true
+                }
+              ],
+              "alt": {
+                "text": "The Undertow meet in the Cinder's back room to call the Rising, and break up without a vote, nobody sure who is listening.",
+                "effects": [{ "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 }]
+              }
+            }
+          }
+        ],
+        "activeClock": 0,
+        "relations": { "fac_wardens": -60, "fac_kin": 10, "fac_choir": -30 }
+      },
+      {
+        "id": "fac_kin",
+        "name": "The Tunnel Kin",
+        "goal": "Own every crossing in the Hollow, over and under the walls, and dig out Shaft Nine before anyone else learns there is a way out.",
+        "methods": "Tunnels under every district wall, a Warden sergeant on the payroll, crates moved through the culvert under the weir, debts bought and collected at the Undercroft, and silence.",
+        "clocks": [
+          {
+            "label": "Dig out Shaft Nine",
+            "segments": 8,
+            "filled": 2,
+            "onComplete": {
+              "text": "Moth Kettering comes up out of Shaft Nine at first bell with daylight on their face, real daylight, and a fistful of green grass. The Kin have dug through the last of the fall, and there is a way out of the Hollow that is not the wall.",
+              "effects": [
+                { "op": "setFlag", "key": "shaftOpen", "value": true },
+                { "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 },
+                { "op": "factionRelation", "a": "fac_kin", "b": "fac_wardens", "delta": -10 },
+                {
+                  "op": "threadUpdate",
+                  "threadId": "thr_shaft",
+                  "status": "open",
+                  "knownToPlayer": true,
+                  "summary": "The Kin have dug through the fall in Shaft Nine, and there is a way out of the Hollow."
+                },
+                {
+                  "op": "addNews",
+                  "text": "Moth Kettering came up out of Shaft Nine with grass in their hand.",
+                  "public": false
+                }
+              ]
+            }
+          },
+          {
+            "label": "Sell the way out",
+            "segments": 6,
+            "filled": 0,
+            "onComplete": {
+              "text": "Silas Dray names his price for the walk down Shaft Nine, three hundred chits a head, and the Kin start selling places in the Undercroft by the knucklebone.",
+              "effects": [
+                { "op": "setFlag", "key": "kinSellPassage", "value": true },
+                { "op": "priceMultiplier", "factor": 1.2 },
+                { "op": "factionRelation", "a": "fac_kin", "b": "fac_undertow", "delta": -10 },
+                {
+                  "op": "addNews",
+                  "text": "The Tunnel Kin are selling something in the Undercroft for three hundred chits a head, and nobody will say what.",
+                  "public": true
+                }
+              ]
+            }
+          }
+        ],
+        "activeClock": 0,
+        "relations": { "fac_wardens": -20, "fac_undertow": 10, "fac_choir": -20 }
+      },
+      {
+        "id": "fac_choir",
+        "name": "The Ashen Choir",
+        "goal": "Keep the Hollow sealed and the ash holy, sing the districts to the Spire on Tithing night, and give the outsider to the sleepers as their due.",
+        "methods": "Hymns on the Ring road, ash on the forehead, the Seed Hall's crypt, grieving families, and a Cantor who has the High Warden's ear.",
+        "clocks": [
+          {
+            "label": "Sing the districts to the Spire",
+            "segments": 6,
+            "filled": 1,
+            "onComplete": {
+              "text": "The Ashen Choir walks the whole Ring road singing, two hundred strong with ash on their faces, and stops at every district gate to read the names of that district's Tithed. Half the Terraces walk behind them.",
+              "requires": { "npcFree": ["npc_aldous"] },
+              "effects": [
+                { "op": "setFlag", "key": "choirMarch", "value": true },
+                { "op": "clockAdjust", "factionId": "fac_undertow", "delta": -1 },
+                { "op": "factionRelation", "a": "fac_choir", "b": "fac_undertow", "delta": -10 },
+                {
+                  "op": "addNews",
+                  "text": "The Ashen Choir walked the Ring road two hundred strong, singing the names of the Tithed at every gate.",
+                  "public": true
+                }
+              ],
+              "alt": {
+                "text": "The Ashen Choir gathers to walk the Ring road, but without the Cantor it sings one hymn at the Seed Hall door and goes home.",
+                "effects": []
+              }
+            }
+          },
+          {
+            "label": "Give the outsider to the Spire",
+            "segments": 8,
+            "filled": 0,
+            "onComplete": {
+              "text": "Cantor Aldous Wynne goes up to the Spire with the outsider's name, where they sleep and who feeds them, and the High Warden hears him out. The Wardens and the Choir come for the outsider together.",
+              "requires": {
+                "flagsSet": ["outsiderWanted"],
+                "npcFree": ["npc_aldous", "npc_cassian"]
+              },
+              "effects": [
+                { "op": "setFlag", "key": "outsiderOffered", "value": true },
+                { "op": "factionRelation", "a": "fac_choir", "b": "fac_wardens", "delta": 10 }
+              ],
+              "alt": {
+                "text": "The Ashen Choir sings outside every gate for the outsider to be given up, and nobody gives them up.",
+                "effects": [{ "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 }]
+              }
+            }
+          }
+        ],
+        "activeClock": 0,
+        "relations": { "fac_wardens": 20, "fac_undertow": -30, "fac_kin": -20 }
+      }
+    ],
+    "threads": [
+      {
+        "id": "thr_tithing",
+        "title": "The Tithing",
+        "summary": "Every autumn the Spire draws one name from each district, and the Tithed go up the Old Stair and are never seen again. This year's lot is drawn at the Tithing Court on day 8, and the Tithed go up on day 20.",
+        "status": "open",
+        "knownToPlayer": false,
+        "linkedIds": [
+          "fac_wardens",
+          "fac_undertow",
+          "npc_cassian",
+          "npc_orla",
+          "npc_jory",
+          "npc_odo",
+          "npc_ivo",
+          "loc_tithing_court",
+          "loc_tally_house"
+        ],
+        "reward": "charm"
+      },
+      {
+        "id": "thr_ward",
+        "title": "The violet star",
+        "summary": "The ward burns over the Spire day and night. The Covenant says it hides the Hollow from the Thorn Kings. The ash comes down from it, and nobody has asked what it burns.",
+        "status": "open",
+        "knownToPlayer": false,
+        "linkedIds": [
+          "npc_ysolde",
+          "npc_vey",
+          "npc_sallow",
+          "npc_pell",
+          "npc_aldous",
+          "npc_cassian",
+          "loc_spire",
+          "loc_ward_chamber",
+          "loc_ashwrights",
+          "loc_library"
+        ],
+        "reward": "wits"
+      },
+      {
+        "id": "thr_water",
+        "title": "The falling mere",
+        "summary": "The Black Mere drops a little every week. The deep pumps under the Pumphouse are failing, and the Spire has ordered the pump-master to say nothing.",
+        "status": "open",
+        "knownToPlayer": false,
+        "linkedIds": [
+          "npc_tobiah",
+          "npc_lisbet",
+          "npc_fenn",
+          "npc_ilse",
+          "loc_pumphouse",
+          "loc_weir",
+          "loc_undercistern"
+        ],
+        "reward": "might"
+      },
+      {
+        "id": "thr_shaft",
+        "title": "Shaft Nine",
+        "summary": "Shaft Nine at the Pithead fell in last midwinter, Harrow Pike says, and he sealed it himself. The Tunnel Kin go down it every night.",
+        "status": "open",
+        "knownToPlayer": false,
+        "linkedIds": [
+          "fac_kin",
+          "npc_harrow",
+          "npc_moth",
+          "npc_silas",
+          "loc_shaft_nine",
+          "loc_pithead"
+        ],
+        "reward": "stealth"
+      }
+    ],
+    "seeds": [
+      {
+        "id": "seed_rope_watch",
+        "cause": "Sergeant Petra Lusk has heard about the rope end over the Rockfall.",
+        "effect": "Sergeant Petra Lusk and two Wardens come down to the Rockfall at first bell and stand looking up at the rope end for a long time. She asks the pickers, one at a time, whether anyone came down it, and writes the answers in a little book.",
+        "trigger": { "type": "day", "value": 3 },
+        "requires": { "npcFree": ["npc_petra"] },
+        "effects": [
+          { "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 },
+          {
+            "op": "addNews",
+            "text": "Wardens were at the Rockfall at first bell, asking the pickers who came down the rope.",
+            "public": true
+          }
+        ],
+        "alt": {
+          "text": "Two Wardens come to the Rockfall at first bell, look up at the rope end and go away without asking anyone anything."
+        },
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_relic_box",
+        "cause": "Bran Rook has left the relic box under his scale unlocked.",
+        "effect": "Under the plank table at the Picker Yards the relic box sits with its lid up for once: a tin cup, a cracked lens, a knife with a maker's stamp nobody in the Hollow uses, and a printed card of a green valley under a blue sky.",
+        "trigger": { "type": "location", "value": "loc_picker_yards" },
+        "notBeforeDay": 2,
+        "effects": [
+          {
+            "op": "placeItem",
+            "name": "Printed card of a green valley",
+            "notes": "A stiff printed card, a green valley under a blue sky, the colours too bright for the Hollow."
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_mere_drop",
+        "cause": "The deep pumps have lost another hand's breadth of the mere.",
+        "effect": "The Black Mere has dropped a hand's breadth overnight, and the weir's iron gate stands out of the water for the first time anyone remembers, green with slime. Tobiah Marsh stands on the weir looking at it and will not answer anyone.",
+        "trigger": { "type": "day", "value": 4 },
+        "requires": { "npcFree": ["npc_tobiah"] },
+        "effects": [
+          {
+            "op": "addNews",
+            "text": "The Black Mere dropped a hand's breadth overnight, and the weir gate is out of the water.",
+            "public": true
+          }
+        ],
+        "alt": {
+          "text": "The Black Mere has dropped a hand's breadth overnight, and nobody at the Pumphouse will say why."
+        },
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_kin_crate",
+        "cause": "The Kin have a crate waiting in the culvert under the weir.",
+        "effect": "In the culvert under the weir a crate floats against the iron grate, roped shut and tarred: pick-heads, lamp oil, and a coil of new rope longer than anyone in the Hollow has a use for.",
+        "trigger": { "type": "location", "value": "loc_weir" },
+        "notBeforeDay": 3,
+        "effects": [
+          {
+            "op": "placeItem",
+            "name": "Kin crate",
+            "notes": "Pick-heads, lamp oil and a long coil of new rope, roped shut and tarred."
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_forge_search",
+        "cause": "Captain Sarn has heard from the Cinder about spearheads at the Great Forge.",
+        "effect": "Wardens turn out the Great Forge at first bell on Captain Sarn's order, overturning the coal and sounding the walls with mallets. Ilse Corran stands at the anvil with her arms folded and watches them do it.",
+        "trigger": { "type": "day", "value": 6 },
+        "requires": { "npcFree": ["npc_ivo", "npc_ilse"] },
+        "effects": [
+          { "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 },
+          { "op": "factionRelation", "a": "fac_wardens", "b": "fac_undertow", "delta": -10 },
+          {
+            "op": "addNews",
+            "text": "The Wardens turned out the Great Forge at first bell, looking for spears.",
+            "public": true
+          }
+        ],
+        "alt": {
+          "text": "Wardens turn out the Great Forge at first bell, find nothing, and leave the coal all over the floor."
+        },
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_jory_asks",
+        "cause": "Jory Vane is afraid his name is in the urn.",
+        "effect": "Jory Vane asks to talk somewhere private, and asks, too fast, whether it is true there is a world up there, and whether a person could get to it before the lot is drawn.",
+        "trigger": { "type": "npc", "value": "npc_jory" },
+        "notBeforeDay": 2,
+        "requires": { "flagsUnset": ["undertowBroken"] },
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_vey_offer",
+        "cause": "Sister Vey has been waiting for the outsider.",
+        "effect": "Sister Vey takes your hand to read the ash on it and goes very still. Then she says, low, that she can teach you what she knows of ashcraft, if you will promise to use it on the Spire and on nothing else.",
+        "trigger": { "type": "npc", "value": "npc_vey" },
+        "notBeforeDay": 3,
+        "effects": [
+          {
+            "op": "addMemory",
+            "npcId": "npc_vey",
+            "text": "Offered to teach the outsider ashcraft, for a promise to use it on the Spire.",
+            "weight": 2,
+            "act": "own"
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_choir_procession",
+        "cause": "The Ashen Choir is walking the Ring road.",
+        "effect": "The Ashen Choir comes down the Ring road at lamplighting, a hundred voices with ash on their foreheads, singing the names of the Tithed. Cantor Aldous Wynne walks in front, and he stops in front of you and looks at you for a long moment before he walks on.",
+        "trigger": { "type": "clock", "value": "fac_choir:3" },
+        "requires": { "npcFree": ["npc_aldous"] },
+        "effects": [
+          {
+            "op": "addNews",
+            "text": "The Ashen Choir walked the Ring road at lamplighting, singing the names of the Tithed.",
+            "public": true
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_shaft_breath",
+        "cause": "The Kin are close to the end of the fall in Shaft Nine.",
+        "effect": "Cold air breathes out of the boarded mouth of Shaft Nine, steady as a sleeper's breath, and it smells of rain on grass, a smell nobody in the Hollow has a word for.",
+        "trigger": { "type": "location", "value": "loc_shaft_nine" },
+        "notBeforeDay": 5,
+        "effects": [
+          {
+            "op": "threadUpdate",
+            "threadId": "thr_shaft",
+            "status": "open",
+            "knownToPlayer": true,
+            "summary": "Air comes out of Shaft Nine that smells of rain on grass: the shaft goes somewhere."
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_new_pumps",
+        "cause": "Lisbet Marsh needs Kilns iron for her new pumps, and someone she trusts to get it for her.",
+        "effect": "Lisbet Marsh catches your sleeve at the Pumphouse door, grease to the elbows, and says Ilse Corran has cast her the iron at last because you asked: the new deep pump goes in tonight, and the mere will hold.",
+        "trigger": { "type": "npc", "value": "npc_lisbet" },
+        "notBeforeDay": 6,
+        "requires": {
+          "npcFree": ["npc_lisbet", "npc_ilse"],
+          "relAtLeast": { "npc_lisbet": { "trust": 30 } }
+        },
+        "effects": [
+          { "op": "setFlag", "key": "pumpsMended", "value": true },
+          {
+            "op": "threadUpdate",
+            "threadId": "thr_water",
+            "status": "open",
+            "knownToPlayer": true,
+            "summary": "Lisbet Marsh has her iron and a new deep pump is going in: the mere may hold."
+          },
+          {
+            "op": "addNews",
+            "text": "Lisbet Marsh has new iron from the Great Forge for the deep pumps.",
+            "public": true
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      },
+      {
+        "id": "seed_odo_count",
+        "cause": "Odo Fell has counted the tiles in the urn and the count never matches the roll.",
+        "effect": "Odo Fell asks to talk somewhere private, red to the ears, and tells you he counted the tiles that went into the urn last year and the year before, and the count never matched the roll. He does not know who else to tell.",
+        "trigger": { "type": "npc", "value": "npc_odo" },
+        "notBeforeDay": 4,
+        "effects": [
+          {
+            "op": "addMemory",
+            "npcId": "npc_odo",
+            "text": "Told the outsider the tiles in the urn never match the roll.",
+            "weight": 2,
+            "act": "own"
+          }
+        ],
+        "fired": false,
+        "hidden": true
+      }
+    ],
+    "rumours": [
+      {
+        "id": "rum_lot_rigged",
+        "text": "The lot is no lot: the Spire sends the tally-mistresses the names it wants, and they write them on the tiles that go in the urn.",
+        "true": true,
+        "sourceNpcId": "npc_orla",
+        "tellerIds": ["npc_odo", "npc_harrow"],
+        "threadId": "thr_tithing",
+        "heard": false
+      },
+      {
+        "id": "rum_ivo_son",
+        "text": "Captain Ivo Sarn's boy Tam was due for the lot this year, and his name is not on the Spire's roll.",
+        "true": true,
+        "sourceNpcId": "npc_orla",
+        "tellerIds": ["npc_petra"],
+        "threadId": "thr_tithing",
+        "leverageOver": "npc_ivo",
+        "heard": false
+      },
+      {
+        "id": "rum_tithed_sleep",
+        "text": "The Tithed are not serving anyone. They are asleep at the top of the Spire, ring on ring of them, and the ash is what they dream.",
+        "true": true,
+        "sourceNpcId": "npc_vey",
+        "tellerIds": ["npc_sallow", "npc_nika"],
+        "threadId": "thr_ward",
+        "heard": false
+      },
+      {
+        "id": "rum_ash_rises",
+        "text": "The ash does not fall out of the sky. It rises off the Spire and comes down on the rest of us.",
+        "true": true,
+        "sourceNpcId": "npc_sallow",
+        "tellerIds": ["npc_gall", "npc_wren"],
+        "threadId": "thr_ward",
+        "heard": false
+      },
+      {
+        "id": "rum_kings_fell",
+        "text": "The Thorn Kings are gone. They fell two hundred years ago, and there is a book behind the Library's iron door that says so.",
+        "true": true,
+        "sourceNpcId": "npc_pell",
+        "tellerIds": ["npc_sallow"],
+        "threadId": "thr_ward",
+        "heard": false
+      },
+      {
+        "id": "rum_magister_nights",
+        "text": "The Magister of the Ashwrights goes up the Spire every night after the lamps are trimmed, and comes down grey in the face at first bell.",
+        "true": true,
+        "sourceNpcId": "npc_aurelian",
+        "tellerIds": ["npc_nika", "npc_pell"],
+        "threadId": "thr_ward",
+        "heard": false
+      },
+      {
+        "id": "rum_shaft_daylight",
+        "text": "Shaft Nine did not fall in. It broke through to daylight beyond the wall, and Harrow Pike sealed it himself.",
+        "true": true,
+        "sourceNpcId": "npc_moth",
+        "tellerIds": ["npc_jory"],
+        "threadId": "thr_shaft",
+        "heard": false
+      },
+      {
+        "id": "rum_kin_digging",
+        "text": "The Tunnel Kin go down Shaft Nine every night with picks and come back grey to the eyebrows.",
+        "true": true,
+        "sourceNpcId": "npc_fenn",
+        "tellerIds": ["npc_rook", "npc_ewan"],
+        "threadId": "thr_shaft",
+        "factionId": "fac_kin",
+        "heard": false
+      },
+      {
+        "id": "rum_pumps_failing",
+        "text": "The deep pumps are failing, and the Spire has told the pump-master to keep it quiet until the mere is gone.",
+        "true": true,
+        "sourceNpcId": "npc_lisbet",
+        "tellerIds": ["npc_dorrit", "npc_fenn"],
+        "threadId": "thr_water",
+        "heard": false
+      },
+      {
+        "id": "rum_petra_paid",
+        "text": "Sergeant Petra Lusk takes Kin money to look the other way at the Delvings gate, and sells them the gate rota every week.",
+        "true": true,
+        "sourceNpcId": "npc_silas",
+        "tellerIds": ["npc_moth", "npc_rook"],
+        "leverageOver": "npc_petra",
+        "heard": false
+      },
+      {
+        "id": "rum_ewan_informs",
+        "text": "Ewan Brisk at the Cinder sells what is said in his back room to Captain Sarn, for ration chits.",
+        "true": true,
+        "sourceNpcId": "npc_dorrit",
+        "tellerIds": ["npc_bastian"],
+        "leverageOver": "npc_ewan",
+        "heard": false
+      },
+      {
+        "id": "rum_spearheads",
+        "text": "There are a hundred spearheads hidden in the Great Forge's cold flue.",
+        "true": true,
+        "sourceNpcId": "npc_bastian",
+        "tellerIds": ["npc_jory"],
+        "factionId": "fac_undertow",
+        "heard": false
+      },
+      {
+        "id": "rum_grain_hidden",
+        "text": "Odalys Fenn's grain tallies to the Spire are false, and there is a winter's grain in the crypt under the Seed Hall.",
+        "true": true,
+        "sourceNpcId": "npc_gideon",
+        "tellerIds": ["npc_gall"],
+        "leverageOver": "npc_odalys",
+        "heard": false
+      },
+      {
+        "id": "rum_outsider_spy",
+        "text": "Whatever came down the wall is a Thorn King's spy, and the ash will choke the Hollow unless it is given to the Spire.",
+        "true": false,
+        "sourceNpcId": "npc_aldous",
+        "tellerIds": ["npc_maren"],
+        "factionId": "fac_choir",
+        "heard": false
+      },
+      {
+        "id": "rum_gall_climbed",
+        "text": "Ottilie Gall climbed the Old Stair once, thirty years ago, all the way to the top, and came back down.",
+        "true": true,
+        "sourceNpcId": "npc_gideon",
+        "tellerIds": ["npc_wren"],
+        "leverageOver": "npc_gall",
+        "heard": false
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_lot_drawn",
+        "day": 8,
+        "phase": "afternoon",
+        "locationId": "loc_tithing_court",
+        "title": "The drawing of the lot",
+        "attendees": ["npc_cassian", "npc_orla", "npc_ivo", "npc_odo", "npc_aldous", "npc_jory"],
+        "branches": [
+          {
+            "when": { "flagsSet": ["lotExposed"], "npcFree": ["npc_cassian"] },
+            "text": "High Warden Cassian Rhee puts his hand into the urn, and the crowd in the Tithing Court starts reading the Spire's own list aloud before he can draw: seven names, in the Wardens' hand, one for each district. He draws seven tiles, and they are the same seven. The court goes silent, then it does not.",
+            "effects": [
+              { "op": "setFlag", "key": "lotDrawn", "value": true },
+              { "op": "setFlag", "key": "lotBroken", "value": true },
+              { "op": "clockAdjust", "factionId": "fac_undertow", "delta": 2 },
+              { "op": "factionRelation", "a": "fac_wardens", "b": "fac_undertow", "delta": -20 },
+              {
+                "op": "addNews",
+                "text": "At the drawing of the lot the crowd read out the Spire's list before the High Warden drew, and the tiles matched it name for name.",
+                "public": true
+              }
+            ]
+          },
+          {
+            "when": { "npcFree": ["npc_cassian", "npc_jory"] },
+            "text": "High Warden Cassian Rhee draws seven tiles from the urn and reads seven names, one for each district, in a voice that carries to the gates. The Delvings' tile says Jory Vane. Jory does not move. Harrow Pike's crew closes round him like a fist.",
+            "effects": [
+              { "op": "setFlag", "key": "lotDrawn", "value": true },
+              { "op": "setFlag", "key": "joryTithed", "value": true },
+              { "op": "clockAdjust", "factionId": "fac_undertow", "delta": 1 },
+              {
+                "op": "threadUpdate",
+                "threadId": "thr_tithing",
+                "status": "open",
+                "knownToPlayer": true,
+                "summary": "The lot is drawn. Jory Vane is the Delvings' Tithe, and the Tithed go up the Old Stair on day 20."
+              },
+              {
+                "op": "addNews",
+                "text": "The lot is drawn: Jory Vane goes up the Stair for the Delvings, with six others.",
+                "public": true
+              }
+            ]
+          }
+        ],
+        "default": {
+          "text": "The lot is drawn at the Tithing Court in front of a silent crowd: seven tiles, seven names, one for each district. The Wardens read each name at its district's gate by lamplighting, and the families paint them on the boards.",
+          "effects": [
+            { "op": "setFlag", "key": "lotDrawn", "value": true },
+            {
+              "op": "threadUpdate",
+              "threadId": "thr_tithing",
+              "status": "open",
+              "knownToPlayer": true,
+              "summary": "The lot is drawn: seven names, and the Tithed go up the Old Stair on day 20."
+            },
+            {
+              "op": "addNews",
+              "text": "The lot is drawn: seven names, one for each district, read at every gate by lamplighting.",
+              "public": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "evt_water_halved",
+        "day": 14,
+        "phase": "morning",
+        "locationId": "loc_pumphouse",
+        "title": "The water ration is halved",
+        "attendees": ["npc_tobiah", "npc_lisbet", "npc_ivo"],
+        "branches": [
+          {
+            "when": { "flagsSet": ["pumpsMended"], "npcFree": ["npc_ivo"] },
+            "text": "Captain Ivo Sarn comes to the Pumphouse to read the order halving the water, and finds the deep pumps running on Lisbet Marsh's new iron, the mere already rising up the weir gate. He folds the order and puts it back in his coat.",
+            "effects": [
+              {
+                "op": "threadUpdate",
+                "threadId": "thr_water",
+                "status": "resolved",
+                "knownToPlayer": true,
+                "summary": "Lisbet Marsh's new pumps are running, and the Black Mere is rising again."
+              },
+              {
+                "op": "addNews",
+                "text": "The deep pumps are running on new iron, and the water ration stays whole.",
+                "public": true
+              }
+            ]
+          },
+          {
+            "when": { "flagsSet": ["pumpsMended"] },
+            "text": "The order halving the water never comes: the deep pumps are running on Lisbet Marsh's new iron, and the mere is rising up the weir gate again.",
+            "effects": [
+              {
+                "op": "threadUpdate",
+                "threadId": "thr_water",
+                "status": "resolved",
+                "knownToPlayer": true,
+                "summary": "Lisbet Marsh's new pumps are running, and the Black Mere is rising again."
+              },
+              {
+                "op": "addNews",
+                "text": "The deep pumps are running on new iron, and the water ration stays whole.",
+                "public": true
+              }
+            ]
+          },
+          {
+            "when": { "npcFree": ["npc_tobiah"] },
+            "text": "Tobiah Marsh reads the Spire's order at the Pumphouse door with his hands shaking: from today every district draws half its water ration, the Spire excepted. The queue at the Cisterns gate is a hundred long by noon.",
+            "effects": [
+              { "op": "setFlag", "key": "waterHalved", "value": true },
+              { "op": "priceMultiplier", "factor": 1.15 },
+              { "op": "clockAdjust", "factionId": "fac_undertow", "delta": 1 },
+              {
+                "op": "threadUpdate",
+                "threadId": "thr_water",
+                "status": "open",
+                "knownToPlayer": true,
+                "summary": "The water ration is halved in every district but the Spire, and the mere is still falling."
+              },
+              {
+                "op": "addNews",
+                "text": "The water ration is halved in every district but the Spire.",
+                "public": true
+              }
+            ]
+          }
+        ],
+        "default": {
+          "text": "A Warden reads the Spire's order at the Pumphouse door: from today every district draws half its water ration, the Spire excepted.",
+          "effects": [
+            { "op": "setFlag", "key": "waterHalved", "value": true },
+            { "op": "priceMultiplier", "factor": 1.15 },
+            { "op": "clockAdjust", "factionId": "fac_undertow", "delta": 1 },
+            {
+              "op": "addNews",
+              "text": "The water ration is halved in every district but the Spire.",
+              "public": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "evt_tithing_night",
+        "day": 20,
+        "phase": "evening",
+        "locationId": "loc_tithing_court",
+        "title": "Tithing night",
+        "attendees": ["npc_cassian", "npc_ivo", "npc_aldous", "npc_ilse", "npc_harrow", "npc_vey"],
+        "branches": [
+          {
+            "when": { "flagsSet": ["rising"], "npcFree": ["npc_ilse", "npc_vey"] },
+            "text": "At lamplighting the Undertow come out of every district at once with spears from the cold flue, and the Warden gates open in front of them or go down. They carry Sister Vey up the Old Stair on a door, and at the top she puts both hands on the ward. The violet star goes out. For the first time in three hundred years no ash falls on the Hollow, and up in the Ward Chamber the sleepers begin to wake.",
+            "effects": [
+              { "op": "setFlag", "key": "wardBroken", "value": true },
+              {
+                "op": "threadUpdate",
+                "threadId": "thr_ward",
+                "status": "resolved",
+                "knownToPlayer": true,
+                "summary": "The ward is broken and the Tithed are waking in the Ward Chamber."
+              },
+              {
+                "op": "threadUpdate",
+                "threadId": "thr_tithing",
+                "status": "resolved",
+                "knownToPlayer": true,
+                "summary": "There will be no more Tithings: the ward is gone."
+              },
+              {
+                "op": "addNews",
+                "text": "The violet star has gone out, and the ash has stopped falling.",
+                "public": true
+              }
+            ]
+          },
+          {
+            "when": { "flagsSet": ["rising"], "npcFree": ["npc_ilse"] },
+            "text": "The Undertow storm the Ring road at lamplighting and reach the foot of the Spire, but there is nobody among them who can touch the ward, and the Wardens hold the Old Stair with crossbows. By midnight the Rising is broken, and the Tithed are taken up the Stair over the bodies.",
+            "effects": [
+              { "op": "setFlag", "key": "risingCrushed", "value": true },
+              { "op": "clockAdjust", "factionId": "fac_undertow", "delta": -2 },
+              {
+                "op": "addNews",
+                "text": "The Rising broke at the foot of the Spire, and the Tithed went up the Stair over the dead.",
+                "public": true
+              }
+            ]
+          },
+          {
+            "when": { "flagsSet": ["lotExposed"] },
+            "text": "The seven Tithed come to the Tithing Court and will not climb. Their districts stand behind them on the Ring road, thousands, silent, and the Wardens on the Old Stair look at the crowd and do not come down. The High Warden waits at the top until midnight, and then the Spire's door closes.",
+            "effects": [
+              { "op": "setFlag", "key": "tithingRefused", "value": true },
+              { "op": "clockAdjust", "factionId": "fac_wardens", "delta": -1 },
+              {
+                "op": "addNews",
+                "text": "The Tithed would not climb the Stair, and the Wardens did not come down for them.",
+                "public": true
+              }
+            ]
+          }
+        ],
+        "default": {
+          "text": "At lamplighting the seven Tithed walk up the Old Stair one by one, the Ashen Choir singing below and the Wardens with lanterns at every turn. The violet star burns brighter for an hour afterwards, and the ash falls thick all night.",
+          "effects": [
+            { "op": "setFlag", "key": "tithedTaken", "value": true },
+            {
+              "op": "addNews",
+              "text": "The Tithed went up the Old Stair at lamplighting, and the ash fell thick all night.",
+              "public": true
+            }
+          ]
+        }
+      }
+    ],
+    "epilogue": {
+      "onDay": 21,
+      "orFlagsSet": ["outsiderOffered"],
+      "branches": [
+        {
+          "when": { "flagsSet": ["wardBroken"] },
+          "text": "No ash falls on the Hollow. The sky over the crater is grey, then pale, then for one hour at noon a blue nobody living has seen, and people stand in the streets of every district with their faces turned up. In the Ward Chamber the sleepers are waking, slowly, some of them after forty years; Mother Gall has gone up the Old Stair to look for her son. The Warden gates stand open. Nobody knows yet who rules the Hollow, or whether anyone should.",
+          "effects": [
+            {
+              "op": "plantSeed",
+              "seed": {
+                "id": "seed_after_wake",
+                "cause": "One of the woken Tithed is asking for the outsider by name.",
+                "effect": "A thin woman in the rags of a Tithe's grey shift finds you and says she dreamed you coming down the wall, years before you came.",
+                "trigger": { "type": "day", "value": 23 },
+                "fired": false,
+                "hidden": true
+              }
+            }
+          ]
+        },
+        {
+          "when": { "flagsSet": ["outsiderOffered"] },
+          "text": "They come for you at the dark hour, Wardens in grey and the Choir in ash, and carry you up the Old Stair under the violet star while the Cantor sings. At the top is a round room of stone couches, ring on ring of them, and the sleepers breathing slow. They lay you on a couch whose name has been worn smooth. The ash rises off you like smoke off a banked fire, and in the Hollow below, it falls.",
+          "effects": [
+            {
+              "op": "threadUpdate",
+              "threadId": "thr_tithing",
+              "status": "failed",
+              "knownToPlayer": true,
+              "summary": "The outsider was given to the Spire."
+            }
+          ]
+        },
+        {
+          "when": { "flagsSet": ["risingCrushed"] },
+          "text": "The Rising is over. The Wardens hang eleven of the Undertow at the gates of their own districts, and Ilse Corran is not among them only because nobody can find her. The ration is halved again, the Kilns are walled off from the Ring, and the ash falls thicker than anyone remembers. In the Cinder they say the outsider brought it on them.",
+          "effects": [
+            {
+              "op": "threadUpdate",
+              "threadId": "thr_tithing",
+              "status": "failed",
+              "knownToPlayer": true,
+              "summary": "The Rising was broken and the Tithing goes on."
+            }
+          ]
+        },
+        {
+          "when": { "flagsSet": ["shaftOpen"] },
+          "text": "Shaft Nine runs a mile under the crater wall and comes out in a cleft of rock among dead pines, with the Marches spread green beneath it. The Kin know the way now, and so do you. Some nights a line of people goes down it with lamps shuttered: miners, pickers, a glassblower, a girl with a picker's sack. Whatever happens in the Hollow, there is a way out of it that is not the wall.",
+          "effects": [
+            {
+              "op": "plantSeed",
+              "seed": {
+                "id": "seed_after_shaft",
+                "cause": "Silas Dray wants to know who else knows the way out.",
+                "effect": "Silas Dray sits down across from you without asking and wants to know, between friends, who else you have shown the way out.",
+                "trigger": { "type": "npc", "value": "npc_silas" },
+                "fired": false,
+                "hidden": true
+              }
+            }
+          ]
+        },
+        {
+          "when": { "flagsSet": ["lotExposed"] },
+          "text": "Nobody went up the Stair this year. The Spire's door stays shut, the Wardens keep to the gates, and in every district the boards of names have a new line painted under the last one: NONE. The ward still burns, the ash still falls, and the High Warden has not been seen since Tithing night. You stay. Everyone wants to know what the outsider means to do next.",
+          "effects": [
+            {
+              "op": "plantSeed",
+              "seed": {
+                "id": "seed_after_refusal",
+                "cause": "Captain Sarn wants to talk to the outsider without the High Warden knowing.",
+                "effect": "Captain Ivo Sarn, out of his grey cloak for once, asks to talk somewhere private and says the Spire cannot hold the Hollow much longer, and he wants to know who will.",
+                "trigger": { "type": "npc", "value": "npc_ivo" },
+                "fired": false,
+                "hidden": true
+              }
+            }
+          ]
+        }
+      ],
+      "default": {
+        "text": "The Tithed went up the Stair, and the boards of names are a line longer in every district. The ward burns, the ash falls, and the gates open at first bell with the Covenant read aloud. You are still here: one more stranger in the Scree with grey to the knees, and whatever you know, you know it quietly. The Hollow waits for next autumn, the way it always has.",
+        "effects": [
+          {
+            "op": "threadUpdate",
+            "threadId": "thr_tithing",
+            "status": "failed",
+            "knownToPlayer": true,
+            "summary": "The Tithed went up the Stair, and the Tithing goes on."
+          }
+        ]
+      }
+    },
+    "tables": {
+      "npc": {
+        "firstNames": [
+          "Abel",
+          "Brisa",
+          "Corin",
+          "Della",
+          "Edda",
+          "Fitch",
+          "Greer",
+          "Hale",
+          "Ines",
+          "Jessamy",
+          "Kell",
+          "Lark",
+          "Mabry",
+          "Nell",
+          "Osric",
+          "Perrin",
+          "Quill",
+          "Rowan",
+          "Sabine",
+          "Tamsin",
+          "Ulric",
+          "Verity",
+          "Wynn",
+          "Yorick",
+          "Zella"
+        ],
+        "occupations": [
+          "picker",
+          "ore-carter",
+          "pump-hand",
+          "lamplighter",
+          "glass-grinder",
+          "bellows boy",
+          "chit-counter",
+          "water-carrier",
+          "tally clerk",
+          "ash-sweeper",
+          "oil presser",
+          "wheat-cutter",
+          "gate porter",
+          "tunnel runner",
+          "soap-boiler",
+          "net-mender",
+          "charcoal burner",
+          "rope-maker",
+          "candle-dipper",
+          "knucklebone dealer"
+        ]
+      },
+      "location": {
+        "types": [
+          "oil store",
+          "ash pit",
+          "rope walk",
+          "cooperage",
+          "shuttered stall",
+          "charcoal shed",
+          "tannery",
+          "cold cellar",
+          "pump shed",
+          "rag house"
+        ],
+        "details": [
+          "a lamp that gutters in no draught",
+          "a Covenant notice nailed over an older one",
+          "a door barred from the outside",
+          "ash drifted against the inside wall",
+          "a board of names, half of them painted over",
+          "a cistern grate that breathes cold air",
+          "chalk marks on the lintel in the Kin's hand",
+          "a cot behind a curtain"
+        ],
+        "problems": [
+          "the Wardens closed it for a Covenant breach",
+          "the ash has got into everything",
+          "it owes the Undercroft more than it is worth",
+          "its water ration was cut first",
+          "its keeper was Tithed and nobody has taken it on",
+          "the Choir has marked its door"
+        ]
+      },
+      "items": {
+        "goods": [
+          {
+            "name": "Bowl of soup",
+            "price": 2,
+            "kind": "food",
+            "synonyms": ["soup", "a bowl", "a hot meal"]
+          },
+          { "name": "Barley bread", "price": 1, "kind": "food", "synonyms": ["bread", "a loaf"] },
+          {
+            "name": "Plate of mere eel and greens",
+            "price": 6,
+            "kind": "food",
+            "synonyms": ["eel", "a meal", "a plate"]
+          },
+          {
+            "name": "Mug of ash-beer",
+            "price": 2,
+            "kind": "drink",
+            "synonyms": ["beer", "a beer", "ash-beer"]
+          },
+          {
+            "name": "Cup of black barley spirit",
+            "price": 4,
+            "kind": "drink",
+            "synonyms": ["spirit", "a cup", "barley spirit", "a drink"]
+          },
+          {
+            "name": "Water ration",
+            "price": 1,
+            "kind": "drink",
+            "synonyms": ["water", "a ration", "clean water"]
+          },
+          {
+            "name": "Night on a cot at the Cinder",
+            "price": 8,
+            "kind": "service",
+            "synonyms": ["a cot", "a bed", "a room", "a night"]
+          },
+          {
+            "name": "Hot bath",
+            "price": 3,
+            "kind": "service",
+            "synonyms": ["a bath", "the baths"]
+          },
+          {
+            "name": "Salve and bandage",
+            "price": 10,
+            "kind": "service",
+            "synonyms": ["salve", "patching up", "a healer"]
+          },
+          {
+            "name": "Day pass for one gate",
+            "price": 15,
+            "kind": "service",
+            "synonyms": ["a pass", "a gate pass", "a day pass"]
+          },
+          {
+            "name": "Flask of lamp oil",
+            "price": 5,
+            "kind": "good",
+            "synonyms": ["oil", "lamp oil"]
+          },
+          {
+            "name": "Shuttered lamp",
+            "price": 12,
+            "kind": "good",
+            "synonyms": ["a lamp", "a lantern"]
+          },
+          { "name": "Coil of rope", "price": 10, "kind": "good", "synonyms": ["rope", "a rope"] },
+          {
+            "name": "Pick-head",
+            "price": 9,
+            "kind": "good",
+            "synonyms": ["a pick", "a pick-head"]
+          },
+          { "name": "Iron knife", "price": 8, "kind": "good", "synonyms": ["a knife", "a blade"] },
+          {
+            "name": "Grey wool cloak",
+            "price": 14,
+            "kind": "good",
+            "synonyms": ["a cloak", "a grey cloak"]
+          },
+          { "name": "Ash-mask", "price": 3, "kind": "good", "synonyms": ["a mask", "a scarf"] },
+          {
+            "name": "Set of knucklebones",
+            "price": 2,
+            "kind": "good",
+            "synonyms": ["knucklebones", "bones", "dice"]
+          },
+          {
+            "name": "Ward charm",
+            "price": 20,
+            "kind": "good",
+            "synonyms": ["a charm", "a ward charm"]
+          },
+          {
+            "name": "Forged pass seal",
+            "price": 60,
+            "kind": "good",
+            "synonyms": ["a forged pass", "a seal", "a forged seal"]
+          }
+        ],
+        "trinkets": [
+          "a Tithe tile with a name scratched off",
+          "a green glass bead from outside",
+          "a Warden's brass button",
+          "a child's ash-doll",
+          "a lamp-wick wound on a bone",
+          "a picker's tally stick",
+          "a copper chit bent double for luck",
+          "a pressed wheat-ear from the Terraces"
+        ]
+      },
+      "complications": [
+        { "text": "it takes far longer than it should", "tiers": ["both"], "kinds": ["any"] },
+        {
+          "text": "you get it, but you open your hand on sharp rock doing it",
+          "tiers": ["partial"],
+          "kinds": ["physical"],
+          "effects": [{ "op": "playerHp", "delta": -1 }]
+        },
+        {
+          "text": "it costs more than you meant to spend",
+          "tiers": ["partial"],
+          "kinds": ["social"]
+        },
+        {
+          "text": "{witness} goes along with it, but wants a favour back",
+          "tiers": ["partial"],
+          "kinds": ["social"],
+          "needsPerson": true
+        },
+        {
+          "text": "{witness} notices more than you would like, including your accent",
+          "tiers": ["partial"],
+          "kinds": ["social", "stealth"],
+          "needsPerson": true
+        },
+        {
+          "text": "a Warden's whistle goes behind you",
+          "tiers": ["partial", "failure"],
+          "kinds": ["stealth"]
+        },
+        {
+          "text": "{witness} takes it personally",
+          "tiers": ["failure"],
+          "kinds": ["social"],
+          "needsPerson": true,
+          "effects": [{ "op": "attitudeDelta", "npcId": "{witnessId}", "delta": -5 }]
+        },
+        {
+          "text": "you slip on wet ash and come down hard",
+          "tiers": ["failure"],
+          "kinds": ["physical"],
+          "effects": [{ "op": "playerHp", "delta": -1 }]
+        },
+        {
+          "text": "a lamplighter on his round sees your face clearly",
+          "tiers": ["failure"],
+          "kinds": ["stealth"]
+        },
+        {
+          "text": "the ash in your lungs makes you cough at the worst moment",
+          "tiers": ["failure"],
+          "kinds": ["physical", "stealth"]
+        },
+        {
+          "text": "whatever ashcraft you reached for answers, and takes its price from your body",
+          "tiers": ["partial"],
+          "kinds": ["any"],
+          "notDay1": true,
+          "effects": [{ "op": "playerHp", "delta": -1 }]
+        }
+      ],
+      "weather": {
+        "spring": [
+          "A thin ash, the sky a pale grey",
+          "Ash falling thick as snow, every roof white",
+          "A warm wind off the Spire that smells of hot iron",
+          "Rain mixed with ash, the streets running grey",
+          "Still air, the ash hanging in it like fog",
+          "A clear hour at noon, the cliff tops showing"
+        ],
+        "summer": [
+          "A thin ash, the sky a pale grey",
+          "Close and hot, the ash sticking to every skin",
+          "A warm wind off the Spire that smells of hot iron",
+          "Ash falling thick as snow, every roof white",
+          "Still air, the ash hanging in it like fog",
+          "A storm of grey rain over the Black Mere"
+        ],
+        "autumn": [
+          "A thin ash, the sky a pale grey",
+          "Ash falling thick as snow, every roof white",
+          "A cold wind down the crater wall",
+          "Rain mixed with ash, the streets running grey",
+          "Still air, the ash hanging in it like fog",
+          "A clear hour at noon, the cliff tops showing"
+        ],
+        "winter": [
+          "A thin ash, the sky a pale grey",
+          "Ash and sleet together, ice on the gutters",
+          "A cold wind down the crater wall",
+          "Ash falling thick as snow, every roof white",
+          "Frost on the black rock, the mere steaming",
+          "Still air, the ash hanging in it like fog"
+        ]
+      }
+    },
+    "grudgeTemplates": [
+      {
+        "effect": "{npc} tells Captain Sarn that {player} was seen near a Warden gate after dark, and the Wardens start watching {player}.",
+        "kind": "police",
+        "about": ["theft"],
+        "dayOffset": [2, 4],
+        "effects": [
+          {
+            "op": "socialEvent",
+            "npcId": "npc_ivo",
+            "event": "crossed",
+            "d": { "w": -10, "t": -10 },
+            "text": "{npc} says {playerName} was hanging round a Warden gate after dark.",
+            "weight": 2,
+            "secondhand": true
+          }
+        ],
+        "public": false,
+        "notForTags": ["police"]
+      },
+      {
+        "effect": "{npc} tells half the district that {player} is a thief, and for days every stall charges {player} more and watches their hands.",
+        "kind": "money",
+        "dayOffset": [2, 3],
+        "effects": [
+          { "op": "playerPrice", "factor": 1.25, "days": 5 },
+          { "op": "reputationDelta", "key": "town", "delta": -5 }
+        ],
+        "public": true
+      },
+      {
+        "effect": "{npc} will not have {player} under their roof again, and says so to the door.",
+        "kind": "ban",
+        "dayOffset": [2, 3],
+        "effects": [
+          { "op": "banFrom", "locationId": "loc_cinder", "days": 3, "byNpcId": "{npcId}" }
+        ],
+        "public": true,
+        "forTags": ["bartender"]
+      },
+      {
+        "effect": "{npc} catches {player} alone in an alley and puts them into a wall, hard, as a warning.",
+        "kind": "violence",
+        "about": ["violence", "insult"],
+        "dayOffset": [3, 5],
+        "effects": [
+          { "op": "playerHp", "delta": -2 },
+          { "op": "addCondition", "name": "Cracked rib", "effect": "-1 might", "days": 2 }
+        ],
+        "public": false,
+        "forTags": ["smuggler", "miner", "smith", "guard"],
+        "notForTags": ["elderly"]
+      },
+      {
+        "effect": "{npc} tells the Ashen Choir where {player} sleeps.",
+        "kind": "gossip",
+        "about": ["insult", "violence"],
+        "dayOffset": [2, 4],
+        "effects": [{ "op": "clockAdjust", "factionId": "fac_choir", "delta": 1 }],
+        "public": false,
+        "notForTags": ["rebel"]
+      }
+    ],
+    "favourTemplates": [
+      {
+        "effect": "{npc} finds {player} and says quietly that the Wardens have been asking about them, and at which gate.",
+        "dayOffset": [2, 3],
+        "effects": [
+          {
+            "op": "addNews",
+            "text": "{npc} warned {playerName} that the Wardens have been asking about them.",
+            "public": false
+          }
+        ],
+        "public": false,
+        "notForTags": ["police"]
+      },
+      {
+        "effect": "{npc} sells {player} what they need at cost and tells them to keep quiet about the price.",
+        "dayOffset": [2, 4],
+        "effects": [{ "op": "playerPrice", "factor": 0.8, "days": 3 }],
+        "public": false,
+        "forTags": ["merchant", "owner", "bartender", "cook"]
+      },
+      {
+        "effect": "{npc} tells {player} the name of somebody in the Hollow who can help with what {player} came down here to do, and where to find them.",
+        "dayOffset": [3, 5],
+        "effects": [
+          {
+            "op": "addMemory",
+            "npcId": "{npcId}",
+            "text": "Pointed {playerName} toward somebody in the Hollow who could help them.",
+            "weight": 1,
+            "act": "own"
+          }
+        ],
+        "public": false
+      },
+      {
+        "effect": "{npc} slips {player} a folded day pass for the nearest Warden gate and says not to ask where it came from.",
+        "dayOffset": [2, 4],
+        "effects": [
+          {
+            "op": "giveItem",
+            "name": "Day pass",
+            "notes": "A day pass for one Warden gate, the seal a little blurred."
+          }
+        ],
+        "public": false,
+        "forTags": ["smuggler", "clerk", "corrupt", "official"]
+      },
+      {
+        "effect": "{npc} cleans and binds {player}'s cuts in a quiet corner and will not take payment.",
+        "dayOffset": [2, 3],
+        "effects": [{ "op": "playerHp", "delta": 2 }],
+        "public": false,
+        "forTags": ["healer", "cook"]
+      },
+      {
+        "effect": "{npc} shows {player} a way under the nearest district wall that the Wardens do not know about.",
+        "dayOffset": [3, 5],
+        "effects": [
+          {
+            "op": "addMemory",
+            "npcId": "{npcId}",
+            "text": "Showed {playerName} a way under the wall.",
+            "weight": 2,
+            "act": "own"
+          }
+        ],
+        "public": false,
+        "forTags": ["guide", "runner", "miner"]
+      }
+    ],
+    "law": {
+      "factionId": "fac_wardens",
+      "headNpcId": "npc_ivo",
+      "fallbackNpcId": "npc_cassian",
+      "arrestPlaceId": "loc_warden_hall",
+      "newsTemplate": "The Wardens have been asking questions about {npc}."
+    }
+  },
+  "player": {
+    "backgrounds": [
+      {
+        "id": "bg_scavenger",
+        "name": "Ruin-scavenger",
+        "blurb": "You picked the Thorn Ruins for anything worth selling until a shepherd told you the kings had hunted a city in a hole, and you went to find it.",
+        "age": 24,
+        "stats": { "might": 1, "wits": 1, "charm": 0, "stealth": 1 },
+        "gold": 40,
+        "items": [
+          {
+            "id": "item_grapnel",
+            "name": "Grappling hook",
+            "qty": 1,
+            "notes": "Iron, three-pronged, on a short line."
+          },
+          {
+            "id": "item_ruin_coin",
+            "name": "Thorn coin",
+            "qty": 1,
+            "notes": "A gold coin with a crowned thorn on it, two hundred years old."
+          },
+          {
+            "id": "item_tinderbox",
+            "name": "Tinderbox",
+            "qty": 1,
+            "notes": "Flint, steel and a twist of dry moss."
+          }
+        ],
+        "arrival": "gate",
+        "hook": {
+          "npcId": "npc_wren",
+          "text": "Wren Ashby stares at {player}'s boots, then at the rope end, then back, and asks in a whisper whether {player} came down the wall, and whether there is a sky up there.",
+          "dayOffset": 0,
+          "trigger": { "type": "npc", "value": "npc_wren" }
+        }
+      },
+      {
+        "id": "bg_searcher",
+        "name": "Searcher",
+        "blurb": "Your mother left a letter when she went over the Rim, twenty years ago, saying she had dreamed of a city under ash and had to go. You have her letter and her face.",
+        "age": 28,
+        "stats": { "might": 0, "wits": 1, "charm": 1, "stealth": 1 },
+        "gold": 35,
+        "items": [
+          {
+            "id": "item_letter",
+            "name": "Mother's letter",
+            "qty": 1,
+            "notes": "Folded so often it is coming apart at the creases."
+          },
+          {
+            "id": "item_locket",
+            "name": "Locket",
+            "qty": 1,
+            "notes": "Tin, with a little painted face inside."
+          },
+          {
+            "id": "item_lantern",
+            "name": "Shuttered lantern",
+            "qty": 1,
+            "notes": "Brass, with a little oil left."
+          }
+        ],
+        "arrival": "gate",
+        "hook": {
+          "npcId": "npc_vey",
+          "text": "Sister Vey looks up from her bowl of ash as {player} passes, and says, quite calmly, that {player} has their mother's face.",
+          "dayOffset": 1,
+          "trigger": { "type": "npc", "value": "npc_vey" }
+        }
+      },
+      {
+        "id": "bg_hunter",
+        "name": "Bounty-hunter",
+        "blurb": "A Marcher lord paid you to bring back a man who fled into the crater with his seal ring. The trail ended at a drain in the crater's outer slope, and you followed it.",
+        "age": 33,
+        "stats": { "might": 2, "wits": 0, "charm": -1, "stealth": 2 },
+        "gold": 70,
+        "items": [
+          {
+            "id": "item_short_sword",
+            "name": "Short sword",
+            "qty": 1,
+            "notes": "Plain steel in a scuffed scabbard."
+          },
+          {
+            "id": "item_writ",
+            "name": "Lord's writ",
+            "qty": 1,
+            "notes": "Sealed in red wax, worthless down here."
+          },
+          {
+            "id": "item_manacles",
+            "name": "Manacles",
+            "qty": 1,
+            "notes": "Iron, with the key on a string round your neck."
+          }
+        ],
+        "arrival": "docks",
+        "hook": {
+          "npcId": "npc_silas",
+          "text": "Silas Dray sets a cup in front of {player} without being asked and says, between friends, that {player} is a long way from wherever {player} is from, and that he buys stories.",
+          "dayOffset": 1,
+          "trigger": { "type": "npc", "value": "npc_silas" }
+        }
+      },
+      {
+        "id": "bg_mapmaker",
+        "name": "Mapmaker",
+        "blurb": "A college in the Marches paid you to chart the crater the shepherds call the Grey Eye, and to come back. You were not told there was anything at the bottom.",
+        "age": 30,
+        "stats": { "might": -1, "wits": 3, "charm": 0, "stealth": 1 },
+        "gold": 60,
+        "items": [
+          {
+            "id": "item_compass",
+            "name": "Brass compass",
+            "qty": 1,
+            "notes": "Its needle swings a little near the Spire."
+          },
+          {
+            "id": "item_chart_case",
+            "name": "Chart case",
+            "qty": 1,
+            "notes": "Leather, with charcoal, rule and half a map of the Rim."
+          },
+          {
+            "id": "item_spyglass",
+            "name": "Spyglass",
+            "qty": 1,
+            "notes": "Short, with a cracked eyepiece."
+          }
+        ],
+        "arrival": "gate",
+        "hook": {
+          "npcId": "npc_moth",
+          "text": "Moth Kettering sees the chart case and the charcoal, steps close, and asks in a whisper whether {player} draws maps, and whether {player} would like to see one nobody else has.",
+          "dayOffset": 1,
+          "trigger": { "type": "npc", "value": "npc_moth" }
+        }
+      },
+      {
+        "id": "bg_pilgrim",
+        "name": "Pilgrim",
+        "blurb": "You followed a hymn the hill shepherds sing about a city under the ash, where the dead are only sleeping. You wanted it to be true.",
+        "age": 41,
+        "stats": { "might": 0, "wits": 0, "charm": 2, "stealth": 1 },
+        "gold": 25,
+        "items": [
+          {
+            "id": "item_hymnal",
+            "name": "Pilgrim hymnal",
+            "qty": 1,
+            "notes": "Hand-copied, the hymn of the ash on the last page."
+          },
+          {
+            "id": "item_staff",
+            "name": "Walking staff",
+            "qty": 1,
+            "notes": "Ash wood, worn smooth."
+          },
+          {
+            "id": "item_bread_bag",
+            "name": "Bag of hard bread",
+            "qty": 1,
+            "notes": "Enough for a few days if nobody else is hungry."
+          }
+        ],
+        "arrival": "gate",
+        "hook": {
+          "npcId": "npc_aldous",
+          "text": "Cantor Aldous Wynne hears {player} humming, stops dead, and asks where {player} learned that hymn, because it is the Choir's own and nobody outside the Seed Hall knows it.",
+          "dayOffset": 1,
+          "trigger": { "type": "npc", "value": "npc_aldous" }
+        }
+      },
+      {
+        "id": "bg_deserter",
+        "name": "Deserter",
+        "blurb": "You ran from a Marcher lord's war with a price on your head, and a drover told you of a drain in the crater's outer slope where nobody would follow.",
+        "age": 26,
+        "stats": { "might": 2, "wits": 0, "charm": 0, "stealth": 1 },
+        "gold": 50,
+        "items": [
+          {
+            "id": "item_army_coat",
+            "name": "Army coat",
+            "qty": 1,
+            "notes": "Blue wool, the badges cut off."
+          },
+          {
+            "id": "item_spear_knife",
+            "name": "Long knife",
+            "qty": 1,
+            "notes": "A soldier's knife, well kept."
+          },
+          {
+            "id": "item_flint_flask",
+            "name": "Flask of spirit",
+            "qty": 1,
+            "notes": "Half full of something that burns."
+          }
+        ],
+        "arrival": "docks",
+        "hook": {
+          "npcId": "npc_ilse",
+          "text": "Ilse Corran watches {player} stand, the way soldiers stand, and asks, without any warmth, whether {player} has ever held a spear in a line.",
+          "dayOffset": 1,
+          "trigger": { "type": "npc", "value": "npc_ilse" }
+        }
+      }
+    ],
+    "flaws": [
+      "Cannot pass a knucklebone game without buying in.",
+      "Cannot let an insult go, even from a Warden.",
+      "Drinks barley spirit to sleep, and some nights to wake up.",
+      "Tells the truth about where you came from to anyone who is kind.",
+      "Takes what is not nailed down, out of old habit.",
+      "Lies first and works out the truth later.",
+      "Cannot bear to be underground."
+    ],
+    "goalPresets": [
+      "Find out where the Tithed go.",
+      "Get out of the Hollow alive, and take someone with you.",
+      "Find the person you came down here to find.",
+      "Learn ashcraft, whatever it costs.",
+      "Stop this year's Tithing."
+    ],
+    "looseEnds": {
+      "debt": {
+        "label": "A debt",
+        "options": [
+          "A picker found my pack at the foot of the wall before I did, and the man who bought it wants paying to give it back.",
+          "I lost at knucklebones on my first night and the house wrote my name in its book.",
+          "Someone paid a Warden to look the other way when I came in, and wants it back."
+        ],
+        "link": { "tag": "lender", "optionTags": ["fence", "dealer", "corrupt"] },
+        "seed": {
+          "dayOffset": [3, 4],
+          "effect": "{npc} finds you, reads your name off a chit with a number under it, and says the money is due in three days.",
+          "trigger": "day"
+        },
+        "obligation": {
+          "kind": "debt",
+          "amount": 60,
+          "dueOffset": 3,
+          "text": "Pay {npc} the sixty chits you owe.",
+          "missText": "{npc} came for the sixty chits and took {playerName}'s best thing as a start on it.",
+          "onMiss": [
+            {
+              "op": "socialEvent",
+              "npcId": "{npcId}",
+              "event": "broke_word",
+              "d": { "w": -15 },
+              "text": "{playerName} let the sixty chits go past due.",
+              "weight": 3,
+              "act": "own"
+            },
+            {
+              "op": "addNews",
+              "text": "{npc} has been telling people {playerName} does not pay what they owe.",
+              "public": false
+            }
+          ],
+          "onMet": [
+            {
+              "op": "socialEvent",
+              "npcId": "{npcId}",
+              "event": "paid_back",
+              "d": { "w": 10 },
+              "text": "{playerName} paid the sixty chits in full and on time.",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "enemy": {
+        "label": "An enemy",
+        "options": [
+          "I knocked a Warden down in the dark on my way in, and she saw my face.",
+          "The man I came down here after has friends in the Hollow.",
+          "Someone saw me come down the wall, and thinks I brought the Thorn Kings with me."
+        ],
+        "link": { "tag": "enemy", "optionTags": ["corrupt", "smuggler", "zealot"] },
+        "seed": {
+          "dayOffset": [4, 7],
+          "effect": "{npc} steps in front of you in a narrow street, says your name slowly, and says it gets settled before the Tithing.",
+          "trigger": "day"
+        },
+        "followUp": {
+          "dayOffset": [3, 5],
+          "effect": "{npc} comes up on you from the side in the ash-fog, puts you against a wall and hits you twice, hard, and says that was the first part of it.",
+          "effects": [
+            { "op": "playerHp", "delta": -2 },
+            { "op": "addCondition", "name": "Bruised ribs", "effect": "-1 might", "days": 2 },
+            {
+              "op": "addMemory",
+              "npcId": "{npcId}",
+              "text": "Put {playerName} against a wall and hit them twice, the first part of what they have coming.",
+              "weight": 3,
+              "act": "own"
+            }
+          ],
+          "alt": {
+            "text": "{npc} passes you close enough to touch, looks at you a long moment, and keeps walking."
+          }
+        }
+      },
+      "secret": {
+        "label": "A secret",
+        "options": [
+          "Someone saw me climb down, and knows exactly what I am.",
+          "I carry something from above that would hang me if the Wardens found it.",
+          "I have worked ashcraft before, up there, and someone here has seen the marks it left on my hands."
+        ],
+        "link": { "tag": "informant" },
+        "seed": {
+          "dayOffset": [3, 6],
+          "effect": "{npc} gets you to one side, repeats one true thing about your secret, and names a price for keeping it quiet: forty chits, by the day after tomorrow.",
+          "trigger": "day"
+        },
+        "obligation": {
+          "kind": "blackmail",
+          "amount": 40,
+          "dueOffset": 2,
+          "text": "Pay {npc} forty chits to keep your secret quiet.",
+          "missText": "{npc} did not get the forty chits and has told Captain Sarn what {playerName} is hiding.",
+          "onMiss": [
+            {
+              "op": "socialEvent",
+              "npcId": "npc_ivo",
+              "event": "told_anyway",
+              "d": { "w": -10 },
+              "text": "{npc} told me what {playerName} is hiding.",
+              "weight": 2
+            },
+            {
+              "op": "socialEvent",
+              "npcId": "{npcId}",
+              "event": "broke_word",
+              "d": { "w": -10 },
+              "text": "{playerName} would not pay, so I told the captain what {playerName} is hiding.",
+              "weight": 3,
+              "act": "own"
+            },
+            { "op": "clockAdjust", "factionId": "fac_wardens", "delta": 1 }
+          ],
+          "onMet": [
+            {
+              "op": "socialEvent",
+              "npcId": "{npcId}",
+              "event": "paid_silence",
+              "text": "{playerName} paid me forty chits to keep quiet.",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "lost": {
+        "label": "Someone lost",
+        "options": [
+          "Someone I love went over the Rim years ago and never came back.",
+          "A friend climbed down here on a dare last spring, and nobody found the body.",
+          "I am looking for a child who was carried off into the crater."
+        ],
+        "link": { "tag": "records", "optionTags": ["records", "bereaved", "ashwitch"] },
+        "seed": {
+          "dayOffset": [4, 8],
+          "effect": "{npc} draws you aside and says, low, that there is something to tell about the one you came looking for, but not here and not now.",
+          "trigger": "day"
+        }
+      },
+      "promise": {
+        "label": "A promise",
+        "options": [
+          "I promised a dying hermit on the Rim I would climb down to the streets he dreamed of and say his name there.",
+          "I promised someone in the Marches I would bring back proof the Hollow is real.",
+          "I promised myself I would not leave without taking someone with me."
+        ],
+        "link": { "tag": "bereaved", "optionTags": ["bereaved", "priest", "ashwitch"] },
+        "seed": {
+          "dayOffset": [2, 4],
+          "effect": "{npc} catches you looking a second too long, and asks, flat and careful, who sent you down the wall.",
+          "trigger": "day"
+        },
+        "obligation": {
+          "kind": "promise",
+          "dueOffset": 4,
+          "text": "Keep your word to {npc}.",
+          "missText": "{npc} finds {playerName} and asks, flat, what happened to the promise {playerName} made.",
+          "onMiss": [
+            {
+              "op": "socialEvent",
+              "npcId": "{npcId}",
+              "event": "broke_word",
+              "d": { "w": -10 },
+              "text": "{playerName} made me a promise and let the day go by.",
+              "weight": 2
+            }
+          ],
+          "onMet": [
+            {
+              "op": "socialEvent",
+              "npcId": "{npcId}",
+              "event": "kept_word",
+              "d": { "w": 10 },
+              "text": "{playerName} kept the promise they made me.",
+              "weight": 2
+            }
+          ]
+        }
+      }
+    },
+    "stats": {
+      "might": {
+        "label": "Grit",
+        "blurb": "Strength and endurance: fights, climbing, hauling, holding a door shut."
+      },
+      "wits": {
+        "label": "Wits",
+        "blurb": "Noticing, reasoning, reading old writing, working a lock or a pump."
+      },
+      "charm": {
+        "label": "Tongue",
+        "blurb": "Talking people round: persuading, lying, calming, bargaining at a gate."
+      },
+      "stealth": {
+        "label": "Shade",
+        "blurb": "Not being seen: sneaking, picking pockets, slipping through a gate or a tunnel."
+      }
+    },
+    "start": { "hp": 10, "storyPoints": 2 },
+    "ageRange": [16, 90],
+    "arrivals": {
+      "gate": {
+        "label": "Down the rope",
+        "opening": "You come down the last of the rope onto {place}, hands raw, a thousand feet of cliff above you and ash settling on your shoulders. Nobody down here has ever seen a stranger.",
+        "summary": "climbing down the crater wall"
+      },
+      "docks": {
+        "label": "Through the drain",
+        "opening": "You crawl out of the last mile of drain into {place}, soaked to the waist and grey with ash. Nobody down here has ever seen a stranger.",
+        "summary": "crawling in through the old drain"
+      }
+    },
+    "creation": {
+      "steps": [
+        { "id": "name", "title": "Name", "sub": "What you tell people in the Hollow to call you." },
+        {
+          "id": "background",
+          "title": "Background and age",
+          "sub": "Who you were above: it sets your starting stats, chits, three things you carry, and whether you came down the rope or through the drain."
+        },
+        {
+          "id": "stats",
+          "title": "Stats",
+          "sub": "You can move one point: take it from one stat with −, give it to another with +. Stats run from −1 to +3."
+        },
+        {
+          "id": "goal",
+          "title": "Goal and flaw",
+          "sub": "Why you came down into the Hollow, in one line, and the habit that gets you into trouble."
+        },
+        {
+          "id": "loose",
+          "title": "Three loose ends",
+          "sub": "Pick three. Each becomes a real person in the Hollow, with consequences."
+        }
+      ]
+    }
+  },
+  "opening": {
+    "premise": "The Hollow is a walled city of seven districts at the bottom of a crater, sealed for three hundred years under falling ash. Every autumn the Spire takes one person from each district, and nobody comes back. You are the first stranger to come down the wall in living memory, eight days before this year's lot is drawn.",
+    "text": "Ash comes down out of a grey sky, fine as flour, settling on everything. Below you the Hollow fills the crater: walls inside walls, smoke from the Kilns, the black glass of a mere, and in the middle a needle of a tower with a violet star burning on its tip, steady as a held breath. A bell is ringing somewhere. Nobody here has seen a stranger before.",
+    "firstTurn": "Show the player where they are standing, the first person nearby who notices them, and one thing about the ash. Do not explain the Hollow; let them find it."
+  },
+  "narration": {
+    "preset": "literary",
+    "banned": [
+      "the air is thick with",
+      "a testament to",
+      "little did you know",
+      "somewhere in the distance",
+      "you can't help but",
+      "a sense of",
+      "palpable",
+      "tapestry",
+      "whispers of",
+      "sends shivers",
+      "unbeknownst",
+      "in the grand scheme",
+      "it's worth noting",
+      "echoes through",
+      "hangs in the air",
+      "a mix of",
+      "as if on cue",
+      "time seems to slow",
+      "eyes glinting with",
+      "chosen one",
+      "prophecy",
+      "destiny",
+      "ancient evil",
+      "dark lord",
+      "hooded figure",
+      "mysterious stranger",
+      "arcane energy",
+      "crackles with power",
+      "eldritch"
+    ]
+  },
+  "directions": {
+    "arrival": "When the player arrives somewhere new in the Hollow, give the gate, door or alley they come through, the ash (how thick, what it has settled on), and one person at work nearby. If they crossed from one district into another, show the Warden gate they passed and what it cost them.",
+    "combat": "Fights in the Hollow are short and ugly: knives, picks, cudgels, a Warden's mace, a spear in a narrow street. Nobody fights for long in the ash. Show the cost of every blow and what the street does when it sees one.",
+    "firstTurn": "Show the player where they are standing, the first person nearby who notices them, and one thing about the ash. Do not explain the Hollow; let them find it.",
+    "epilogue": "Tell the ending plainly, in the Hollow's own terms: what the districts saw, what the ash did, who is still there. Close on the player, and on one person they knew by name."
+  },
+  "rules": { "gamble": { "stake": 5 }, "law": { "fine": 20 } },
+  "freedom": { "preset": "guided" },
+  "prompts": {
+    "narratorExtra": "The Hollow's rules, which the story never breaks. Each district is walled off from the next and every crossing is a Warden gate: crossing needs a pass, a bribe, a forged seal, a Kin tunnel, or a fight, and a stranger with no pass is stopped. Never let the player stroll from one district into another. Nobody in the Hollow has ever seen an outsider; people stare at the player's clothes, boots and accent, and the Covenant says outsiders cannot exist. Ashcraft is real, rare and dangerous: only Ashwrights may work it, unlicensed working is a hanging offence, every working costs the worker in blood, breath or warmth, and it draws the Wardens. The player cannot work ashcraft unless someone in the Hollow has taught them. There are no other kinds of magic, no monsters and no gods who answer. Ash falls every day. The violet star over the Spire never sets. The Tithed are never seen again by anyone below the Spire. Money is copper chits."
+  }
+}

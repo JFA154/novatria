@@ -27,6 +27,12 @@ if ('validate-pack.cjs'.includes(filter) || !filter) {
   process.stderr.write(r.stderr || '');
   if (r.status === 0) { passed += 1; console.log('  PASS  the built-in pack in index.html validates'); }
   else { failed += 1; badFiles.push('validate-pack.cjs'); console.log('  FAIL  the built-in pack in index.html does not validate'); }
+  // Wave 41: the Hollow, the story New game plays by default, under the strict profile too.
+  const h = spawnSync(process.execPath, [path.join(dir, 'validate-pack.cjs'), path.join(root, 'packs', 'hollow.json'), '--profile=strict'], { cwd: root, encoding: 'utf8' });
+  process.stdout.write(h.stdout || '');
+  process.stderr.write(h.stderr || '');
+  if (h.status === 0) { passed += 1; console.log('  PASS  packs/hollow.json validates'); }
+  else { failed += 1; badFiles.push('validate-pack.cjs hollow'); console.log('  FAIL  packs/hollow.json does not validate'); }
 }
 /* Wave 37, Creator Mode: docs/CREATOR_GUIDE.md's field list is generated
    from Pack.SCHEMA (tests/guide-doc.cjs), as docs/CAST.md is from the pack

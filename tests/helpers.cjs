@@ -30,6 +30,11 @@ function suite(name) {
           async open(opts = {}) {
             const context = await browser.newContext(Object.assign({ viewport: opts.viewport || LAPTOP, colorScheme: opts.colorScheme || 'dark' }, opts.contextOptions || {}));
             contexts.push(context);
+            /* Wave 41: New game plays the Hollow by default (Pack.defaultId). The suites were written
+               against the built-in Low Water, so every page they open pins it as the default story,
+               before the page's scripts run, on every load and reload. open({ story: 'default' })
+               leaves the page's own default (tests/wave41-hollow.test.cjs). */
+            if (opts.story !== 'default') await context.addInitScript(id => { window.NOVATRIA_DEFAULT_STORY = id; }, opts.story || 'low-water');
             await context.route('**/*', opts.route || (route => {
               const u = route.request().url();
               return /^(file|blob|data):/.test(u) ? route.continue() : route.abort();

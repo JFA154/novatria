@@ -646,6 +646,16 @@ cannot be played: it has a problem at …": the pack the save carries fails
 the game's basic checks (usually a `<` in a string). Fix the pack, and
 export a new save from it.
 
+**Problems says "the name … matches no person, place or faction".** A
+capitalised word in the story's prose that is no record's name: a typo, a
+person who should be in the cast, or a word of your world's own (a law, a
+rank, an old enemy, a feast). Add a record or an aka for a person or place,
+list a person who never appears in `world.offstage`, and put your world's
+own words in `setting.locale.nameAllow` (single words, "Covenant") or
+`brandPhrases` (two words or more, "High Warden"): the check reads both, as
+the narrator's name check does. The Hollow (`packs/hollow.json`) does all
+three.
+
 **The converter's button is greyed.** It needs 40 words of your own text and
 a key (or the offline demo). The reason is written beside it.
 
@@ -672,7 +682,7 @@ of each field is in [Examples, by path](#examples-by-path).
 
 <!-- Written by node tests/guide-doc.cjs from Pack.SCHEMA in index.html; do not edit by hand (tests/run.cjs runs it with --check). -->
 
-Every field of pack format 1: 468 fields in 118 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
+Every field of pack format 1: 470 fields in 118 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
 
 #### `packFormat`: Pack format
 
@@ -803,28 +813,30 @@ A section. The town: its places, people, factions and what is going on. Needs `n
 - `world.map.scale`: a section. **Scale bar**. The scale bar: how many map units long it is and what it says ("half a mile").
 - `world.map.scale.units`: a number, 10 to 400. **Map units**.
 - `world.map.scale.text`: one line of text, up to 500 characters. **Says**.
-- `world.map.areas`: a list of records. **Areas on the map**. Ground drawn on the map. A district is a named part of town that lights up when pointed at; woods, pines, fields, hills, marsh and yard fill their outline with trees, furrows, hills or reeds; a cliff is a line with its drop to the right of the way it is drawn.
+- `world.map.areas`: a list of records. **Areas on the map**. Ground drawn on the map. A district is a named part of town that lights up when pointed at; woods, pines, fields, hills, marsh and yard fill their outline with trees, furrows, hills or reeds; rock is scree and boulders, water a lake with its shore lined, ash a grey waste, deadwood bare dead trees, paved a square of flagstones; a cliff is a line with its drop to the right of the way it is drawn.
 - `world.map.areas[]`: one record.
 - `world.map.areas[].name`: one line of text, up to 500 characters. **Name**.
-- `world.map.areas[].kind`: one of `district`, `woods`, `pines`, `fields`, `hills`, `cliff`, `marsh`, `yard`. **Kind**.
+- `world.map.areas[].kind`: one of `district`, `woods`, `pines`, `fields`, `hills`, `cliff`, `marsh`, `yard`, `rock`, `water`, `ash`, `deadwood`, `paved`. **Kind**.
 - `world.map.areas[].d`: one line of text, up to 4,000 characters. **Outline**. An SVG path in map units ("M x,y L x,y ... Z"); a cliff's is an open line.
 - `world.map.areas[].note`: one line of text, up to 500 characters. **Note**. One line the player reads when they point at a district.
 - `world.map.areas[].label`: a section.
 - `world.map.areas[].label.x`: a number. **x**.
 - `world.map.areas[].label.y`: a number. **y**.
 - `world.map.areas[].label.rotate`: a number. **Rotate**.
-- `world.map.ways`: a list of records. **Roads with names**. Roads with a kind (highway, road, street, lane, track, or a boundary such as a state line) and, if it has one, a name written along it.
+- `world.map.areas[].label.path`: one line of text, up to 1,000 characters. **Along**. An SVG path for the name to follow (an arc round a crater, a bend of a valley); x and y still say where it is when the path cannot be drawn.
+- `world.map.ways`: a list of records. **Roads with names**. Roads with a kind (highway, road, street, lane, track, or a boundary such as a state line) and, if it has one, a name written along it; a wall is drawn crenellated, a stair with its steps, a tunnel dashed and faint, a canal as a channel of water.
 - `world.map.ways[]`: one record.
-- `world.map.ways[].kind`: one of `highway`, `road`, `street`, `lane`, `track`, `boundary`. **Kind**.
+- `world.map.ways[].kind`: one of `highway`, `road`, `street`, `lane`, `track`, `boundary`, `wall`, `stair`, `tunnel`, `canal`. **Kind**.
 - `world.map.ways[].d`: one line of text, up to 4,000 characters. **Path**.
 - `world.map.ways[].name`: one line of text, up to 500 characters. **Name**.
-- `world.map.marks`: a list of records. **Small drawings**. Small drawings: a tree, a pine, a stand of trees, a boat, a fish camp, a rock, a sign, mailboxes, a dock, or a fish in the river.
+- `world.map.marks`: a list of records. **Small drawings**. Small drawings: a tree, a pine, a stand of trees, a boat, a fish camp, a rock, a sign, mailboxes, a dock, a fish in the river, a gatehouse, or a lamp post that glows at night.
 - `world.map.marks[]`: one record.
-- `world.map.marks[].kind`: one of `tree`, `pine`, `trees`, `boat`, `camp`, `rock`, `sign`, `mailboxes`, `dock`, `fish`. **Kind**.
+- `world.map.marks[].kind`: one of `tree`, `pine`, `trees`, `boat`, `camp`, `rock`, `sign`, `mailboxes`, `dock`, `fish`, `gate`, `lamp`. **Kind**.
 - `world.map.marks[].x`: a number. **x**.
 - `world.map.marks[].y`: a number. **y**.
 - `world.map.marks[].rotate`: a number. **Rotate**.
 - `world.map.marks[].label`: one line of text, up to 500 characters. **Label**.
+- `world.map.weather`: one of `ash`, `snow`, `rain`. **Weather**. What falls over the whole map, drifting: ash, snow or rain. Left out: nothing falls.
 - `world.locations`: a list of records. **Places**.
 - `world.locations[]`: one record.
 - `world.locations[].id`: an id starting `loc_`. **Id**.

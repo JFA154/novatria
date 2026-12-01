@@ -232,11 +232,12 @@ s.test('the three cached blocks estimate as the suite counts them (words times 1
   assert.equal(r.est, 12999);
 });
 
-s.test('index.html carries exactly one JSON pack element, which is packs/low-water.json and holds no closing script tag, and none of the old content constants', async () => {
+s.test('index.html carries one pack-low-water element, which is packs/low-water.json and holds no closing script tag, beside the Hollow\'s (wave 41) and no other JSON block, and none of the old content constants', async () => {
   const html = fs.readFileSync(GAME_PATH, 'utf8');
   const OPEN = '<script type="application/json" id="pack-low-water">';
   assert.equal(html.split(OPEN).length - 1, 1, 'one pack-low-water element');
-  assert.equal(html.split('<script type="application/json"').length - 1, 1, 'and no other JSON block');
+  assert.equal(html.split('<script type="application/json"').length - 1, 2, 'and the Hollow\'s is the only other JSON block');
+  assert.equal(html.split('<script type="application/json" id="pack-hollow">').length - 1, 1);
   const start = html.indexOf('<script type="application/json"');
   const body = html.slice(start, html.indexOf('</script>', start));
   assert.doesNotMatch(body, /<\/script/i, 'nothing in the block could close the element early');

@@ -126,7 +126,9 @@ s.test('Create (after Load on the title) opens the Library, whose first card is 
   assert.equal(await page.evaluate(() => document.activeElement.id), 'creator-title', 'the heading takes the focus');
   assert.equal(await page.textContent('#creator-title'), 'Your stories');
   const list = await cards(page);
-  assert.equal(list.length, 1);
+  // Wave 41: the Hollow is built in too, after Low Water here (the suites pin Low Water as the default story, which goes first).
+  assert.deepEqual(list.map(c => [c.id, c.kind, c.badge]), [['low-water', 'built-in', 'Built in'], ['hollow', 'built-in', 'Built in']]);
+  assert.ok(!list[1].actions.includes('Delete'), 'the Hollow cannot be deleted either');
   const b = list[0];
   assert.equal(b.kind, 'built-in');
   assert.equal(b.title, 'Low Water');
@@ -203,11 +205,11 @@ s.test('New story makes a blank draft in Storage.Drafts and opens the editor she
   await page.click('#creator-back');
   await page.waitForSelector('#creator-library:not([hidden])');
   const list = await cards(page);
-  assert.deepEqual(list.map(c => [c.kind, c.badge]), [['built-in', 'Built in'], ['draft', 'Draft']]);
-  assert.equal(list[1].title, 'Untitled story');
-  assert.equal(list[1].playOff, true, 'a draft is tested from the editor (milestone 7)');
-  assert.equal(list[1].note, 'Test it from the editor');
-  assert.equal(list[1].ring, '10');
+  assert.deepEqual(list.map(c => [c.kind, c.badge]), [['built-in', 'Built in'], ['built-in', 'Built in'], ['draft', 'Draft']]);
+  assert.equal(list[2].title, 'Untitled story');
+  assert.equal(list[2].playOff, true, 'a draft is tested from the editor (milestone 7)');
+  assert.equal(list[2].note, 'Test it from the editor');
+  assert.equal(list[2].ring, '10');
   await page.click(`${card(page, dr.id)} [data-action=open]`);
   await page.waitForSelector('#creator-editor:not([hidden])');
   assert.equal(await page.evaluate(() => Game.Creator.state.draftId), dr.id, 'Open in Creator on a draft opens that draft');
@@ -227,7 +229,7 @@ s.test('Open in Creator on the built-in card edits a copy: a toast says so, the 
   assert.deepEqual(st, { from: 'low-water-copy', id: 'low-water-copy', title: 'Low Water (copy)', frozen: false, rec: 'duplicate', hash: before });
   assert.equal(await page.textContent('#creator-editor-title'), 'Low Water (copy)');
   await page.click('#creator-back');
-  assert.deepEqual((await cards(page)).map(c => [c.title, c.badge]), [['Low Water', 'Built in'], ['Low Water (copy)', 'Copy'], ['Low Water (copy)', 'Draft']]);
+  assert.deepEqual((await cards(page)).map(c => [c.title, c.badge]), [['Low Water', 'Built in'], ['The Hollow', 'Built in'], ['Low Water (copy)', 'Copy'], ['Low Water (copy)', 'Draft']]);
 });
 
 s.test('a Library pack from a save shows "From a save" and its rating; Play this story selects it for New game and reaches character creation; Open in Creator twice opens the one draft', async h => {
@@ -236,10 +238,10 @@ s.test('a Library pack from a save shows "From a save" and its rating; Play this
   await putMarrow(page, 'from-save');
   await library(page);
   const list = await cards(page);
-  assert.deepEqual(list.map(c => c.id), ['low-water', 'marrow-bend']);
-  assert.equal(list[1].badge, 'From a save');
-  assert.equal(list[1].chip, 'teen');
-  assert.equal(list[1].by, 'by Tester · version 1.0.0');
+  assert.deepEqual(list.map(c => c.id), ['low-water', 'hollow', 'marrow-bend']);
+  assert.equal(list[2].badge, 'From a save');
+  assert.equal(list[2].chip, 'teen');
+  assert.equal(list[2].by, 'by Tester · version 1.0.0');
   assert.ok(await page.isVisible('#creator-toolbar'), 'with a pack of its own the header has New story and Import');
   assert.ok(!(await page.isVisible('#creator-empty')));
   await page.click(`${card(page, 'marrow-bend')} [data-action=open]`);
@@ -266,7 +268,7 @@ s.test('Duplicate adds a -copy record; Export downloads "<id>-<version>.json" wh
   assert.equal(await toast(page), 'Made "Marrow Bend (copy)".');
   const rec = await page.evaluate(() => { const r = Game.Storage.Library.get('marrow-bend-copy'); return r && { source: r.source, title: r.title }; });
   assert.deepEqual(rec, { source: 'duplicate', title: 'Marrow Bend (copy)' });
-  assert.deepEqual((await cards(page)).map(c => c.id), ['low-water', 'marrow-bend', 'marrow-bend-copy']);
+  assert.deepEqual((await cards(page)).map(c => c.id), ['low-water', 'hollow', 'marrow-bend', 'marrow-bend-copy']);
   for (const [id, name] of [['low-water', 'low-water-1.0.0.json'], ['marrow-bend', 'marrow-bend-1.0.0.json']]) {
     // Task M8-A: Export opens the share sheet; its Download gives the file.
     await page.click(`${card(page, id)} [data-action=export]`);
@@ -312,7 +314,7 @@ s.test('Import a .json adds the pack\'s card ("Imported"); a file that is not JS
     if (msg) assert.equal(said, msg, name);
     else assert.match(said, /^That story pack has a problem at world\.locations\[0\]\.exits\[0\]: /, name);
   }
-  assert.deepEqual((await cards(page)).map(x => x.id), ['low-water', 'harbour-town'], 'nothing added by a bad file');
+  assert.deepEqual((await cards(page)).map(x => x.id), ['low-water', 'hollow', 'harbour-town'], 'nothing added by a bad file');
 });
 
 s.test('Delete asks first with the title in the question; Keep it keeps the pack, Delete removes it (and a selected pack gives New game back to the built-in story); a draft is deleted the same way', async h => {
@@ -341,7 +343,7 @@ s.test('Delete asks first with the title in the question; Keep it keeps the pack
   assert.match(await page.textContent('#ask-text'), /"Night Ferry"/);
   await page.click('#ask-yes');
   await page.waitForFunction(() => Game.Storage.Drafts.index().length === 0);
-  assert.deepEqual((await cards(page)).map(c => c.id), ['low-water']);
+  assert.deepEqual((await cards(page)).map(c => c.id), ['low-water', 'hollow']);
   // The drafts store keeps what is written: a draft put and a reload bring it back.
   const kept = await page.evaluate(() => Game.Storage.Drafts.put({ pack: Game.Pack.blank('Kept Story') }).id);
   await page.evaluate(() => Game.Storage.undoIdle());
@@ -401,7 +403,7 @@ s.test('the Library (with a built-in, a Library pack and a draft card) and the e
     await library(page);
     const a = await page.evaluate(audit, `library ${vp.width}`);
     assert.deepEqual([a.small, a.fonts, a.wide], [[], [], []], JSON.stringify(a));
-    assert.deepEqual(await page.$$eval('#creator-cards .cr-badge:not(.on)', bs => bs.map(b => b.textContent)), ['Built in', 'From a save', 'Draft']);
+    assert.deepEqual(await page.$$eval('#creator-cards .cr-badge:not(.on)', bs => bs.map(b => b.textContent)), ['Built in', 'Built in', 'From a save', 'Draft']);
     // One column on a phone.
     assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('creator-cards')).gridTemplateColumns.split(' ').length), 1);
     await page.click(`${card(page, 'marrow-bend')} [data-action=open]`);
@@ -666,7 +668,7 @@ s.test('Save as pack: with errors it toasts "Fix 2 problems first.", focuses Pro
   await page.click('#creator-save');
   assert.equal(await toast(page), 'Fix 2 problems first.');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'creator-problems');
-  assert.deepEqual(await page.evaluate(() => Game.Storage.Library.index().map(r => r.id)), ['low-water']);
+  assert.deepEqual(await page.evaluate(() => Game.Storage.Library.index().map(r => r.id)), ['low-water', 'hollow']);
   await page.click('#creator-back');
   await hideToast(page);
   const draftId = await openCopy(page, 'harbour-copy', 'Harbour Copy');

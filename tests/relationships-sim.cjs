@@ -129,6 +129,8 @@ async function runSim(browser, style, opts) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   try {
     await context.route('**/*', r => (/^(file|blob|data):/.test(r.request().url()) ? r.continue() : r.abort()));
+    // Wave 41: the simulator plays Low Water, as tests/helpers.cjs pins it (New game plays the Hollow by default).
+    await context.addInitScript(() => { window.NOVATRIA_DEFAULT_STORY = 'low-water'; });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));

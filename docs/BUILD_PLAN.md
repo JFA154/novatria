@@ -357,9 +357,10 @@ TOWN_DATA.map = {
   labels: [{ text, x, y, anchor }],    // free labels; anchor start | middle | end
   subtitle: "on the Lusk River, pop. 812",  // optional: under the town's name in the title scroll
   scale: { units: 50, text: "half a mile" }, // optional: the scale bar
-  areas: [{ name, kind, d, note, label: { x, y, rotate } }], // ground: district | woods | pines | fields | hills | cliff | marsh | yard
-  ways: [{ kind, d, name }],           // roads: highway | road | street | lane | track | boundary; the name is written along it
-  marks: [{ kind, x, y, rotate, label }] // small drawings: tree | pine | trees | boat | camp | rock | sign | mailboxes | dock | fish
+  areas: [{ name, kind, d, note, label: { x, y, rotate, path } }], // ground: district | woods | pines | fields | hills | cliff | marsh | yard | rock | water | ash | deadwood | paved; label.path: an SVG path the name follows (wave 41)
+  ways: [{ kind, d, name }],           // roads: highway | road | street | lane | track | boundary | wall | stair | tunnel | canal; the name is written along it
+  marks: [{ kind, x, y, rotate, label }], // small drawings: tree | pine | trees | boat | camp | rock | sign | mailboxes | dock | fish | gate | lamp
+  weather                              // wave 41: ash | snow | rain, drifting over the whole map
 };
 location.map = { x, y, label, anchor }; // label 1-3 words; anchor n | s | e | w: the label's side
 ```
@@ -393,6 +394,35 @@ without map data) goes beside its first mapped exit, else on a grid. People
 the player has met show by where they were last seen (`state.seen`). A tap on
 another place asks "Go to ...?"; only that chip sends the Do turn "I head to
 <place>." through `Pipeline.submit`.
+
+Wave 41 (the Hollow; the owner: "make the game fantasy, like dnd esk ...
+inspired by the hunger games and silo, with districts", "instead", the
+player an "Outsider", magic "rare and dangerous", districts "all playable,
+but very hard to go from one to another", "Surprise me. But i want the map
+to be pretty af"): a second story ships in the page, `packs/hollow.json`,
+inlined as the element `pack-hollow` (`tests/pack-inline.cjs` handles both
+blocks), and is the story New game plays by default (`Pack.defaultId()`,
+`settings.selectedPackId`). `Pack.shipped()` and `Pack.shippedPack(id)` read
+it (parsed once, frozen); `Pack.selected()` and `Storage.Library` treat it as
+built in (listed with Low Water at the top of the Library, the default story first; never put over, removed or reused as an id), and a
+save of it resolves to it by hash and never carries it. Low Water stays
+`Pack.builtIn()`. Settings from before (no `storyDefault`) still on
+`low-water` move to the Hollow once. The suites pin Low Water through
+`window.NOVATRIA_DEFAULT_STORY`, set by `tests/helpers.cjs` before the
+page's scripts run; `tests/wave41-hollow.test.cjs` opens pages with the
+page's own default. The map gains the crater's kinds (above), drawn in the
+same ink: a lake with its shore lined and ripples, scree and boulders, grey
+ash drifts, bare dead trees, flagstones, crenellated walls, a stair with its
+treads, dashed tunnels, canals, gatehouses, lamp posts whose glow
+(radial gradients in `.map-glows`) comes up at evening and night, a shadow
+under a cliff, district names along an arc (`label.path`), drifting ash in
+two depths (`.map-weather`, no motion under reduced motion), and twenty-odd
+new buildings in `placeArt` (spire, court, fort, chamber, tavern, mine,
+rockfall, shanty, drain, pumphouse, weir, bathhouse, cistern, forge,
+glassworks, lamphall, ashhall, library, market, granary, field, temple). The
+pack validator's name check reads a story's own words too
+(`setting.locale.nameAllow` and `brandPhrases`, and `world.offstage`), so a
+story can say "the Covenant" and "the Tithing" in its prose.
 
 `State.apply(diff)` is the only writer. It accepts the bookkeeper's
 `record_changes` shape (SPEC.md section 10) plus an `effects` array of the

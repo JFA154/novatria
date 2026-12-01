@@ -295,7 +295,7 @@ s.test('index.html outside the JSON element and comments names Low Water\'s peop
     if (marker) mod = marker[1];
     if (/^\s*\/\/ ----- mock provider -----/.test(l)) mock = true;
     if (/^\s*\/\/ ----- real provider -----/.test(l)) mock = false;
-    if (/<script type="application\/json" id="pack-low-water">/.test(l)) { inJson = true; return; }
+    if (/<script type="application\/json" id="pack-[a-z0-9-]+">/.test(l)) { inJson = true; return; }
     if (inJson) { if (/<\/script>/.test(l)) inJson = false; return; }
     let code = '';
     for (let j = 0; j < l.length;) {

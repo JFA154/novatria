@@ -2,10 +2,14 @@
 
 Four games live here, each one self-contained HTML file with no build step.
 
-- **`index.html`: the one-town text RPG** (Lockett's Ferry), the front
-  page again (the owner: "get the rp game back to main"). Its title screen
-  links to the three games next door. Everything from the next heading down
-  to "Last Call" is about it.
+- **`index.html`: the one-town text RPG**, the front page again (the owner:
+  "get the rp game back to main"). Since wave 41 New game plays **the
+  Hollow**, a fantasy city of seven walled districts at the bottom of a
+  crater (see [The Hollow](#the-hollow-the-default-story) below); Lockett's
+  Ferry, the present-day river town the engine was built on, is still there
+  in the Library (Create, then Play this story). Its title screen links to
+  the three games next door. Everything from the next heading down to "Last
+  Call" is about it.
 - **`bones.html`: Bones** (the front page before the town game took it
   back). Liar's dice at the Low Water: a night of tables against the same
   fifty people, ones wild, with the exact odds from your own dice on one
@@ -21,7 +25,70 @@ Four games live here, each one self-contained HTML file with no build step.
   same fifty people, with Claude at every other seat. Bones' and Lock-In's
   first screens link to it. See [Last Call](#last-call-lastcallhtml) below.
 
+# The Hollow (the default story)
+
+The owner: "make the game fantasy, like dnd esk ... inspired by the hunger
+games and silo, with districts", "instead" of Lockett's Ferry, the player an
+"Outsider", magic "rare and dangerous", the districts "all playable, but very
+hard to go from one to another", and "Surprise me. But i want the map to be
+pretty af".
+
+The Hollow is a walled city of about six thousand people at the bottom of a
+crater a mile across, sealed for three hundred years under ash that never
+stops falling. Seven districts ring the Spire, each walled off from the next
+with a Warden gate on every crossing: the Scree (pickers at the foot of the
+cliff, the one place a stranger can stand without papers), the Delvings
+(mines), the Cisterns (the Black Mere and its failing pumps), the Kilns
+(forges and glass), the Lanterns (the Lamp Guild, the Night Market, the
+Permitted Library and the licensed Ashwrights), the Terraces (grey wheat,
+lamp-lit fields and the Ashen Choir) and the Spire (the Wardens, under a
+violet star that never sets). Every autumn the Spire draws one name from
+each district, and the Tithed go up the Old Stair and are never seen again.
+
+You are the first outsider anyone has seen, climbing down the crater wall or
+crawling in through an old drain, eight days before this year's lot is drawn.
+Four factions want something from you: the Wardens (find you and be rid of
+you), the Undertow (miners and smiths who mean to break the Spire open on
+Tithing night), the Tunnel Kin (smugglers who own every crossing under the
+walls and are digging out Shaft Nine) and the Ashen Choir (who would give you
+to the Spire). The lot is drawn on day 8, the water ration is halved on day
+14, the Tithed go up the Stair on day 20, and the story ends on day 21 in one
+of six ways, from the ward falling and the sleepers waking to you being
+carried up the Stair yourself. Crossing a district gate takes a pass, a
+bribe, a forged seal, a Kin tunnel or a fight; ashcraft is real, licensed,
+costs the body and draws the Wardens (the narrator's notes in the pack's
+`prompts.narratorExtra` hold both rules).
+
+It is a story pack like any other, `packs/hollow.json` (26 places in town and
+3 above it, 30 people and a dead founder, 4 factions with 8 clocks, 4
+threads, 11 seeds, 15 rumours, 3 dated events, 6 backgrounds), inlined into
+the page beside Low Water as the element `pack-hollow` by `node
+tests/pack-inline.cjs`. It plays through the same engine and is listed in
+the Library as built in; Low Water stays the engine's built-in pack (its
+fallback for any missing section, an older save's town, and the town the
+test suites play: `tests/helpers.cjs` pins it for every page they open).
+Settings saved before wave 41 that still named Low Water, the old default,
+move to the Hollow once; choosing Lockett's Ferry again afterwards sticks.
+
+**The map** is a crater drawn in ink: the black cliff and its scree ring,
+deadwood on the rim, the seven districts each named along its arc, walls
+with their crenellations, the Old Stair zig-zagging up the cliff, gatehouses
+on every crossing, the Ring road round the Spire's flagstones, the Black Mere
+with its shore lined, canals and dashed tunnels, a building drawn for each
+place (the Spire with its violet ward, forges with fire in their doors, a
+glassworks cone, mine headframes, the Night Market's awnings), lamp posts
+that glow at lamplighting, and ash drifting over the whole sheet (still,
+with reduced motion). The pieces are general map data (`world.map`: area
+kinds `water`, `rock`, `ash`, `deadwood` and `paved`; way kinds `wall`,
+`stair`, `tunnel` and `canal`; mark kinds `gate` and `lamp`; a district's
+`label.path` to write its name along; `weather` of ash, snow or rain), so
+any story can use them (`docs/CREATOR_GUIDE.md`).
+
 # One-Town Text RPG: Lockett's Ferry
+
+Lockett's Ferry is the built-in story the engine was built on, and every
+example below is from it; since wave 41 it plays from the Library (Create,
+then Play this story on Lockett's Ferry).
 
 A single-player text RPG set in one town: Lockett's Ferry, a present-day river
 town of about eight hundred people where the state highway crosses the Lusk
@@ -1773,8 +1840,9 @@ quoting the sentence each value came from, and invents nothing.
   meter in its header shows the cached prompt against the 13,000-token
   budget. Drafts save themselves on the device; Save puts the pack in the
   Library.
-- **Two packs.** Low Water, built in (`packs/low-water.json`, inlined into
-  `index.html` by `node tests/pack-inline.cjs`), and a starport sample,
+- **Three packs.** The Hollow, the default story (`packs/hollow.json`), and
+  Low Water, both built in (each inlined into `index.html` by `node
+  tests/pack-inline.cjs`), and a starport sample,
   `packs/starport.json`, a second, smaller story (credits after the number,
   a security chief for the law, a brig), shipped as a file to import so the
   page stays its size.
@@ -1806,8 +1874,9 @@ ends and goal suggestions). There are two ways to change it.
 - **In the game**: Create, then Open in Creator on Low Water, edits a copy
   with the editor (see Creator Mode and `docs/CREATOR_GUIDE.md`). Export it
   to keep it as a file. The built-in story itself never changes in the app.
-- **By hand, for the built-in story**: edit `packs/low-water.json`, never the
-  copy in `index.html`; `node tests/pack-inline.cjs` inlines it into the page
+- **By hand, for the built-in stories**: edit `packs/low-water.json` or
+  `packs/hollow.json`, never the copy in `index.html`; `node
+  tests/pack-inline.cjs` inlines both into the page
   (CI runs it with `--check`, which fails when the two differ), and `node
   tests/validate-pack.cjs` validates it (`node tests/validate-pack.cjs
   my-pack.json` validates any pack file).

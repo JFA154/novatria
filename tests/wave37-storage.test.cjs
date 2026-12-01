@@ -252,7 +252,7 @@ s.test('Library: the built-in pack is a made-up record that is never stored; put
   assert.equal(r.afterRemove, null);
   assert.equal(r.removeBuiltIn, false, 'the built-in story cannot be removed');
   assert.deepEqual(r.back, ['river-copy', 'import', true]);
-  assert.deepEqual(r.index, ['low-water', 'river-copy', 'river-copy-2', 'river-three'], 'the built-in pack first, then by title');
+  assert.deepEqual(r.index, ['low-water', 'hollow', 'river-copy', 'river-copy-2', 'river-three'], 'the built-in packs first (the default story at the top, then the Hollow), then by title');
   assert.match(r.refusals.invalid, /^That story pack has a problem at world\.locations\[0\]\.exits\[\d+\]: /);
   assert.equal(r.refusals.builtInId, 'The id low-water is the built-in story\'s. Give the pack an id of its own.');
   assert.equal(r.refusals.save, 'That file is a saved game, not a story pack. Import it from Save / Load.');
@@ -272,7 +272,7 @@ s.test('Library: the built-in pack is a made-up record that is never stored; put
     const rec = L.get('river-copy');
     return { index: L.index().map(x => [x.id, x.source]), stored, hashOk: rec.hash === Game.Pack.hash(rec.pack), frozen: Object.isFrozen(rec.pack) };
   });
-  assert.deepEqual(after.index, [['low-water', 'built-in'], ['river-copy', 'import'], ['river-copy-2', 'duplicate'], ['river-three', 'duplicate']]);
+  assert.deepEqual(after.index, [['low-water', 'built-in'], ['hollow', 'built-in'], ['river-copy', 'import'], ['river-copy-2', 'duplicate'], ['river-three', 'duplicate']]);
   assert.deepEqual(after.stored.slice().sort(), ['river-copy', 'river-copy-2', 'river-three']);
   assert.equal(after.hashOk, true);
   assert.equal(after.frozen, true);
@@ -408,7 +408,7 @@ s.test('without IndexedDB (as in some private windows) the Library works in memo
   });
   assert.equal(r.persistent, false);
   assert.deepEqual(r.rec, ['river-copy', 'created']);
-  assert.deepEqual(r.index, ['low-water', 'river-copy']);
+  assert.deepEqual(r.index, ['low-water', 'hollow', 'river-copy']);
   assert.equal(r.builtInPack, false);
   assert.equal(r.envPack, 'river-copy');
   assert.equal(r.ok, true);

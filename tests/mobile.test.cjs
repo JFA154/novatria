@@ -261,7 +261,7 @@ for (const size of SIZES) {
     });
     await cr.click('#btn-create');
     await cr.waitForSelector('#screen-creator.active #creator-library:not([hidden])');
-    assert.deepEqual(await cr.$$eval('#creator-cards .cr-badge:not(.on)', bs => bs.map(b => b.textContent)), ['Built in', 'From a save', 'Draft'], 'one card of each kind');
+    assert.deepEqual(await cr.$$eval('#creator-cards .cr-badge:not(.on)', bs => bs.map(b => b.textContent)), ['Built in', 'Built in', 'From a save', 'Draft'], 'one card of each kind (wave 41: two built in, the Hollow and Low Water)');
     assert.ok(await cr.$$eval('#creator-cards .cr-card', cs => cs.every(c => c.querySelector('.cr-card-actions button') && c.querySelector('.cr-card-more button'))), 'every card has both action rows');
     await crCheck('library');
     await cr.click('#creator-cards .cr-card[data-kind="built-in"] [data-action=open]');
