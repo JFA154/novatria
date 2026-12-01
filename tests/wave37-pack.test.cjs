@@ -520,7 +520,9 @@ s.test('a fresh game\'s town copy leaves out the five static world keys and is o
   assert.deepEqual(r.keys, ['tables', 'grudgeTemplates', 'favourTemplates', 'law', 'gates']);
   assert.deepEqual(r.left, [], 'none of the five (nor the map\'s drawing) in the save\'s town');
   assert.deepEqual(r.stillInPack, r.keys, 'the pack keeps all five');
-  assert.deepEqual(r.mapInPack, r.mapKeys, 'and the map\'s drawing');
+  // Wave 41: fabric (a town house by house) is a drawing key too; Low Water has none.
+  assert.deepEqual(r.mapKeys, ['areas', 'ways', 'marks', 'subtitle', 'scale', 'fabric']);
+  assert.deepEqual(r.mapInPack, r.mapKeys.filter(k => k !== 'fabric'), 'and the map\'s drawing');
   assert.deepEqual(r.town, r.world, 'the town is the built-in world minus the five');
   assert.ok(r.bytes < 435000, 'the envelope is within 1,000 bytes of the pre-wave 433,657: ' + r.bytes);
 });

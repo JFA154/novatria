@@ -70,19 +70,28 @@ test suites play: `tests/helpers.cjs` pins it for every page they open).
 Settings saved before wave 41 that still named Low Water, the old default,
 move to the Hollow once; choosing Lockett's Ferry again afterwards sticks.
 
-**The map** is a crater drawn in ink: the black cliff and its scree ring,
-deadwood on the rim, the seven districts each named along its arc, walls
-with their crenellations, the Old Stair zig-zagging up the cliff, gatehouses
-on every crossing, the Ring road round the Spire's flagstones, the Black Mere
-with its shore lined, canals and dashed tunnels, a building drawn for each
-place (the Spire with its violet ward, forges with fire in their doors, a
-glassworks cone, mine headframes, the Night Market's awnings), lamp posts
-that glow at lamplighting, and ash drifting over the whole sheet (still,
-with reduced motion). The pieces are general map data (`world.map`: area
-kinds `water`, `rock`, `ash`, `deadwood` and `paved`; way kinds `wall`,
+**The map** is a walled city drawn house by house, the way a D&D city map
+is: about a thousand building footprints with their shadows and roof ridges,
+streets and lanes, yards, a park of trees, paved squares and the city wall,
+inside the crater's black cliff and its scree ring, with deadwood on the rim
+and ash drifting over the sheet (still, with reduced motion). The seven
+districts are walled off from one another, with a gatehouse where a main
+street crosses, and are named around the crater wall; each place stands on
+its own plot as a drawing of what it is (the Spire with its violet ward, the
+forges, the glassworks cone, the mine headframes, the Night Market's
+awnings), lamp posts glow at lamplighting, and after dark windows light all
+over town. The city plan was generated with
+[SettleMaker](https://github.com/barrulus/settlemaker) 4.0.0 (a GPL-3.0
+TypeScript port of watabou's
+[TownGeneratorOS](https://github.com/watabou/TownGeneratorOS), the engine of
+the Medieval Fantasy City Generator), seed 21, population 6,000, with the
+Black Mere given as water, run offline; only its geometry ships, drawn in the
+game's own ink. The pieces are general map data, so any story can use them
+(`docs/CREATOR_GUIDE.md`): `world.map.fabric` (the town house by house:
+built ground, yards, parks, streets by width, footprints by kind, trees),
+area kinds `water`, `rock`, `ash`, `deadwood` and `paved`; way kinds `wall`,
 `stair`, `tunnel` and `canal`; mark kinds `gate` and `lamp`; a district's
-`label.path` to write its name along; `weather` of ash, snow or rain), so
-any story can use them (`docs/CREATOR_GUIDE.md`).
+`label.path` to write its name along; and `weather` of ash, snow or rain.
 
 # One-Town Text RPG: Lockett's Ferry
 

@@ -682,7 +682,7 @@ of each field is in [Examples, by path](#examples-by-path).
 
 <!-- Written by node tests/guide-doc.cjs from Pack.SCHEMA in index.html; do not edit by hand (tests/run.cjs runs it with --check). -->
 
-Every field of pack format 1: 470 fields in 118 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
+Every field of pack format 1: 478 fields in 121 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
 
 #### `packFormat`: Pack format
 
@@ -837,6 +837,19 @@ A section. The town: its places, people, factions and what is going on. Needs `n
 - `world.map.marks[].rotate`: a number. **Rotate**.
 - `world.map.marks[].label`: one line of text, up to 500 characters. **Label**.
 - `world.map.weather`: one of `ash`, `snow`, `rain`. **Weather**. What falls over the whole map, drifting: ash, snow or rain. Left out: nothing falls.
+- `world.map.fabric`: a section. **The town house by house**. The town drawn house by house, as a city map is (traced, or made with a city generator): drawing only, as the rest of the map is; nothing in the story reads it.
+- `world.map.fabric.blocks`: one line of text, up to 400,000 characters. **Built ground**. The built-up blocks, as one SVG path of closed shapes: the ground the houses stand on; the gaps between them read as streets.
+- `world.map.fabric.yards`: one line of text, up to 400,000 characters. **Yards**. Yards and garden plots, as one SVG path of closed shapes.
+- `world.map.fabric.parks`: one line of text, up to 400,000 characters. **Parks**. Parks and commons, as one SVG path of closed shapes; trees stand in them.
+- `world.map.fabric.streets`: a list of records. **Streets**. Streets by width: each an SVG path of open lines, drawn as lanes over the built ground.
+- `world.map.fabric.streets[]`: one record.
+- `world.map.fabric.streets[].w`: a number, 0.2 to 12. **Width**.
+- `world.map.fabric.streets[].d`: one line of text, up to 400,000 characters. **Lines**.
+- `world.map.fabric.buildings`: a list of records. **Buildings**. Building footprints by kind (house, rich, poor, work, civic, temple, stall): each an SVG path of closed shapes, drawn from above with a shadow.
+- `world.map.fabric.buildings[]`: one record.
+- `world.map.fabric.buildings[].kind`: one of `house`, `rich`, `poor`, `work`, `civic`, `temple`, `stall`. **Kind**.
+- `world.map.fabric.buildings[].d`: one line of text, up to 400,000 characters. **Footprints**.
+- `world.map.fabric.trees`: a list, each a number. **Trees**. Trees, as x, y pairs one after another.
 - `world.locations`: a list of records. **Places**.
 - `world.locations[]`: one record.
 - `world.locations[].id`: an id starting `loc_`. **Id**.
@@ -1388,6 +1401,23 @@ The labels and help above say what most fields are. These need more:
   of the large map. A town with `ways` draws the way between connected
   places only from where the player is (a red dotted path) and from a place
   pointed at; a town without them draws those ways as roads.
+  The fantasy kinds (wave 41, the Hollow): areas of `water` (a lake, its
+  shore lined), `rock`, `ash`, `deadwood` and `paved`; ways of `wall`
+  (crenellated), `stair`, `tunnel` and `canal`; marks of `gate` (a
+  gatehouse) and `lamp` (glows at evening and night); a district's
+  `label.path` writes its name along a line (round a crater's rim); and
+  `weather` drifts ash, snow or rain over the whole sheet.
+  **`fabric` draws the town house by house**, as a D&D city map does:
+  `blocks` (the built ground), `yards`, `parks`, `streets` (each `{ w, d }`,
+  a width and its lines), `buildings` (each `{ kind, d }`: `house`, `rich`,
+  `poor`, `work`, `civic`, `temple` or `stall`) and `trees` (x, y pairs).
+  Each is one SVG path of many shapes, so a thousand houses stay quick.
+  Trace them from a plan, or generate them: the Hollow's are a SettleMaker
+  city (a GPL-3.0 port of watabou's TownGeneratorOS, run on your own
+  computer; its GeoJSON's buildings, streets, greens and wards, scaled into
+  your map's units). Leave plots clear where your places stand: a place's
+  drawing goes on top. Like the rest of the map it is drawing only and is
+  never copied into a save.
 - **`world.npcs[]`.** `presence` is `here` (scheduled, met in scenes),
   `away` (alive and elsewhere: `where` and `reach` say where and how) or
   `dead` (`died` and `buried`). A minor (under 18) is never a romance. The

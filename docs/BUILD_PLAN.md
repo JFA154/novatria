@@ -360,7 +360,11 @@ TOWN_DATA.map = {
   areas: [{ name, kind, d, note, label: { x, y, rotate, path } }], // ground: district | woods | pines | fields | hills | cliff | marsh | yard | rock | water | ash | deadwood | paved; label.path: an SVG path the name follows (wave 41)
   ways: [{ kind, d, name }],           // roads: highway | road | street | lane | track | boundary | wall | stair | tunnel | canal; the name is written along it
   marks: [{ kind, x, y, rotate, label }], // small drawings: tree | pine | trees | boat | camp | rock | sign | mailboxes | dock | fish | gate | lamp
-  weather                              // wave 41: ash | snow | rain, drifting over the whole map
+  weather,                             // wave 41: ash | snow | rain, drifting over the whole map
+  fabric: { blocks, yards, parks,      // wave 41: the town house by house (SVG paths of closed shapes)
+            streets: [{ w, d }],       //   lanes by width
+            buildings: [{ kind, d }],  //   footprints: house | rich | poor | work | civic | temple | stall
+            trees: [x, y, x, y, ...] }
 };
 location.map = { x, y, label, anchor }; // label 1-3 words; anchor n | s | e | w: the label's side
 ```
@@ -423,6 +427,35 @@ glassworks, lamphall, ashhall, library, market, granary, field, temple). The
 pack validator's name check reads a story's own words too
 (`setting.locale.nameAllow` and `brandPhrases`, and `world.offstage`), so a
 story can say "the Covenant" and "the Tithing" in its prose.
+
+The Hollow's map is then drawn house by house (the owner, of the first
+crater: "Map is still not to my liking, that's why i wanted you to use dnd
+api or something. It doesn't hit"). `world.map.fabric` holds a town's
+fabric as a few long SVG paths: the built ground (`blocks`), `yards`,
+`parks`, `streets` by width, `buildings` by kind and `trees` as x, y pairs.
+`UI.drawFabric` draws it batched (a path to a part and a kind: the whole
+town in under thirty nodes) between the ground and the district washes,
+which then lie over the houses faint (`.map-base.has-fabric`; the dashed
+district edges show only when pointed at): the blocks, the yards, the
+parks, the streets as lanes (the wide ones cased), every footprint's shadow
+in one path, the roofs by kind, the ridge of each four-sided roof, the trees
+with their shadows, and a few windows (`.mf-lights`, returned beside the
+lamp glows and drawn over `.map-night`) lit at evening and night. It is in
+`STATIC_MAP_KEYS` (never in a save), the mention pass skips it, and
+`engine.map` checks its paths and its trees' pairs. The Hollow's fabric is
+a SettleMaker 4.0.0 city (GPL-3.0, a TypeScript port of watabou's
+TownGeneratorOS): `generateSettlement({ name: 'The Hollow', population:
+6000, engine: 'city', biome: 'tundra', citadel: false, walls, plaza,
+temple, shanty, capital, trade: true, port: false, roadBearings: [],
+coastlineGeometry: [the Black Mere] }, { seed: 21 })`, run offline outside
+the repository; a converter scaled it into the crater (the floor's edge at
+186 m), grouped its wards into the seven districts by angle round the
+central square (the Spire within 47 m), merged their outlines, put walls
+where two districts meet inside the city wall and a gatehouse on one main
+street for each pair, kept every building, street, yard and park inside the
+crater (classed by district and use), seated each place near its old spot on
+a cleared plot, and named the districts round the rim. Only the geometry
+ships; the generator's code and artwork do not.
 
 `State.apply(diff)` is the only writer. It accepts the bookkeeper's
 `record_changes` shape (SPEC.md section 10) plus an `effects` array of the
