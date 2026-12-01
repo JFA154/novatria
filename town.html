@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4ecda" media="(prefers-color-scheme: light)">
 <title>One-Town Text RPG</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;display=swap">
 <script>
 /* Pick theme and text size before first paint: the saved setting, else the OS
    colour-scheme preference. Creates no globals. */
@@ -78,15 +78,42 @@
   --att-cool: #9aa6ac;
   --att-mild: #c99c76;
   --att-warm: #e09a68;
-  /* Places: the town map (land, river, its banks, roads, and the ink for marks and labels). */
-  --map-land: #241e18;
-  --map-water: #2c3b3f;
-  --map-bank: #3d4c4b;
-  --map-road: #8a7a63;
-  --map-ink: #ddd3c1;
+  /* Places: the town map, inked on parchment in both themes; under the
+     dark theme the parchment is lamp-lit (darker), so it never glares. The
+     land, the river, its banks, the roads, and the ink for drawings and
+     labels (4.5:1 on the land). */
+  --map-font: "IM Fell English", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --map-font-sc: "IM Fell English SC", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --map-land: #b7a37c;
+  --map-water: #87a29c;
+  --map-bank: #5f7f7a;
+  --map-road: #4d3a24;
+  --map-ink: #21160c;
   /* The river's name on the water, and a closed place's marker and label: 4.5:1 or more. */
-  --map-river: #b6ac9a;
-  --map-dim: #978e81;
+  --map-river: #16292d;
+  --map-dim: #3d3122;
+  --map-ink-soft: #3a2a18;
+  --map-route: #8a1d12;
+  --map-route-ui: #e07a63;
+  --map-leaf: #8f9866;
+  --map-leaf-dark: #6c7547;
+  --map-pine: #5b6e48;
+  --map-pine-dark: #40512f;
+  --map-field: #c6b077;
+  --map-furrow: #84693a;
+  --map-lawn: #9aa86e;
+  --map-lawn-dark: #66783c;
+  --map-water-ink: #385d62;
+  --map-water-deep: #577f85;
+  --map-road-fill: #d8c7a0;
+  --map-road-hi: #e2d3ae;
+  --map-bridge: #2f5a39;
+  --map-stone: #a69e8c;
+  --map-border-ink: #5e2a45;
+  --map-paper-hi: #cdbb94;
+  --map-paper-shade: #ad9a73;
+  --map-white: #ddd2b7;
+  --map-grain-o: .5;
   color-scheme: dark;
 }
 :root[data-theme="parchment"] {
@@ -116,13 +143,35 @@
   --att-cool: #515e62;
   --att-mild: #815029;
   --att-warm: #8f4819;
-  --map-land: #e8dcc0;
-  --map-water: #b3c5c2;
-  --map-bank: #93aaa5;
-  --map-road: #857559;
-  --map-ink: #3a2f21;
-  --map-river: #57492f;
-  --map-dim: #675e4e;
+  --map-land: #ecdfbf;
+  --map-water: #a9c4be;
+  --map-bank: #7e9f9a;
+  --map-road: #7a5c3a;
+  --map-ink: #3b2a1a;
+  --map-river: #27434a;
+  --map-dim: #6b5a43;
+  --map-ink-soft: #5c4630;
+  --map-route: #a3271b;
+  --map-route-ui: #a3271b;
+  --map-leaf: #a9b27e;
+  --map-leaf-dark: #7f8a55;
+  --map-pine: #6f8459;
+  --map-pine-dark: #4f6340;
+  --map-field: #e3cf91;
+  --map-furrow: #a88c54;
+  --map-lawn: #b8c78c;
+  --map-lawn-dark: #7f9150;
+  --map-water-ink: #4d7a80;
+  --map-water-deep: #6f9da3;
+  --map-road-fill: #f6edd6;
+  --map-road-hi: #fbf4e2;
+  --map-bridge: #3f6e4a;
+  --map-stone: #c8c0ae;
+  --map-border-ink: #7b3b5c;
+  --map-paper-hi: #f6edd5;
+  --map-paper-shade: #dccb9f;
+  --map-white: #f7f1e1;
+  --map-grain-o: .42;
   color-scheme: light;
 }
 :root[data-size="S"] { --read-size: 16px; }
@@ -916,42 +965,226 @@ button.card[data-held="true"] .card-hold { visibility: visible; }
 .pedit .err { margin: 0; }
 .pedit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .pedit-actions .btn { flex: 1 1 120px; }
-/* Places: the town map, edge to edge at the top of the tab. Sizes inside the
-   SVG are viewBox units (UI.renderMap works out the label size). */
+/* Places: the town map, edge to edge at the top of the tab, inked on
+   parchment (UI.renderMap). Sizes inside the SVG are viewBox units; a
+   size that stays the same on screen at any zoom is written as so many
+   px times --k (the units in a pixel, set on the SVG). */
 .map { position: relative; margin: -16px -16px 0; background: var(--map-land); border-bottom: 1px solid var(--border); }
 .map-svg { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.map-svg text { font-family: var(--ui-font); }
+.map-svg text { font-family: var(--map-font); }
+/* The paper: a fine grain over everything and darker edges, laid on as ink is. */
+.map-canvas::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--map-grain, none), radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 58%, rgba(92, 58, 18, .26) 100%); background-size: 180px 180px, 100% 100%; mix-blend-mode: multiply; opacity: var(--map-grain-o); }
+.map-base * { pointer-events: none; }
 .map-land { fill: var(--map-land); }
+/* The ground. */
+.mt-shadow { fill: var(--map-ink); fill-opacity: .14; stroke: none; }
+.mt-trunk { fill: none; stroke: var(--map-ink); stroke-width: .55; stroke-linecap: round; }
+.mt-leaf { fill: var(--map-leaf); stroke: var(--map-ink); stroke-width: .42; stroke-linejoin: round; }
+.mt-leaf-shade { fill: var(--map-leaf-dark); stroke: none; }
+.mt-hatch { fill: none; stroke: var(--map-ink); stroke-width: .3; stroke-linecap: round; opacity: .7; }
+.mt-hatchline { stroke: var(--map-ink); stroke-width: .3; opacity: .6; }
+.mt-pine { fill: var(--map-pine); stroke: var(--map-ink); stroke-width: .42; stroke-linejoin: round; }
+.mt-pine-shade { fill: var(--map-pine-dark); stroke: none; }
+.mt-hill { fill: var(--map-land); stroke: none; }
+.mt-hill-line { fill: none; stroke: var(--map-ink); stroke-width: .6; stroke-linecap: round; }
+.mt-hill-shade { fill: var(--map-ink); fill-opacity: .1; stroke: none; }
+.mt-tuft { fill: none; stroke: var(--map-ink); stroke-width: .35; stroke-linecap: round; opacity: .5; }
+.mt-reed { fill: none; stroke: var(--map-pine-dark); stroke-width: .4; stroke-linecap: round; }
+.mt-reed-head { fill: var(--map-ink); }
+.mt-ripple { fill: none; stroke: var(--map-water-ink); stroke-width: .42; stroke-linecap: round; opacity: .8; }
+.mt-tint { stroke: none; }
+.mt-tint-woods { fill: var(--map-leaf); opacity: .28; }
+.mt-tint-pines { fill: var(--map-pine); opacity: .2; }
+.mt-tint-marsh { fill: var(--map-water); opacity: .45; }
+.mt-tint-fields { fill: var(--map-field); opacity: .6; }
+.mt-tint-yard { fill: var(--map-lawn); opacity: .55; }
+.mt-furrows { fill: none; stroke: var(--map-furrow); stroke-width: .38; opacity: .8; }
+.mt-stripes { fill: none; stroke: var(--map-lawn-dark); stroke-width: 1.5; opacity: .3; }
+.mt-hedge { fill: none; stroke: var(--map-ink); stroke-width: .7; stroke-dasharray: .1 1.4; stroke-linecap: round; opacity: .7; }
+.mt-cliff { fill: none; stroke: var(--map-ink); stroke-width: .9; stroke-linecap: round; }
+.mt-cliff-hatch { fill: none; stroke: var(--map-ink); stroke-width: .45; stroke-linecap: round; }
+/* Districts: a wash of colour and a dashed edge, stronger where you are, lit when pointed at. */
+.map-zone, .map-zone-edge, .map-zone-label, .mc-zone { --zone: #a8462f; }
+[data-tone="2"] { --zone: #3c6585; }
+[data-tone="3"] { --zone: #5f6f22; }
+[data-tone="4"] { --zone: #7d4a8c; }
+[data-tone="5"] { --zone: #8f6a18; }
+.map-base .map-zone { fill: var(--zone); fill-opacity: .07; stroke: none; pointer-events: visiblePainted; transition: fill-opacity .18s; }
+.map-zone.here { fill-opacity: .12; }
+.map-zone.hot { fill-opacity: .26; }
+.map-zone-edge { fill: none; stroke: var(--zone); stroke-width: .8; stroke-dasharray: 3.2 1.6; stroke-linejoin: round; opacity: .6; }
+.map-zone-edge.hot { stroke-width: 1.5; stroke-dasharray: none; opacity: .95; }
+.map-zone-label { fill: var(--zone); font-family: var(--map-font-sc); letter-spacing: .34em; opacity: .78; paint-order: stroke; stroke: var(--map-land); stroke-width: 1.4; stroke-linejoin: round; stroke-opacity: .7; }
+.map-zone-label.hot { opacity: 1; }
+/* The river, and the lines along its banks. */
+.map-river-art path { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.mr-line1 { stroke: var(--map-water-ink); stroke-opacity: .3; }
+.mr-line2 { stroke: var(--map-water-ink); stroke-opacity: .45; }
+.mr-line3 { stroke: var(--map-water-ink); stroke-opacity: .7; }
+.mr-gap { stroke: var(--map-land); }
 .map-bank, .map-water, .map-road, .map-bridge-rail, .map-bridge-deck { fill: none; }
 .map-bank { stroke: var(--map-bank); }
 .map-water { stroke: var(--map-water); }
+.map-river-art .mr-deep { stroke: var(--map-water-deep); stroke-opacity: .3; }
+.map-river-art .mr-current { stroke: var(--map-water-ink); stroke-width: .35; stroke-linecap: round; stroke-opacity: .55; }
+/* Roads: cased in ink; a track dashed; a boundary a dash and a dot. */
+.map-ways path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.map-ways .mw-case { stroke: var(--map-ink); }
+.map-ways .mw-fill { stroke: var(--map-road-fill); }
+.map-ways .mw-fill.mw-highway { stroke: var(--map-road-hi); }
+.map-ways .mw-centre { stroke: var(--map-ink); stroke-width: .26; stroke-dasharray: 1.6 1.6; stroke-opacity: .55; }
+.map-ways .mw-track { stroke: var(--map-ink); stroke-width: .62; stroke-dasharray: 1.8 1.3; stroke-opacity: .8; }
+.mw-boundary { fill: none; stroke: var(--map-border-ink); stroke-width: .7; stroke-dasharray: 4 1.4 .6 1.4; stroke-opacity: .8; }
 .map-road { stroke: var(--map-road); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.map-bridge-rail { stroke: var(--map-ink); stroke-opacity: .5; stroke-width: 7; stroke-linecap: butt; }
-.map-bridge-deck { stroke: var(--map-road); stroke-width: 4; stroke-linecap: butt; }
-.map-label, .map-caption, .map-area, .map-more { paint-order: stroke; stroke: var(--map-land); stroke-width: 3.5px; stroke-linejoin: round; }
+/* The ways between connected places: drawn as roads in a town that draws none, else a dotted path, shown from here and from a place pointed at. */
+.map-svg[data-routes="paths"] .map-routes .map-road { stroke-width: calc(var(--k) * 2.6px); stroke-dasharray: 0 calc(var(--k) * 6px); stroke-opacity: 0; transition: stroke-opacity .15s; }
+.map-svg[data-routes="paths"] .map-routes .map-road.from-here { stroke: var(--map-route); stroke-opacity: .9; }
+.map-svg[data-routes="paths"] .map-routes .map-road.hot { stroke-opacity: .9; }
+.map-svg[data-routes="paths"] .map-routes .map-road.hot:not(.from-here) { stroke: var(--map-ink); }
+/* The bridge: piers, the deck, and a green truss. */
+.map-bridge-rail { stroke: var(--map-ink); stroke-width: 7; stroke-linecap: butt; }
+.map-bridge-deck { stroke: var(--map-road-fill); stroke-width: 5.2; stroke-linecap: butt; }
+.mb-pier { fill: var(--map-stone); stroke: var(--map-ink); stroke-width: .4; }
+.mb-truss { fill: none; stroke: var(--map-bridge); stroke-width: 1; }
+.mb-brace { fill: none; stroke: var(--map-bridge); stroke-width: .45; }
+/* Small drawings. */
+.map-markart path, .map-markart rect, .map-markart ellipse, .map-markart circle { stroke: var(--map-ink); stroke-width: .45; stroke-linejoin: round; stroke-linecap: round; }
+.mk-hull { fill: #a98458; }
+.mk-seat, .mk-line, .mk-whisker { fill: none; }
+.mk-wake { fill: none; stroke: var(--map-water-ink) !important; opacity: .7; }
+.mk-rock { fill: var(--map-stone); }
+.mk-fish { fill: var(--map-water-deep); fill-opacity: .6; }
+.mk-fin { fill: var(--map-water-deep); fill-opacity: .45; }
+.mk-eye { fill: var(--map-ink); }
+.map-mark-label { fill: var(--map-ink-soft); font-style: italic; font-size: 3.8px; paint-order: stroke; stroke: var(--map-land); stroke-width: .8; }
+/* Names drawn on the ground. */
+.map-terrain-label { fill: var(--map-ink-soft); font-style: italic; letter-spacing: .1em; paint-order: stroke; stroke: var(--map-land); stroke-width: 1; stroke-linejoin: round; stroke-opacity: .8; }
+.map-way-label { fill: var(--map-ink-soft); font-family: var(--map-font-sc); letter-spacing: .2em; paint-order: stroke; stroke: var(--map-road-fill); stroke-width: .9; stroke-linejoin: round; }
+.map-way-label.boundary { fill: var(--map-border-ink); font-family: var(--map-font); font-style: italic; letter-spacing: .12em; stroke: var(--map-water); }
+.map-river-label { fill: var(--map-river); font-style: italic; letter-spacing: .3em; paint-order: stroke; stroke: var(--map-water); stroke-width: 1.2; stroke-linejoin: round; }
+.map-area { fill: var(--map-ink-soft); font-style: italic; letter-spacing: .06em; paint-order: stroke; stroke: var(--map-land); stroke-width: 1.2; stroke-linejoin: round; }
+/* The compass rose, the title scroll, the scale bar and the small map's border. */
+.map-compass * { stroke: var(--map-ink); stroke-linejoin: round; }
+.mc-ring { fill: none; stroke-width: .55; }
+.mc-ring2 { fill: var(--map-paper-hi); fill-opacity: .55; stroke-width: .3; }
+.mc-tick { stroke-width: .3; }
+.mc-light { fill: var(--map-paper-hi); stroke-width: .35; }
+.mc-dark { fill: var(--map-ink); stroke-width: .35; }
+.mc-long.mc-dark:nth-of-type(n) { fill: var(--map-ink); }
+.mc-hub { fill: var(--map-paper-hi); stroke-width: .35; }
+.mc-n { fill: var(--map-route); stroke: none !important; font-family: var(--map-font-sc); }
+.map-cartouche * { stroke: var(--map-ink); stroke-linejoin: round; }
+.mca-shadow { fill: var(--map-ink); fill-opacity: .16; stroke: none !important; }
+.mca-paper { fill: var(--map-paper-hi); stroke-width: .5; }
+.mca-roll { fill: var(--map-paper-shade); stroke-width: .5; }
+.mca-curl, .mca-rule { fill: none; stroke-width: .35; }
+.mca-title { fill: var(--map-ink); stroke: none !important; font-family: var(--map-font-sc); letter-spacing: .05em; }
+.mca-sub { fill: var(--map-ink-soft); stroke: none !important; font-style: italic; }
+.ms-dark { fill: var(--map-ink); }
+.ms-light { fill: var(--map-paper-hi); }
+.ms-frame { fill: none; stroke: var(--map-ink); stroke-width: .35; }
+.ms-text { fill: var(--map-ink); font-style: italic; }
+.map-border { fill: none; stroke: var(--map-ink); stroke-width: .55; stroke-opacity: .7; }
+/* Evening and night: the ground darkens and the windows of what is open light up. */
+.map-night { fill: #14203f; opacity: 0; pointer-events: none; mix-blend-mode: multiply; transition: opacity .6s; }
+.map-svg[data-phase="evening"] .map-night { opacity: .16; }
+.map-svg[data-phase="night"] .map-night { opacity: .38; }
+.map-svg[data-phase="evening"] .map-place:not([data-closed="1"]) .b-win,
+.map-svg[data-phase="night"] .map-place:not([data-closed="1"]) .b-win { fill: #ffd56b; opacity: 1; stroke: #ffbf3d; stroke-width: .5; stroke-opacity: .45; }
+.map-svg[data-phase="night"] .map-place:not([data-closed="1"]) .b-neon { stroke: #ff6f96; stroke-width: .7; }
+/* The places: bare ground under each, a shadow, and the drawing in ink. */
+.map-plot { fill: var(--map-land); stroke: none; }
+.map-shadow { fill: var(--map-ink); fill-opacity: .16; stroke: none; }
+.map-mark { fill: var(--map-ink); stroke: var(--map-ink); stroke-width: .5; stroke-linejoin: round; stroke-linecap: round; }
+.map-mark .b-wall, .map-mark .b-wall-white { fill: var(--map-white); }
+.map-mark .b-wall-yellow { fill: #e6c45e; }
+.map-mark .b-wall-gray { fill: #b9b4a9; }
+.map-mark .b-wall-blue { fill: #a7bccb; }
+.map-mark .b-wall-green { fill: #b3c298; }
+.map-mark .b-wall-brick { fill: #b4664a; }
+.map-mark .b-wall-brown { fill: #a07a55; }
+.map-mark .b-wall-pink { fill: #e0b2a6; }
+.map-mark .b-wall-tan { fill: #d6c197; }
+.map-mark .b-wall-block { fill: #bdb7aa; }
+.map-mark .b-wall-trailer { fill: #efe8d6; }
+.map-mark .b-wall-wood, .map-mark .b-wood { fill: #a98458; }
+.map-mark .b-hatch { fill: url(#mapart-hatch); stroke: none; }
+.map-mark .b-roof { fill: #9c4a36; }
+.map-mark .b-roof-dark { fill: #5f5b57; }
+.map-mark .b-flat { fill: #cdc4ae; }
+.map-mark .b-tin { fill: #a9b0ad; }
+.map-mark .b-tarp { fill: #4f7fb0; }
+.map-mark .b-win { fill: var(--map-ink); stroke: none; opacity: .82; }
+.map-mark .b-door { fill: #5a3d26; stroke: none; }
+.map-mark .b-line, .map-mark .b-kerb, .map-mark .b-legs, .map-mark .b-rail, .map-mark .b-stair, .map-mark .b-column { fill: none; stroke-width: .4; }
+.map-mark .b-kerb { stroke-opacity: .55; }
+.map-mark .b-column { stroke-width: .55; }
+.map-mark .b-pump, .map-mark .b-band, .map-mark .b-flag, .map-mark .b-awning, .map-mark .b-truck { fill: #b2402e; }
+.map-mark .b-neon { fill: none; stroke: #d2486a; stroke-width: .45; }
+.map-mark .b-flood { fill: none; stroke: #3d6f8a; stroke-width: .3; stroke-dasharray: .6 .5; }
+.map-mark .b-gravel { fill: none; stroke-width: .7; stroke-opacity: .45; }
+.map-mark .b-sign { fill: #3f6b45; }
+.map-mark .b-sign-white, .map-mark .b-car { fill: #f3efe4; }
+.map-mark .b-sign-line { fill: none; stroke-width: .3; stroke-opacity: .6; }
+.map-mark .b-step, .map-mark .b-porch, .map-mark .b-ramp { fill: #cdc4ae; }
+.map-mark .b-car-top { fill: #2a3a55; }
+.map-mark .b-board { fill: none; stroke: #8a6a44; stroke-width: .45; }
+.map-mark .b-awning-line { fill: none; stroke: #f3efe4; stroke-width: .3; }
+.map-mark .b-grille { fill: none; stroke-width: .25; stroke-opacity: .7; }
+.map-mark .b-bay { fill: #8f8a80; }
+.map-mark .b-loop { fill: none; stroke-width: .5; stroke-dasharray: 1.2 .9; stroke-opacity: .6; }
+.map-mark .b-tramp { fill: none; stroke-width: .4; }
+.map-mark .b-bike { fill: none; stroke: #d26a9a; stroke-width: .3; }
+.map-mark .b-chimney { fill: #9c5a42; }
+.map-mark .b-truss { fill: none; stroke: var(--map-bridge); stroke-width: .9; }
+.map-mark .b-grass { fill: var(--map-lawn); fill-opacity: .75; }
+.map-mark .b-fence { fill: none; stroke-width: .4; stroke-dasharray: .5 .5; }
+.map-mark .b-stone { fill: #cfc9bc; stroke-width: .3; }
+.map-mark .b-cedar { fill: var(--map-pine-dark); }
+.map-mark .b-silver { fill: #c9ced0; }
+.map-mark .b-silver-shade { fill: #8e979a; stroke: none; }
+.map-mark .b-band-line { fill: none; stroke: #3c5a8a; stroke-width: .5; }
+.map-mark .b-unit { fill: #d0d0cc; }
+/* Labels: the map's type with a halo of land, the same size on screen at any zoom. */
+.map-label, .map-caption, .map-more { paint-order: stroke; stroke: var(--map-land); stroke-width: calc(var(--k) * 3.4px); stroke-linejoin: round; }
 .map-label { fill: var(--map-ink); }
 .map-caption { fill: var(--accent); font-weight: 600; }
-.map-area { fill: var(--muted); font-style: italic; }
-.map-river-label { fill: var(--map-river); font-style: italic; letter-spacing: .14em; paint-order: stroke; stroke: var(--map-water); stroke-width: 3px; stroke-linejoin: round; }
-.map-more { fill: var(--muted); }
-.map-mark { fill: var(--map-ink); }
-.map-ring { fill: none; stroke: var(--accent); stroke-width: 2; }
+.map-more { fill: var(--map-ink-soft); }
+/* Where you are: a ring in red ink that breathes. */
+.map-ring { fill: none; stroke: var(--map-route); stroke-width: calc(var(--k) * 2px); stroke-dasharray: calc(var(--k) * 6px) calc(var(--k) * 3px); }
+.map-ring-glow { fill: var(--map-route); fill-opacity: .08; stroke: var(--map-route); stroke-opacity: .22; stroke-width: calc(var(--k) * 7px); animation: map-breathe 2.6s ease-in-out infinite; }
+@keyframes map-breathe { 50% { stroke-opacity: .05; fill-opacity: .02; } }
+@media (prefers-reduced-motion: reduce) { .map-ring-glow { animation: none; } }
 .map-hit { fill: transparent; }
 .map-place { cursor: pointer; outline: none; }
 .map-place[data-here="1"] { cursor: default; }
 .map-place[data-here="1"] .map-label { font-weight: 600; }
-.map-place[data-picked="1"] .map-mark { fill: var(--accent); }
-.map-place:focus-visible .map-hit { stroke: var(--focus); stroke-width: 1.5; }
-@media (hover: hover) { .map-place:not([data-here="1"]):hover .map-mark { fill: var(--accent); } }
-/* Closed: a dimmer ink (4.5:1 on the land), not transparency. */
-.map-place[data-closed="1"] .map-mark { fill: var(--map-dim); }
+.map-place[data-picked="1"] .map-mark { filter: drop-shadow(0 0 calc(var(--k) * 3px) var(--map-route)); }
+.map-place[data-picked="1"] .map-label { fill: var(--map-route); }
+.map-place:focus-visible .map-hit { stroke: var(--focus); stroke-width: calc(var(--k) * 2px); }
+@media (hover: hover) {
+  .map-place:not([data-here="1"]):hover .map-mark { filter: drop-shadow(0 0 calc(var(--k) * 3px) var(--map-route)); }
+  .map-place:not([data-here="1"]):hover .map-label { fill: var(--map-route); }
+}
+/* Closed: a dimmer ink (4.5:1 on the land) and the colour gone, not transparency. */
+.map-place[data-closed="1"] .map-mark { fill: var(--map-dim); filter: grayscale(1); }
 .map-place[data-closed="1"] .map-label { fill: var(--map-dim); }
-/* Heard of (someone told the player about it; not visited yet): a dashed outline. */
-.map-place[data-heard="1"] .map-mark { fill: var(--map-land); stroke: var(--map-ink); stroke-width: 1.4; stroke-dasharray: 2.6 1.8; }
-.map-place[data-heard="1"][data-picked="1"] .map-mark { stroke: var(--accent); }
-@media (hover: hover) { .map-place[data-heard="1"]:hover .map-mark { fill: var(--map-land); stroke: var(--accent); } }
+/* Heard of (someone told the player about it; not visited yet): sketched in, dashed, not yet coloured. */
+.map-place[data-heard="1"] .map-mark { stroke-dasharray: 1.1 .8; }
+.map-place[data-heard="1"] .map-mark * { fill-opacity: .12; }
+.map-place[data-heard="1"] .map-shadow { fill-opacity: 0; }
 .map-label.struck { text-decoration: line-through; }
-.map-strike { stroke: var(--map-ink); stroke-width: 1.4; stroke-linecap: round; }
+.map-strike { stroke: var(--map-ink); stroke-width: calc(var(--k) * 2px); stroke-linecap: round; }
+/* The card for what the pointer is on (a laptop): parchment in both themes. */
+.map-card { position: absolute; z-index: 3; display: grid; gap: 3px; max-width: 270px; padding: 9px 12px 10px; pointer-events: none; background: #f6edd5; color: #2b1f12; border: 1px solid rgba(59, 42, 26, .5); border-radius: 3px; box-shadow: 0 8px 22px rgba(30, 18, 6, .32); font-family: var(--map-font); font-size: 15px; line-height: 1.3; }
+.map-card[hidden] { display: none; }
+.map-card .mc-name { font-size: 18px; font-weight: 400; }
+.map-card .mc-zone { color: var(--zone); font-family: var(--map-font-sc); font-size: 17px; font-weight: 400; letter-spacing: .14em; filter: brightness(.8); }
+.map-card .mc-type { font-style: italic; color: #5a4630; font-size: 14px; }
+.map-card .mc-note { font-size: 14.5px; }
+.map-card .mc-warn { color: #9c3d28; font-size: 14px; }
+.map-card .mc-who { color: #4a3a26; font-size: 14px; }
+.map-card .mc-tail { margin-top: 3px; font-family: var(--ui-font); font-size: 12px; color: #6b5a43; }
 /* A person's dot: a ring in the map's ink, so it stands 3:1 or more off the land in both themes (the fills are soft). */
 .map-mono circle { fill: var(--person-1); stroke: var(--map-ink); stroke-width: 1.3; }
 .map-mono[data-hue="2"] circle { fill: var(--person-2); }
@@ -959,7 +1192,7 @@ button.card[data-held="true"] .card-hold { visibility: visible; }
 .map-mono[data-hue="4"] circle { fill: var(--person-4); }
 .map-mono[data-hue="5"] circle { fill: var(--person-5); }
 .map-mono[data-hue="6"] circle { fill: var(--person-6); }
-.map-mono text { fill: var(--person-ink); font-weight: 600; letter-spacing: .02em; }
+.map-mono text { fill: var(--person-ink); font-family: var(--ui-font); font-weight: 600; letter-spacing: .02em; }
 /* The "Go to ...?" chip: placed under (or over) the tapped marker, then
    kept inside the map by UI.placeChip. */
 .map-go {
@@ -977,10 +1210,10 @@ button.card[data-held="true"] .card-hold { visibility: visible; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 18px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .map-legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .lg { flex: none; display: inline-block; }
-.lg-you { width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; }
-.lg-closed { width: 10px; height: 10px; border-radius: 1px; background: linear-gradient(to top right, var(--map-dim) 0 calc(50% - 1.2px), var(--surface) calc(50% - 1.2px) calc(50% + 1.2px), var(--map-dim) calc(50% + 1.2px)); }
-.lg-person { box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: var(--person-3); border: 1.5px solid var(--map-ink); }
-.lg-heard { box-sizing: border-box; width: 10px; height: 10px; border-radius: 1px; border: 1.5px dashed var(--map-ink); }
+.lg-you { width: 12px; height: 12px; border: 2px dashed var(--map-route-ui); border-radius: 50%; }
+.lg-closed { width: 10px; height: 10px; border-radius: 1px; background: linear-gradient(to top right, var(--muted) 0 calc(50% - 1.2px), var(--surface) calc(50% - 1.2px) calc(50% + 1.2px), var(--muted) calc(50% + 1.2px)); }
+.lg-person { box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: var(--person-3); border: 1.5px solid var(--text); }
+.lg-heard { box-sizing: border-box; width: 10px; height: 10px; border-radius: 1px; border: 1.5px dashed var(--muted); }
 .dbg pre {
   font-family: var(--mono-font); font-size: 12px; line-height: 1.45;
   white-space: pre-wrap; overflow-wrap: anywhere;
@@ -1370,6 +1603,13 @@ details.people-group[open] > summary::after { transform: rotate(-135deg); }
 .map.expanded .map-pan { flex: 1 1 auto; min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
 .map.expanded .map-canvas { flex: none; margin: auto; }
 .map.expanded .map-svg { width: 100%; height: 100%; }
+/* A laptop's expanded map zooms (UI.zoomMap) and is dragged to pan. */
+.map-bar .map-hint { flex: 0 1 auto; min-width: 0; margin: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1099px) { .map-bar .map-hint { display: none; } }
+.map-zoom { flex: none; display: flex; gap: 4px; }
+.map-zoom .btn { min-width: 44px; padding: 0 10px; }
+.map.expanded .map-pan[data-zoom]:not([data-zoom="1"]) { cursor: grab; }
+.map.expanded .map-pan.dragging, .map.expanded .map-pan.dragging * { cursor: grabbing; }
 .go-btn { margin-top: 10px; }
 .exit-list li { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .exit-list li > span { flex: 1 1 10em; min-width: 0; }
@@ -2182,6 +2422,7 @@ details.people-group[open] > summary::after { transform: rotate(-135deg); }
         <span class="tb-stat tb-gold"><b id="tb-gold"></b><span id="tb-gold-unit"> gold</span></span>
       </div>
       <div class="tb-actions">
+        <button type="button" class="btn ghost desktop-only" id="tb-map" aria-haspopup="dialog" title="The town map (M)">Map</button>
         <button type="button" class="btn ghost desktop-only" id="tb-save">Save</button>
         <button type="button" class="btn ghost desktop-only" id="tb-settings">Settings</button>
         <button type="button" class="btn ghost desktop-only" id="tb-panel" aria-pressed="true" aria-controls="panel">Panel</button>
@@ -3087,8 +3328,167 @@ details.people-group[open] > summary::after { transform: rotate(-135deg); }
       "river": "M0,226 C60,222 96,252 160,252 C224,252 280,232 360,244",
       "riverLabel": { "text": "Lusk River", "x": 186, "y": 255, "rotate": -3 },
       "bridges": ["M266,216 L270,266"],
-      "roads": ["M264,0 C262,22 254,38 250,56", "M270,266 C271,280 272,290 273,300"],
-      "labels": [{ "text": "dry county", "x": 120, "y": 288 }]
+      "roads": [],
+      "labels": [],
+      "subtitle": "on the Lusk River, pop. 812",
+      "scale": { "units": 50, "text": "half a mile" },
+      "areas": [
+        {
+          "name": "The Hill",
+          "kind": "district",
+          "d": "M18,0 L106,0 C110,26 104,56 94,88 L28,90 C20,62 16,30 18,0 Z",
+          "note": "The Sturdivant place and the water tower above town, where the one bar of cell signal is.",
+          "label": { "x": 12, "y": 52, "rotate": -90 }
+        },
+        {
+          "name": "Riverside",
+          "kind": "district",
+          "d": "M10,96 C40,90 74,100 104,110 L148,108 L154,140 L152,168 L112,178 L70,172 L36,150 L10,128 Z",
+          "note": "The white church on the slope above Front Street, its cemetery, the parsonage and the old Gentry house.",
+          "label": { "x": 50, "y": 124 }
+        },
+        {
+          "name": "Downtown",
+          "kind": "district",
+          "d": "M172,62 L216,60 L268,86 L290,130 L288,170 L240,186 L200,192 L164,184 L162,142 Z",
+          "note": "Two blocks of brick storefronts, mostly empty since the bypass took the trucks away.",
+          "label": { "x": 271, "y": 112 }
+        },
+        {
+          "name": "Riverbend",
+          "kind": "district",
+          "d": "M2,148 C22,144 44,150 60,166 C68,182 66,200 56,208 C40,214 16,212 2,208 Z",
+          "note": "Thirty-odd trailers on the low ground downstream of the landing. It floods every spring.",
+          "label": { "x": 31, "y": 176 }
+        },
+        {
+          "name": "The Dry County",
+          "kind": "district",
+          "d": "M-140,250 C-60,248 0,250 60,251 C100,276 160,276 224,276 C280,258 360,268 400,266 L500,268 L500,360 L-140,360 Z",
+          "note": "Across the old bridge and over the state line: dry, and hard on cigarettes.",
+          "label": { "x": 118, "y": 291 }
+        },
+        {
+          "name": "pine woods",
+          "kind": "pines",
+          "d": "M140,-80 L500,-80 L500,64 C440,62 400,60 360,56 C352,54 344,52 330,50 C314,48 300,48 286,46 L276,40 L250,34 L240,30 L220,20 L200,26 C184,24 166,22 146,18 Z",
+          "label": { "x": 330, "y": 14 }
+        },
+        {
+          "kind": "woods",
+          "d": "M100,0 L142,0 L150,16 C142,22 138,30 136,40 C126,40 116,30 106,22 Z"
+        },
+        {
+          "kind": "pines",
+          "d": "M-160,-80 L140,-80 L140,0 L100,0 L18,0 C10,0 4,-2 -10,-4 C-40,-8 -80,-4 -160,-2 Z"
+        },
+        {
+          "kind": "hills",
+          "d": "M-160,-2 C-80,-4 -40,-8 -10,-4 L0,0 L104,0 C104,18 98,34 86,44 C70,50 40,50 18,46 C0,44 -30,52 -60,58 C-100,66 -130,60 -160,56 Z"
+        },
+        {
+          "kind": "woods",
+          "d": "M-160,64 C-120,70 -80,70 -40,72 C-20,76 -6,90 -4,110 C-6,124 -10,130 -14,132 C-40,130 -100,134 -160,138 Z"
+        },
+        {
+          "kind": "woods",
+          "d": "M-160,150 C-100,146 -50,148 -14,150 C-8,164 -10,184 -16,200 C-60,208 -110,212 -160,214 Z"
+        },
+        { "kind": "cliff", "d": "M146,18 C166,22 184,24 200,26" },
+        {
+          "name": "the bluff",
+          "kind": "cliff",
+          "d": "M286,46 C300,48 314,48 330,50 C344,52 352,54 360,56 C400,60 440,62 500,64",
+          "label": { "x": 340, "y": 62 }
+        },
+        {
+          "name": "soybeans",
+          "kind": "fields",
+          "d": "M140,30 C162,28 186,30 200,34 C206,46 204,56 198,62 C182,66 166,68 150,64 C140,52 138,40 140,30 Z",
+          "label": { "x": 160, "y": 56 }
+        },
+        { "kind": "yard", "d": "M38,58 L84,56 L86,82 L36,84 Z" },
+        {
+          "kind": "woods",
+          "d": "M120,206 C140,200 160,196 176,198 C196,206 220,212 250,214 L252,226 C230,230 210,234 186,236 C166,238 146,236 128,230 Z"
+        },
+        {
+          "kind": "woods",
+          "d": "M286,190 C306,184 334,186 360,184 C400,182 440,184 500,186 L500,226 C450,228 400,234 360,236 C334,234 306,234 286,230 Z"
+        },
+        {
+          "kind": "woods",
+          "d": "M344,62 L360,62 C400,66 440,68 500,70 L500,150 C460,150 420,146 380,142 C366,140 360,130 356,120 C350,112 346,104 344,96 Z"
+        },
+        {
+          "kind": "marsh",
+          "d": "M-60,202 C-30,200 -10,200 2,200 C20,202 40,206 60,210 C70,213 78,217 84,223 L70,222 C50,215 26,212 2,210 C-20,210 -40,212 -60,212 Z"
+        },
+        { "kind": "fields", "d": "M10,264 C50,262 90,280 130,288 L120,300 L10,300 Z" },
+        { "kind": "fields", "d": "M-150,262 C-110,258 -70,258 -30,262 L-20,340 L-150,340 Z" },
+        { "kind": "woods", "d": "M200,282 C240,276 280,268 300,272 L300,320 L196,320 Z" },
+        {
+          "kind": "fields",
+          "d": "M290,276 C320,272 340,274 360,276 C400,274 430,276 460,280 L460,340 L286,340 Z"
+        }
+      ],
+      "ways": [
+        {
+          "kind": "highway",
+          "name": "State Highway",
+          "d": "M236,0 C235,6 234,10 234,16 C233,22 222,22 212,24 C203,26 203,33 212,33 L230,36 C239,37 239,44 230,45 C222,46 221,53 226,58 C229,61 230,63 230,66 C230,84 238,98 242,112 C246,128 243,146 245,164 C247,186 262,198 266,216"
+        },
+        { "kind": "highway", "d": "M270,266 C271,280 272,290 273,300" },
+        {
+          "kind": "road",
+          "name": "River Road",
+          "d": "M230,66 C252,72 284,76 304,82 C322,88 338,94 344,106 C350,118 344,128 352,132 C355,133 358,134 360,134"
+        },
+        {
+          "kind": "road",
+          "d": "M230,66 C216,64 206,62 194,62 C176,62 160,72 150,86 C142,98 132,108 116,109 C98,110 86,96 80,84 C76,78 74,76 70,74"
+        },
+        {
+          "kind": "street",
+          "name": "Front Street",
+          "d": "M241,100 C235,110 228,120 224,130 C220,140 212,156 204,168 C200,177 194,185 180,186"
+        },
+        {
+          "kind": "street",
+          "d": "M180,186 C162,184 152,170 138,168 C124,166 108,160 96,158 C90,157 86,156 84,156"
+        },
+        {
+          "kind": "road",
+          "name": "County Road",
+          "d": "M84,156 C70,154 60,146 50,140 C38,134 20,132 0,134"
+        },
+        { "kind": "lane", "d": "M180,186 C158,192 132,202 112,208" },
+        { "kind": "lane", "d": "M62,58 C61,46 60,36 61,26" },
+        { "kind": "track", "d": "M156,78 C162,64 170,52 177,44" },
+        { "kind": "lane", "d": "M40,137 C37,130 35,124 32,118" },
+        { "kind": "lane", "d": "M96,140 C104,134 112,129 120,125" },
+        {
+          "kind": "track",
+          "d": "M52,141 C53,154 52,166 50,178 C60,188 56,202 42,204 C28,206 16,196 16,186 C16,176 22,170 20,166"
+        },
+        { "kind": "lane", "d": "M245,158 C266,160 284,170 298,168" },
+        { "kind": "lane", "d": "M258,50 C270,44 284,38 296,34" },
+        {
+          "kind": "boundary",
+          "name": "state line",
+          "d": "M0,226 C60,222 96,252 160,252 C224,252 280,232 360,244"
+        }
+      ],
+      "marks": [
+        { "kind": "boat", "x": 112, "y": 236, "rotate": -12 },
+        { "kind": "boat", "x": 206, "y": 246, "rotate": 6 },
+        { "kind": "fish", "x": 322, "y": 246, "rotate": -4 },
+        { "kind": "tree", "x": 150, "y": 144 },
+        { "kind": "tree", "x": 104, "y": 122 },
+        { "kind": "tree", "x": 292, "y": 140 },
+        { "kind": "camp", "x": 348, "y": 196, "label": "fish camps" },
+        { "kind": "mailboxes", "x": 296, "y": 78 }
+      ]
     },
     "locations": [
       {
@@ -9563,7 +9963,11 @@ const EXAMPLE_TURNS_CASUAL = [
 
 // ===== Helpers =====
 const PHASES = ['morning', 'afternoon', 'evening', 'night'];
-const STATS = ['might', 'wits', 'charm', 'stealth'];
+// The drawn map's kinds of ground, road and small drawing (world.map.areas, ways, marks).
+const MAP_AREA_KINDS = ['district', 'woods', 'pines', 'fields', 'hills', 'cliff', 'marsh', 'yard'];
+const MAP_WAY_KINDS = ['highway', 'road', 'street', 'lane', 'track', 'boundary'];
+const MAP_MARK_KINDS = ['tree', 'pine', 'trees', 'boat', 'camp', 'rock', 'sign', 'mailboxes', 'dock', 'fish'];
+const STATS =['might', 'wits', 'charm', 'stealth'];
 const TIME_COSTS = ['instant', 'short', 'long', 'rest'];
 const SHORTS_PER_PHASE = 3; // SPEC section 7: three shorts make a phase
 const ACTION_TYPES = ['move', 'talk', 'look', 'search', 'take', 'use', 'give', 'buy', 'sell', 'persuade', 'deceive', 'intimidate', 'sneak', 'steal', 'attack', 'gamble', 'rest', 'wait', 'other'];
@@ -10663,11 +11067,24 @@ const Pack = (() => {
       public: b('Town news'), forTags: strs('For tag'), notForTags: strs('Not for tag'),
       to: e('Reported to', ['police', 'family']), needs: NEEDS
     });
+    /* The drawn map (the illustrated town map): areas of ground (a district
+       the player can point at, woods, fields, a bluff), roads with a kind and
+       a name, and small drawn marks (a boat, a fish camp, a lone tree). All
+       of it is drawing only: none of it is a place, and the story never
+       reads it. */
     const MAP = obj({
       width: n('Width'), height: n('Height'), river: s('River path', { max: 4000 }), riverWidth: n('River width'),
       riverLabel: obj({ text: s('Text'), x: n('x'), y: n('y'), rotate: n('Rotate') }),
       bridges: strs('Bridge path', { max: 4000 }), roads: strs('Road path', { max: 4000 }),
-      labels: list(obj({ text: s('Text'), x: n('x'), y: n('y'), anchor: e('Anchor', ['start', 'middle', 'end']) }))
+      labels: list(obj({ text: s('Text'), x: n('x'), y: n('y'), anchor: e('Anchor', ['start', 'middle', 'end']) })),
+      subtitle: s('Subtitle', { help: 'The line under the town\'s name in the map\'s title scroll, such as "on the Lusk River".' }),
+      scale: obj({ units: n('Map units', { min: 10, max: 400 }), text: s('Says') }, null, { help: 'The scale bar: how many map units long it is and what it says ("half a mile").' }),
+      areas: list(obj({
+        name: s('Name'), kind: e('Kind', MAP_AREA_KINDS), d: s('Outline', { max: 4000 }), note: s('Note'),
+        label: obj({ x: n('x'), y: n('y'), rotate: n('Rotate') })
+      }), { help: 'Ground drawn on the map. A district is a named part of town that lights up when pointed at; woods, pines, fields, hills, marsh and yard fill their outline with trees, furrows, hills or reeds; a cliff is a line with its drop to the right of the way it is drawn.' }),
+      ways: list(obj({ kind: e('Kind', MAP_WAY_KINDS), d: s('Path', { max: 4000 }), name: s('Name') }), { help: 'Roads with a kind (highway, road, street, lane, track, or a boundary such as a state line) and, if it has one, a name written along it.' }),
+      marks: list(obj({ kind: e('Kind', MAP_MARK_KINDS), x: n('x'), y: n('y'), rotate: n('Rotate'), label: s('Label') }), { help: 'Small drawings: a tree, a pine, a stand of trees, a boat, a fish camp, a rock, a sign, mailboxes, a dock, or a fish in the river.' })
     });
     const TABLES_SPEC = obj({
       npc: obj({ firstNames: strs('First name'), occupations: strs('Occupation') }),
@@ -10869,6 +11286,12 @@ const Pack = (() => {
       'world.map.bridges': { label: 'Bridge paths' },
       'world.map.roads': { label: 'Road paths' },
       'world.map.labels': { label: 'Map labels' },
+      'world.map.areas': { label: 'Areas on the map' },
+      'world.map.areas[].d': { label: 'Outline', help: 'An SVG path in map units ("M x,y L x,y ... Z"); a cliff\'s is an open line.' },
+      'world.map.areas[].note': { label: 'Note', help: 'One line the player reads when they point at a district.' },
+      'world.map.ways': { label: 'Roads with names' },
+      'world.map.marks': { label: 'Small drawings' },
+      'world.map.scale': { label: 'Scale bar' },
       'world.map.riverLabel': { label: 'River label' },
       'world.locations': { label: 'Places' },
       'world.locations[].map': { label: 'On the map' },
@@ -11769,6 +12192,7 @@ const PackRules = (() => {
       if (isObj(w.map)) {
         if (w.map.riverLabel !== undefined) add(w.map.riverLabel, 'world.map.riverLabel');
         if (w.map.labels !== undefined) add(w.map.labels, 'world.map.labels');
+        for (const k of ['subtitle', 'scale', 'areas', 'ways', 'marks']) if (w.map[k] !== undefined) add(w.map[k], 'world.map.' + k);
       }
       return out;
     }
@@ -12026,6 +12450,16 @@ const PackRules = (() => {
         };
         if (M.riverLabel !== undefined) point(M.riverLabel, 'world.map.riverLabel');
         arr(M.labels).forEach((o, i) => point(o, 'world.map.labels[' + i + ']'));
+        // The drawing: each area and way a path, each area's label and each mark a point on the map.
+        arr(M.areas).forEach((a, i) => {
+          const where = 'world.map.areas[' + i + ']';
+          if (!isObj(a)) return;
+          path(a.d, where + '.d');
+          if (a.label !== undefined) point(a.label, where + '.label');
+          if (a.kind === 'district' && !isStr(a.name)) out.push(P(where + '.name', 'a district needs a name: the player sees it when they point at it', R));
+        });
+        arr(M.ways).forEach((w, i) => { if (isObj(w)) path(w.d, 'world.map.ways[' + i + '].d'); });
+        arr(M.marks).forEach((o, i) => point(o, 'world.map.marks[' + i + ']'));
         eachFirst(v.locations, v.locFirst, 'world.locations', (l, where) => {
           if (l.away === true) return;
           if (!isObj(l.map)) { out.push(P(where + '.map', 'missing: with world.map every place in town needs map { x, y, label, anchor }', R)); return; }
@@ -12604,6 +13038,13 @@ const PackRules = (() => {
         if (isObj(M.riverLabel) && M.riverLabel.rotate !== undefined && (!isNum(M.riverLabel.rotate) || Math.abs(M.riverLabel.rotate) > 90)) out.push(P('world.map.riverLabel.rotate', 'must be a number of degrees from -90 to 90', R));
         const free = [['world.map.riverLabel', M.riverLabel]].concat(arr(M.labels).map((o, i) => ['world.map.labels[' + i + ']', o]));
         for (const [p, o] of free) if (isObj(o) && isStr(o.text) && o.text.trim().split(/\s+/).length > 4) out.push(P(p + '.text', 'keep a map label to four words or fewer', R));
+        // Names drawn on the map are as short as its other labels; the subtitle fits the title scroll.
+        const named = arr(M.areas).map((a, i) => ['world.map.areas[' + i + '].name', isObj(a) ? a.name : null])
+          .concat(arr(M.ways).map((w, i) => ['world.map.ways[' + i + '].name', isObj(w) ? w.name : null]))
+          .concat(arr(M.marks).map((o, i) => ['world.map.marks[' + i + '].label', isObj(o) ? o.label : null]));
+        for (const [p, t] of named) if (isStr(t) && t.trim().split(/\s+/).length > 4) out.push(P(p, 'keep a map label to four words or fewer', R));
+        if (isStr(M.subtitle) && M.subtitle.trim().length > 48) out.push(P('world.map.subtitle', 'keep the subtitle to 48 letters or fewer: it sits under the town\'s name in the title scroll', R));
+        if (isObj(M.scale) && (!isNum(M.scale.units) || M.scale.units < 10 || M.scale.units > Math.max(10, (isNum(M.width) ? M.width : 360) / 2))) out.push(P('world.map.scale.units', 'must be a number from 10 to half the map width', R));
         const mapped = [];
         eachFirst(v.locations, v.locFirst, 'world.locations', (l, where) => {
           if (!isObj(l.map)) return;
@@ -14183,7 +14624,9 @@ const PackRules = (() => {
       }
     }
     const M = isObj(W.map) ? W.map : {};
-    for (const lab of [M.riverLabel].concat(arr(M.labels))) {
+    // The drawn map's names (a district, a named road, a mark's label) are words the town uses too.
+    const drawn = arr(M.areas).map(a => isObj(a) && { text: a.name }).concat(arr(M.ways).map(w => isObj(w) && { text: w.name }), arr(M.marks).map(o => isObj(o) && { text: o.label }));
+    for (const lab of [M.riverLabel].concat(arr(M.labels), drawn)) {
       if (!isObj(lab) || typeof lab.text !== 'string') continue;
       add(lab.text);
       lab.text.split(/\s+/).forEach(w => { if (/^[A-Z]/.test(w)) add(w); });
@@ -41439,7 +41882,7 @@ const UI = (() => {
     'create-scroll', 'create-form-view', 'create-summary-view', 'create-mode-view', 'create-steps', 'cr-count', 'cr-random', 'summary-title', 'create-title', 'mode-title',
     'choose-claude', 'choose-demo', 'mode-key', 'mode-key-input', 'mode-remember', 'mode-key-err', 'mode-key-go', 'mode-cancel',
     'cr-cancel', 'cr-back', 'cr-next', 'cr-review', 'cr-edit', 'cr-begin', 'summary-card', 'tb-wd', 'tb-time', 'tb-loc', 'tb-hp', 'tb-gold', 'tb-gold-unit',
-    'tb-save', 'tb-settings', 'tb-panel', 'tb-menu', 'menu-pop', 'game-body', 'feed-scroll', 'feed', 'feed-after', 'new-btn', 'ac', 'cmd', 'send', 'game-title',
+    'tb-map', 'tb-save', 'tb-settings', 'tb-panel', 'tb-menu', 'menu-pop', 'game-body', 'feed-scroll', 'feed', 'feed-after', 'new-btn', 'ac', 'cmd', 'send', 'game-title',
     'demo-bar', 'demo-bar-text', 'demo-bar-act', 'demo-bar-close', 'tab-bar', 'tab-bar-take', 'turn-status', 'turn-status-text', 'queued-note', 'act-btn', 'act-pop',
     'panel', 'panel-tabs', 'panel-close', 'panel-body', 'settings-form', 'set-key', 'set-remember', 'set-mock', 'set-keep-packets', 'set-narrator-model',
     'set-parser-model', 'set-rolls', 'set-permadeath', 'settings-done', 'settings-quit', 'save-name-field', 'save-name', 'slot-list',
@@ -41514,6 +41957,27 @@ const UI = (() => {
       else if (mapExpanded) setMapExpanded(false);
       else if (d.gameBody.classList.contains('sheet-open')) closeSheet();
     });
+    document.addEventListener('keydown', mapZoomKeys);
+    // M opens the town map (and closes it again) from anywhere in the game but a field or a dialog.
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'm' && e.key !== 'M') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || screen !== 'game') return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (d.ask.open || (d.consent && d.consent.open) || !d.menuPop.hidden || !d.actPop.hidden) return;
+      e.preventDefault();
+      toggleMapView();
+    });
+    d.tbMap.addEventListener('click', () => toggleMapView());
+    // The map's type arrives after the first drawing: measured again and drawn again once it is here.
+    try {
+      if (document.fonts && document.fonts.load) {
+        Promise.all([document.fonts.load('14px "IM Fell English"'), document.fonts.load('14px "IM Fell English SC"')]).then(() => {
+          measured.clear();
+          if (screen === 'game' && tab === 'places' && State.current && d.panelBody && $('.map', d.panelBody)) refreshMap(null);
+        }, () => {});
+      }
+    } catch (e) { /* the fallback type stands */ }
     // The offline demo bar and the second-tab bar
     d.demoBarClose.addEventListener('click', () => { demoBarHidden = true; renderDemoBar(); focusComposer(); });
     d.demoBarAct.addEventListener('click', () => {
@@ -43191,10 +43655,6 @@ const UI = (() => {
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MAP_SIZE = { width: 360, height: 300 };
   const MAP_ANCHORS = ['n', 's', 'e', 'w'];
-  // Marker glyphs by place type: a boat-ramp wedge, a small square (a stop
-  // by the road), else a house-ish pentagon.
-  const MAP_WEDGE = ['marina', 'docks', 'dock', 'landing', 'ramp', 'riverbank', 'wharf', 'pier'];
-  const MAP_SQUARE = ['gas', 'pawn', 'garage', 'market', 'shop', 'store', 'bridge', 'road', 'highway'];
   /* The id of the place whose "Go to" chip is showing (memory only). */
   let mapPick = null;
   function sv(tag, attrs) {
@@ -43219,7 +43679,15 @@ const UI = (() => {
   function mapSource(s) {
     const t = State.town;
     const same = Pack.isBuiltIn(s);
-    const map = t && isObj(t.map) ? t.map : same && isObj(Pack.builtIn().world.map) ? Pack.builtIn().world.map : null;
+    const B = same && isObj(Pack.builtIn().world.map) ? Pack.builtIn().world.map : null;
+    let map = t && isObj(t.map) ? t.map : B;
+    /* A save of the built-in town from before the drawn map (no areas and
+       no ways) is drawn with the built-in town's drawing: it is drawing
+       only, which the story never reads, and the places and the river are
+       where they were. */
+    if (B && map && map !== B && !Array.isArray(map.areas) && !Array.isArray(map.ways) && map.river === B.river) {
+      map = Object.assign({}, map, { roads: B.roads, labels: B.labels, subtitle: B.subtitle, scale: B.scale, areas: B.areas, ways: B.ways, marks: B.marks });
+    }
     const coords = id => {
       const from = (t && Array.isArray(t.locations) ? t.locations.find(l => l.id === id) : null) || (same ? Pack.builtIn().world.locations.find(l => l.id === id) : null);
       return from && isObj(from.map) ? from.map : null;
@@ -43291,7 +43759,15 @@ const UI = (() => {
         roads.push({ a: p, b: q, key });
       }
     }
-    const L = { W, H, m, pts, byId, roads, river, rw, riverPts: river ? riverPoints(river) : [] };
+    // The drawing's data: only paths made of numbers and path commands are drawn.
+    const okPath = d => typeof d === 'string' && d.length <= 4000 && /^\s*[Mm][\sMmLlHhVvCcSsQqTtAaZz0-9.,eE+-]*$/.test(d);
+    const list = v => (Array.isArray(v) ? v : []);
+    const L = {
+      W, H, m, pts, byId, roads, river: river && okPath(river) ? river : null, rw, riverPts: river && okPath(river) ? riverPoints(river) : [],
+      areas: list(m.areas).filter(a => isObj(a) && okPath(a.d)), ways: list(m.ways).filter(w => isObj(w) && okPath(w.d)),
+      marks: list(m.marks).filter(o => isObj(o) && Number.isFinite(o.x) && Number.isFinite(o.y)),
+      decoRoads: list(m.roads).filter(okPath), bridges: list(m.bridges).filter(okPath), orn: []
+    };
     for (const r of roads) r.d = roadPath(r.a, r.b, L);
     return L;
   }
@@ -43358,13 +43834,1083 @@ const UI = (() => {
     for (const k of Object.keys(at)) at[k] = at[k].sort((a, b) => b.t - a.t).map(x => x.n);
     return at;
   }
-  function mapGlyph(p) {
-    const x = p.x;
-    const y = p.y;
-    const t = p.loc.type;
-    if (MAP_WEDGE.includes(t)) return sv('path', { class: 'map-mark', 'data-glyph': 'wedge', d: `M${r1(x - 7)},${r1(y + 5)} L${r1(x + 7)},${r1(y + 5)} L${r1(x + 7)},${r1(y - 5)} Z` });
-    if (MAP_SQUARE.includes(t)) return sv('rect', { class: 'map-mark', 'data-glyph': 'square', x: r1(x - 5), y: r1(y - 5), width: 10, height: 10, rx: 1 });
-    return sv('path', { class: 'map-mark', 'data-glyph': 'house', d: `M${r1(x)},${r1(y - 7)} L${r1(x + 6.5)},${r1(y - 1.5)} L${r1(x + 6.5)},${r1(y + 6)} L${r1(x - 6.5)},${r1(y + 6)} L${r1(x - 6.5)},${r1(y - 1.5)} Z` });
+  // ----- Places: the drawn map -----
+  /* The map is drawn the way a table-top campaign map is inked on
+     parchment: woods of single trees, furrowed fields, hill marks and a
+     bluff's hachures, a river with its banks lined, roads cased in ink and
+     named along their length, a truss bridge, a compass rose and, on the
+     large map, a title scroll and a scale bar. Every place is a small
+     drawing of what it is (a canopy over the pumps, a steepled church, an L
+     of motel rooms), picked by its type and coloured by its own words (a
+     "yellow house", a "brick ranch house", "eight columns"). All of it comes
+     from the town's data (world.map's areas, ways and marks, each place's
+     type and description), so another town gets its own map: nothing here
+     names Lockett's Ferry. The ground, the water and the roads are drawn
+     once for a town and a view and copied after (MAP_BASE); the places,
+     their labels and who is where are drawn on every render. A district
+     (an area of kind district) is a part of town that lights up when
+     pointed at, with its name and note in the card. */
+  const r2 = n => Math.round(n * 100) / 100;
+  const hasText = v => typeof v === 'string' && v.trim() !== '';
+  // A seeded random stream: the same town draws the same trees every time.
+  function mapHash(str) {
+    let h = 2166136261;
+    const t = String(str);
+    for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mapRng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* A path as a polyline: every SVG path command (absolute or relative;
+     curves cut into short straight pieces, an arc into a straight line),
+     in pure arithmetic, which is many times faster than asking the browser
+     for points along the path. */
+  function flatten(d) {
+    const toks = String(d).match(/[A-Za-z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g) || [];
+    const out = [];
+    let i = 0;
+    let cmd = '';
+    let x = 0;
+    let y = 0;
+    let sx = 0;
+    let sy = 0;
+    let cx = 0;
+    let cy = 0;
+    const num = () => parseFloat(toks[i++]);
+    const curve = (p0, p1, p2, p3) => {
+      const n = 12;
+      for (let k = 1; k <= n; k++) {
+        const t = k / n;
+        const u = 1 - t;
+        if (p3) out.push({ x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x, y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y });
+        else out.push({ x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y });
+      }
+    };
+    while (i < toks.length) {
+      if (/^[A-Za-z]$/.test(toks[i])) cmd = toks[i++];
+      const rel = cmd === cmd.toLowerCase();
+      const C = cmd.toUpperCase();
+      const ox = rel ? x : 0;
+      const oy = rel ? y : 0;
+      const at = i;
+      // A close takes no numbers: one after it is a broken path, drawn up to there.
+      if (C === 'Z') { x = sx; y = sy; out.push({ x, y }); cx = x; cy = y; if (i < toks.length && !/^[A-Za-z]$/.test(toks[i])) break; continue; }
+      if (C === 'M') { x = ox + num(); y = oy + num(); sx = x; sy = y; out.push({ x, y, move: true }); cmd = rel ? 'l' : 'L'; cx = x; cy = y; }
+      else if (C === 'L') { x = ox + num(); y = oy + num(); out.push({ x, y }); cx = x; cy = y; }
+      else if (C === 'H') { x = ox + num(); out.push({ x, y }); cx = x; cy = y; }
+      else if (C === 'V') { y = oy + num(); out.push({ x, y }); cx = x; cy = y; }
+      else if (C === 'C' || C === 'S') {
+        const p1 = C === 'C' ? { x: ox + num(), y: oy + num() } : { x: 2 * x - cx, y: 2 * y - cy };
+        const p2 = { x: ox + num(), y: oy + num() };
+        const p3 = { x: ox + num(), y: oy + num() };
+        curve({ x, y }, p1, p2, p3);
+        cx = p2.x; cy = p2.y; x = p3.x; y = p3.y;
+      } else if (C === 'Q' || C === 'T') {
+        const p1 = C === 'Q' ? { x: ox + num(), y: oy + num() } : { x: 2 * x - cx, y: 2 * y - cy };
+        const p2 = { x: ox + num(), y: oy + num() };
+        curve({ x, y }, p1, p2, null);
+        cx = p1.x; cy = p1.y; x = p2.x; y = p2.y;
+      } else if (C === 'A') { num(); num(); num(); num(); num(); x = ox + num(); y = oy + num(); out.push({ x, y }); cx = x; cy = y; }
+      else break;
+      if (i === at || i > toks.length || toks.slice(at, i).some(v => !Number.isFinite(parseFloat(v)))) break;
+    }
+    return out.filter(q => Number.isFinite(q.x) && Number.isFinite(q.y));
+  }
+  /* Points every step units along a path (its pieces in order, a jump
+     between pieces not counted), each with the line's angle there; cached. */
+  const alongCache = new Map();
+  function pathAlong(d, step) {
+    const key = step + '|' + d;
+    if (alongCache.has(key)) return alongCache.get(key);
+    const poly = flatten(d);
+    const pts = [];
+    let len = 0;
+    let carry = 0;
+    for (let k = 0; k < poly.length; k++) {
+      const q = poly[k];
+      if (k === 0 || q.move) { pts.push({ x: q.x, y: q.y, a: 0 }); carry = 0; continue; }
+      const p = poly[k - 1];
+      const seg = Math.hypot(q.x - p.x, q.y - p.y);
+      if (!(seg > 0)) continue;
+      const a = Math.atan2(q.y - p.y, q.x - p.x);
+      let t = step - carry;
+      while (t <= seg) { pts.push({ x: p.x + (q.x - p.x) * t / seg, y: p.y + (q.y - p.y) * t / seg, a }); t += step; }
+      carry = seg - (t - step);
+      len += seg;
+    }
+    const last = poly[poly.length - 1];
+    if (last && pts.length && Math.hypot(pts[pts.length - 1].x - last.x, pts[pts.length - 1].y - last.y) > step * 0.25) pts.push({ x: last.x, y: last.y, a: 0 });
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[Math.max(0, k - 1)];
+      const q = pts[Math.min(pts.length - 1, k + 1)];
+      pts[k].a = Math.atan2(q.y - p.y, q.x - p.x);
+    }
+    const out = len > 0 ? { len, pts } : { len: 0, pts: [] };
+    if (alongCache.size > 600) alongCache.clear();
+    alongCache.set(key, out);
+    return out;
+  }
+  function pathBox(d) {
+    const pts = pathAlong(d, 4).pts;
+    if (!pts.length) return null;
+    const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (const q of pts) { b.x0 = Math.min(b.x0, q.x); b.y0 = Math.min(b.y0, q.y); b.x1 = Math.max(b.x1, q.x); b.y1 = Math.max(b.y1, q.y); }
+    return b;
+  }
+  // Inside an outline (a canvas Path2D; false where there is no canvas).
+  let geoCtx = null;
+  const outlines = new Map();
+  function inside(d, x, y) {
+    try {
+      if (!geoCtx) geoCtx = document.createElement('canvas').getContext('2d');
+      let p = outlines.get(d);
+      if (!p) { p = new Path2D(d); if (outlines.size > 200) outlines.clear(); outlines.set(d, p); }
+      return !!geoCtx && geoCtx.isPointInPath(p, x, y);
+    } catch (e) { return false; }
+  }
+  /* An outline cut to the view (Sutherland-Hodgman on points every 2
+     units along it), so nothing drawn reaches past the map's edge: the
+     outline as a path, and its edge as a path without the stretches that
+     run along the view's own sides. */
+  function clipPoly(pts, v) {
+    const cuts = [
+      [q => q.x >= v.x, (a, b) => ({ x: v.x, y: a.y + (b.y - a.y) * (v.x - a.x) / (b.x - a.x) })],
+      [q => q.x <= v.x + v.w, (a, b) => ({ x: v.x + v.w, y: a.y + (b.y - a.y) * (v.x + v.w - a.x) / (b.x - a.x) })],
+      [q => q.y >= v.y, (a, b) => ({ x: a.x + (b.x - a.x) * (v.y - a.y) / (b.y - a.y), y: v.y })],
+      [q => q.y <= v.y + v.h, (a, b) => ({ x: a.x + (b.x - a.x) * (v.y + v.h - a.y) / (b.y - a.y), y: v.y + v.h })]
+    ];
+    let out = pts;
+    for (const [keep, cut] of cuts) {
+      const src = out;
+      out = [];
+      for (let i = 0; i < src.length; i++) {
+        const a = src[i];
+        const b = src[(i + 1) % src.length];
+        if (keep(a)) out.push(a);
+        if (keep(a) !== keep(b)) out.push(cut(a, b));
+      }
+      if (!out.length) break;
+    }
+    return out;
+  }
+  function inView(d, v) {
+    const pts = clipPoly(pathAlong(d, 2).pts.map(q => ({ x: q.x, y: q.y })), v);
+    if (pts.length < 3) return null;
+    const on = (a, b) => (Math.abs(a.x - v.x) < 0.01 && Math.abs(b.x - v.x) < 0.01) || (Math.abs(a.x - v.x - v.w) < 0.01 && Math.abs(b.x - v.x - v.w) < 0.01)
+      || (Math.abs(a.y - v.y) < 0.01 && Math.abs(b.y - v.y) < 0.01) || (Math.abs(a.y - v.y - v.h) < 0.01 && Math.abs(b.y - v.y - v.h) < 0.01);
+    let edge = '';
+    let pen = false;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      if (on(a, b)) { pen = false; continue; }
+      if (!pen) { edge += `M${r2(a.x)},${r2(a.y)} `; pen = true; }
+      edge += `L${r2(b.x)},${r2(b.y)} `;
+    }
+    const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (const q of pts) { b.x0 = Math.min(b.x0, q.x); b.y0 = Math.min(b.y0, q.y); b.x1 = Math.max(b.x1, q.x); b.y1 = Math.max(b.y1, q.y); }
+    return { d: 'M' + pts.map(q => `${r2(q.x)},${r2(q.y)}`).join(' L') + ' Z', edge: edge.trim(), box: b };
+  }
+  // A line cut to a box (Liang-Barsky), or null.
+  function clipLine(x0, y0, x1, y1, b) {
+    let t0 = 0;
+    let t1 = 1;
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    for (const [p, q] of [[-dx, x0 - b.x0], [dx, b.x1 - x0], [-dy, y0 - b.y0], [dy, b.y1 - y0]]) {
+      if (p === 0) { if (q < 0) return null; continue; }
+      const t = q / p;
+      if (p < 0) { if (t > t1) return null; if (t > t0) t0 = t; } else { if (t < t0) return null; if (t < t1) t1 = t; }
+    }
+    return [x0 + t0 * dx, y0 + t0 * dy, x0 + t1 * dx, y0 + t1 * dy];
+  }
+  /* The drawing's kinds, read from the data with a fallback. */
+  const areaKind = a => (MAP_AREA_KINDS.includes(a && a.kind) ? a.kind : 'district');
+  const wayKind = w => (MAP_WAY_KINDS.includes(w && w.kind) ? w.kind : 'road');
+  // A way's ink casing and fill, in map units, and the room trees keep from it.
+  const WAY_W = { highway: [4.8, 3.1], road: [3.8, 2.3], street: [3.4, 2.0], lane: [2.3, 1.1], track: [1, 0], boundary: [0.9, 0] };
+  /* What the drawing keeps clear of: the water, the roads, every place in
+     town (found or not, so a home found later never lands in a wood), the
+     marks and the ornaments. A grid of discs: blocked(x, y, r) is true when
+     a disc of radius r there would touch any of them. */
+  function clearance(L, places, boxes) {
+    const cell = 8;
+    const grid = new Map();
+    const put = (x, y, r) => {
+      const k = Math.floor(x / cell) + ',' + Math.floor(y / cell);
+      let a = grid.get(k);
+      if (!a) grid.set(k, a = []);
+      a.push({ x, y, r });
+    };
+    const along = (d, step, r) => { for (const q of pathAlong(d, step).pts) put(q.x, q.y, r); };
+    if (L.river) along(L.river, 3, L.rw / 2 + 5);
+    for (const w of L.ways) if (wayKind(w) !== 'boundary') along(w.d, 2.5, WAY_W[wayKind(w)][0] / 2 + 1.5);
+    for (const d of L.decoRoads) along(d, 2.5, 3);
+    for (const d of L.bridges) along(d, 2, 6);
+    for (const p of places) { put(p.x, p.y - 5, 12); put(p.x, p.y + 2, 10); }
+    for (const o of L.marks) put(o.x, o.y, o.kind === 'fish' ? 16 : 5);
+    return {
+      blocked(x, y, r) {
+        for (const b of boxes) if (x > b.x - r && x < b.x + b.w + r && y > b.y - r && y < b.y + b.h + r) return true;
+        const cx = Math.floor(x / cell);
+        const cy = Math.floor(y / cell);
+        for (let i = cx - 4; i <= cx + 4; i++) for (let j = cy - 4; j <= cy + 4; j++) {
+          const a = grid.get(i + ',' + j);
+          if (a) for (const q of a) if (Math.hypot(q.x - x, q.y - y) < q.r + r) return true;
+        }
+        return false;
+      }
+    };
+  }
+  /* Points spread over an outline on a jittered grid, step apart, kept
+     where keep(x, y) says, back to front (top to bottom). */
+  function scatter(rng, d, step, keep, view) {
+    const b = pathBox(d);
+    const out = [];
+    if (!b) return out;
+    let row = 0;
+    for (let y = b.y0 + step * 0.4; y < b.y1; y += step * 0.8, row++) {
+      for (let x = b.x0 + (row % 2 ? step * 0.5 : 0); x < b.x1 + step; x += step) {
+        const px = x + (rng() - 0.5) * step * 0.8;
+        const py = y + (rng() - 0.5) * step * 0.6;
+        // Only what the view shows (and a little past its edges) is drawn; the stream is drawn from all the same, so the woods never shift.
+        if (view && (px < view.x || px > view.x + view.w || py < view.y || py > view.y + view.h)) continue;
+        if (!inside(d, px, py) || (keep && !keep(px, py))) continue;
+        out.push({ x: px, y: py, v: rng() });
+      }
+    }
+    return out.sort((p, q) => p.y - q.y);
+  }
+  // A bumpy round crown of r, n bumps, around (cx, cy).
+  function blob(rng, cx, cy, r, n, bump) {
+    const pts = [];
+    const turn = rng() * Math.PI * 2;
+    for (let i = 0; i < n; i++) {
+      const a = turn + i / n * Math.PI * 2;
+      const rr = r * (0.9 + rng() * 0.14);
+      pts.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr * 0.92, a });
+    }
+    let d = `M${r2(pts[0].x)},${r2(pts[0].y)}`;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i];
+      const q = pts[(i + 1) % n];
+      const m = (p.a + (i === n - 1 ? q.a + Math.PI * 2 : q.a)) / 2;
+      const cr = r * (1 + bump);
+      d += ` Q${r2(cx + Math.cos(m) * cr)},${r2(cy + Math.sin(m) * cr * 0.92)} ${r2(q.x)},${r2(q.y)}`;
+    }
+    return d + ' Z';
+  }
+  /* The drawings placed with <use> (a lone tree, a pine, the trees of a
+     mark), defined once in the map's <defs>, and the hatching for a
+     building's shaded side. Woods, pines, hills and reeds are drawn many to
+     a path (drawStand). */
+  function artDefs() {
+    const rng = mapRng(7);
+    const defs = sv('defs', null);
+    const tree = (id, r) => {
+      const crown = blob(rng, 0, -2.6 * r / 2.6, r, 7, 0.22);
+      const cy = -2.6 * r / 2.6;
+      defs.append(sv('g', { id },
+        sv('ellipse', { class: 'mt-shadow', cx: r2(r * 0.45), cy: 0.5, rx: r2(r * 0.95), ry: r2(r * 0.34) }),
+        sv('path', { class: 'mt-trunk', d: `M0,0.6 L0,${r2(cy + r * 0.3)}` }),
+        sv('path', { class: 'mt-leaf', d: crown }),
+        sv('path', { class: 'mt-leaf-shade', d: `M${r2(r * 0.86)},${r2(cy - r * 0.15)} A${r2(r * 0.9)},${r2(r * 0.85)} 0 0 1 ${r2(-r * 0.35)},${r2(cy + r * 0.82)} A${r2(r * 0.95)},${r2(r * 0.9)} 0 0 0 ${r2(r * 0.86)},${r2(cy - r * 0.15)} Z` }),
+        sv('path', { class: 'mt-hatch', d: `M${r2(r * 0.15)},${r2(cy + r * 0.55)} l${r2(r * 0.3)},${r2(-r * 0.3)} M${r2(r * 0.45)},${r2(cy + r * 0.38)} l${r2(r * 0.28)},${r2(-r * 0.28)}` })));
+    };
+    tree('mapart-tree0', 2.6);
+    tree('mapart-tree1', 2.9);
+    tree('mapart-tree2', 2.3);
+    const pine = (id, h, w) => defs.append(sv('g', { id },
+      sv('ellipse', { class: 'mt-shadow', cx: 0.9, cy: 0.5, rx: r2(w * 0.8), ry: 0.7 }),
+      sv('path', { class: 'mt-trunk', d: 'M0,0.8 L0,-0.6' }),
+      sv('path', { class: 'mt-pine', d: `M0,${-h} L${r2(w * 0.5)},${r2(-h * 0.6)} L${r2(w * 0.3)},${r2(-h * 0.62)} L${r2(w * 0.78)},${r2(-h * 0.26)} L${r2(w * 0.45)},${r2(-h * 0.28)} L${w},0 L${-w},0 L${r2(-w * 0.45)},${r2(-h * 0.28)} L${r2(-w * 0.78)},${r2(-h * 0.26)} L${r2(-w * 0.3)},${r2(-h * 0.62)} L${r2(-w * 0.5)},${r2(-h * 0.6)} Z` }),
+      sv('path', { class: 'mt-pine-shade', d: `M0,${-h} L${r2(w * 0.5)},${r2(-h * 0.6)} L${r2(w * 0.3)},${r2(-h * 0.62)} L${r2(w * 0.78)},${r2(-h * 0.26)} L${r2(w * 0.45)},${r2(-h * 0.28)} L${w},0 L0.3,0 Z` })));
+    pine('mapart-pine0', 7.2, 2.9);
+    // Hatching, for the side of a building in shade.
+    defs.append(sv('pattern', { id: 'mapart-hatch', patternUnits: 'userSpaceOnUse', width: 1.2, height: 1.2, patternTransform: 'rotate(45)' }, sv('path', { class: 'mt-hatchline', d: 'M0.6,0 L0.6,1.2' })));
+    return defs;
+  }
+  // ----- the ground -----
+  /* One tree, one pine, one hill, as path data at (x, y) and scale k: its
+     outline (with its trunk), its shaded side and its hatching. Drawn many
+     to a path (drawStand), which keeps a wood to a few dozen nodes. */
+  function treeParts(rng, x, y, k) {
+    const r = 2.6 * k;
+    const cy = y - r;
+    const sh = `M${r2(x + r * 0.86)},${r2(cy - r * 0.15)} A${r2(r * 0.9)},${r2(r * 0.85)} 0 0 1 ${r2(x - r * 0.35)},${r2(cy + r * 0.82)} A${r2(r * 0.95)},${r2(r * 0.9)} 0 0 0 ${r2(x + r * 0.86)},${r2(cy - r * 0.15)} Z`;
+    return {
+      shadow: `M${r2(x + r * 0.45 - r * 0.95)},${r2(y + 0.5)} a${r2(r * 0.95)},${r2(r * 0.34)} 0 1,0 ${r2(r * 1.9)},0 a${r2(r * 0.95)},${r2(r * 0.34)} 0 1,0 ${r2(-r * 1.9)},0 Z`,
+      body: blob(rng, x, cy, r, 7, 0.22) + ` M${r2(x)},${r2(y + 0.6)} L${r2(x)},${r2(cy + r * 0.86)}`,
+      shade: sh,
+      hatch: `M${r2(x + r * 0.15)},${r2(cy + r * 0.55)} l${r2(r * 0.3)},${r2(-r * 0.3)} M${r2(x + r * 0.45)},${r2(cy + r * 0.38)} l${r2(r * 0.28)},${r2(-r * 0.28)}`
+    };
+  }
+  function pineParts(x, y, k) {
+    const h = 7.2 * k;
+    const w = 2.9 * k;
+    const P = list => list.map((q, j) => `${j ? 'L' : 'M'}${r2(x + q[0])},${r2(y + q[1])}`).join(' ') + ' Z';
+    const tiers = [[0, -h], [w * 0.5, -h * 0.6], [w * 0.3, -h * 0.62], [w * 0.78, -h * 0.26], [w * 0.45, -h * 0.28], [w, 0]];
+    return {
+      shadow: `M${r2(x + 0.9 - w * 0.8)},${r2(y + 0.5)} a${r2(w * 0.8)},0.7 0 1,0 ${r2(w * 1.6)},0 a${r2(w * 0.8)},0.7 0 1,0 ${r2(-w * 1.6)},0 Z`,
+      body: P(tiers.concat([[-w, 0], [-w * 0.45, -h * 0.28], [-w * 0.78, -h * 0.26], [-w * 0.3, -h * 0.62], [-w * 0.5, -h * 0.6]])) + ` M${r2(x)},${r2(y + 0.8)} L${r2(x)},${r2(y)}`,
+      shade: P(tiers.concat([[0.3, 0]])),
+      hatch: ''
+    };
+  }
+  function hillParts(x, y, k) {
+    const P = (s0, list) => `M${r2(x + s0[0] * k)},${r2(y + s0[1] * k)} ` + list.map(c => 'C' + c.map(q => `${r2(x + q[0] * k)},${r2(y + q[1] * k)}`).join(' ')).join(' ');
+    const line = P([-7, 0.6], [[[-6, -2.6], [-3.6, -4.8], [0, -4.8]], [[3.6, -4.8], [6, -2.6], [7, 0.6]]]);
+    const shade = P([0, -4.8], [[[3.6, -4.8], [6, -2.6], [7, 0.6]], [[5, 0.6], [3, 0.6], [1.6, 0.6]], [[2.6, -1.4], [1.8, -3.4], [0, -4.8]]]) + ' Z';
+    return { shadow: '', body: line + ' Z', line, shade, hatch: [[1.4, -4.2, 2.2, -0.4], [3, -3.6, 3.7, -0.3], [4.5, -2.6, 5, -0.1], [5.8, -1.4, 6, 0.2]].map(q => `M${r2(x + q[0] * k)},${r2(y + q[1] * k)} L${r2(x + q[2] * k)},${r2(y + q[3] * k)}`).join(' ') };
+  }
+  /* A stand of trees (or pines, or hills, or reeds), back to front: each
+     row's trees in two paths, every other tree in each, so a tree's fill
+     covers its neighbour's outline where they overlap, as single drawings
+     would. */
+  function drawStand(kind, pts, step, rng) {
+    const out = [];
+    if (kind === 'marsh') {
+      let d = '';
+      let heads = '';
+      for (const p of pts) {
+        const k = 0.85 + p.v * 0.4;
+        const X = n => r2(p.x + n * k);
+        const Y = n => r2(p.y + n * k);
+        d += `M${X(-1.4)},${Y(0)} Q${X(-1.7)},${Y(-2)} ${X(-2.4)},${Y(-3.4)} M${X(0)},${Y(0)} L${X(0)},${Y(-4.2)} M${X(1.3)},${Y(0)} Q${X(1.7)},${Y(-2)} ${X(2.5)},${Y(-3.2)} M${X(-3)},${Y(0.4)} L${X(3)},${Y(0.4)} `;
+        heads += `M${X(-0.45)},${Y(-4.4)} a${r2(0.45 * k)},${r2(0.9 * k)} 0 1,0 ${r2(0.9 * k)},0 a${r2(0.45 * k)},${r2(0.9 * k)} 0 1,0 ${r2(-0.9 * k)},0 Z `;
+      }
+      if (d) out.push(sv('path', { class: 'mt-reed', d: d.trim() }), sv('path', { class: 'mt-reed-head', d: heads.trim() }));
+      return out;
+    }
+    const rows = new Map();
+    for (const p of pts) {
+      const key = Math.round(p.y / (step * 0.8));
+      if (!rows.has(key)) rows.set(key, []);
+      rows.get(key).push(p);
+    }
+    const shadows = [];
+    const layers = [];
+    for (const key of [...rows.keys()].sort((a, b) => a - b)) {
+      const row = rows.get(key).sort((a, b) => a.x - b.x);
+      for (const parity of [0, 1]) {
+        const parts = row.filter((_, i) => i % 2 === parity).sort((a, b) => a.y - b.y).map(p => {
+          const k = kind === 'hills' ? 0.75 + p.v * 0.55 : 0.85 + p.v * 0.4;
+          return kind === 'woods' ? treeParts(rng, p.x, p.y, k) : kind === 'pines' ? pineParts(p.x, p.y, k * (p.v < 0.6 ? 1 : 0.84)) : hillParts(p.x, p.y, k);
+        });
+        if (!parts.length) continue;
+        parts.forEach(q => { if (q.shadow) shadows.push(q.shadow); });
+        layers.push(parts);
+      }
+    }
+    const cls = { woods: ['mt-leaf', 'mt-leaf-shade', 'mt-hatch'], pines: ['mt-pine', 'mt-pine-shade', 'mt-hatch'], hills: ['mt-hill', 'mt-hill-shade', 'mt-hatch'] }[kind];
+    if (shadows.length) out.push(sv('path', { class: 'mt-shadow', d: shadows.join(' ') }));
+    for (const parts of layers) {
+      out.push(sv('path', { class: cls[0], d: parts.map(q => q.body).join(' ') }));
+      if (kind === 'hills') out.push(sv('path', { class: 'mt-hill-line', d: parts.map(q => q.line).join(' ') }));
+      if (cls[1]) out.push(sv('path', { class: cls[1], d: parts.map(q => q.shade).join(' ') }));
+      const h = parts.map(q => q.hatch).filter(Boolean).join(' ');
+      if (h) out.push(sv('path', { class: cls[2], d: h }));
+    }
+    return out;
+  }
+  /* An area's drawing: trees, pines, hills, furrows, reeds, mown stripes,
+     or a cliff's hachures. A district is not drawn here (renderZones). */
+  function drawArea(a, i, keep, out, view, inset) {
+    const kind = areaKind(a);
+    const rng = mapRng(mapHash(i + ':' + a.d));
+    if (kind === 'district') return;
+    if (kind === 'cliff') {
+      const pts = pathAlong(a.d, 1.7).pts;
+      const ok = q => q.x >= view.x + 6 && q.x <= view.x + view.w - 6 && q.y >= view.y + 1 && q.y <= view.y + view.h - 6;
+      let d = '';
+      let line = '';
+      let pen = false;
+      pts.forEach((q, k) => {
+        if (!ok(q)) { pen = false; return; }
+        line += `${pen ? 'L' : 'M'}${r2(q.x)},${r2(q.y)} `;
+        pen = true;
+        if (k === 0 || k === pts.length - 1) return;
+        const len = (k % 3 === 0 ? 4.6 : k % 3 === 1 ? 2.4 : 3.4) * (0.85 + rng() * 0.3) * Math.min(1, k / 3, (pts.length - 1 - k) / 3);
+        d += `M${r2(q.x)},${r2(q.y)} l${r2(-Math.sin(q.a) * len)},${r2(Math.cos(q.a) * len)} `;
+      });
+      if (d) out.push(sv('path', { class: 'mt-cliff-hatch', d: d.trim() }));
+      if (line) out.push(sv('path', { class: 'mt-cliff', d: line.trim() }));
+      return;
+    }
+    const v = inView(a.d, view);
+    if (!v) return;
+    if (kind === 'woods' || kind === 'pines' || kind === 'hills' || kind === 'marsh') {
+      const step = { woods: 4.6, pines: 4.4, hills: 10.5, marsh: 5 }[kind];
+      const r = { woods: 2.6, pines: 2.2, hills: 4.5, marsh: 1.8 }[kind];
+      if (kind !== 'hills') out.push(sv('path', { class: 'mt-tint mt-tint-' + kind, d: v.d }));
+      // The small map keeps every drawing inside its edge; the large one lets them run past it (it pans).
+      const room = inset ? { x: view.x + r * 2.6, y: view.y + r * 3.4, w: view.w - r * 5.2, h: view.h - r * 4.2 } : { x: view.x - 8, y: view.y - 6, w: view.w + 16, h: view.h + 18 };
+      out.push(sv('g', { class: 'mt-' + kind }, drawStand(kind, scatter(rng, a.d, step, (x, y) => keep(x, y, r), room), step, rng)));
+      return;
+    }
+    if (kind === 'fields' || kind === 'yard') {
+      const b = v.box;
+      const id = 'mapclip-' + mapHash(v.d).toString(36);
+      const ang = kind === 'yard' ? 0.2 : (rng() - 0.5) * 0.9;
+      const gap = kind === 'yard' ? 3.2 : 2.1;
+      const cx = (b.x0 + b.x1) / 2;
+      const cy = (b.y0 + b.y1) / 2;
+      const R = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) / 2 + 2;
+      const c = Math.cos(ang);
+      const s = Math.sin(ang);
+      let d = '';
+      for (let t = -R; t <= R; t += gap) {
+        const ox = cx - s * t;
+        const oy = cy + c * t;
+        const seg = clipLine(ox - c * R, oy - s * R, ox + c * R, oy + s * R, b);
+        if (seg) d += `M${r2(seg[0])},${r2(seg[1])} L${r2(seg[2])},${r2(seg[3])} `;
+      }
+      out.push(sv('clipPath', { id }, sv('path', { d: v.d })));
+      out.push(sv('path', { class: 'mt-tint mt-tint-' + kind, d: v.d }));
+      if (d) out.push(sv('path', { class: kind === 'yard' ? 'mt-stripes' : 'mt-furrows', 'clip-path': `url(#${id})`, d: d.trim() }));
+      if (v.edge) out.push(sv('path', { class: 'mt-hedge', d: v.edge }));
+    }
+  }
+  /* The river: lines along its banks (the old way of drawing water), its
+     bank and water, a lighter channel, current lines and ripples. */
+  function drawRiver(L, dPath, out) {
+    const rw = L.rw;
+    const g = sv('g', { class: 'map-river-art', 'aria-hidden': 'true' });
+    for (const [w, cls] of [[rw + 19, 'mr-line1'], [rw + 17.8, 'mr-gap'], [rw + 12.4, 'mr-line2'], [rw + 11.2, 'mr-gap'], [rw + 7, 'mr-line3'], [rw + 5.8, 'mr-gap']]) g.append(sv('path', { class: cls, d: dPath, 'stroke-width': r2(w) }));
+    g.append(sv('path', { class: 'map-bank', d: dPath, 'stroke-width': rw + 3 }));
+    g.append(sv('path', { class: 'map-water', d: dPath, 'stroke-width': rw }));
+    g.append(sv('path', { class: 'mr-deep', d: dPath, 'stroke-width': r2(rw * 0.62) }));
+    g.append(sv('path', { class: 'mr-deep', d: dPath, 'stroke-width': r2(rw * 0.3) }));
+    const pts = pathAlong(dPath, 2).pts;
+    const rng = mapRng(mapHash('river' + dPath));
+    let d = '';
+    for (const off of [-0.3, -0.08, 0.16, 0.34]) {
+      let k = Math.floor(rng() * 6);
+      while (k < pts.length - 2) {
+        const run = 3 + Math.floor(rng() * 5);
+        const seg = pts.slice(k, Math.min(pts.length, k + run));
+        d += seg.map((q, j) => `${j ? 'L' : 'M'}${r2(q.x - Math.sin(q.a) * rw * off)},${r2(q.y + Math.cos(q.a) * rw * off)}`).join(' ') + ' ';
+        k += run + 3 + Math.floor(rng() * 9);
+      }
+    }
+    g.append(sv('path', { class: 'mr-current', d: d.trim() }));
+    let rip = '';
+    for (let k = 4; k < pts.length - 4; k += 7 + Math.floor(rng() * 8)) {
+      const q = pts[k];
+      const off = (rng() - 0.5) * rw * 0.6;
+      const sc = 0.7 + rng() * 0.5;
+      const cx = q.x - Math.sin(q.a) * off;
+      const cy = q.y + Math.cos(q.a) * off;
+      const c = Math.cos(q.a) * sc;
+      const sn = Math.sin(q.a) * sc;
+      // A little wave of three crests, turned along the current.
+      const P = (u, w) => `${r2(cx + u * c - w * sn)},${r2(cy + u * sn + w * c)}`;
+      rip += `M${P(-2.6, 0)} Q${P(-1.95, -0.9)} ${P(-1.3, 0)} Q${P(-0.65, 0.9)} ${P(0, 0)} Q${P(0.65, -0.9)} ${P(1.3, 0)} Q${P(1.95, 0.9)} ${P(2.6, 0)} `;
+    }
+    if (rip) g.append(sv('path', { class: 'mt-ripple', d: rip.trim() }));
+    out.push(g);
+  }
+  /* The roads: every casing first, then every fill, so crossings merge; a
+     track is one dashed line, a boundary a dash and dot. */
+  function drawWays(L, far, out) {
+    const g = sv('g', { class: 'map-ways', 'aria-hidden': 'true' });
+    const order = ['track', 'lane', 'street', 'road', 'highway'];
+    const ways = L.ways.filter(w => wayKind(w) !== 'boundary').sort((a, b) => order.indexOf(wayKind(a)) - order.indexOf(wayKind(b)));
+    for (const w of ways) {
+      const k = wayKind(w);
+      if (k === 'track') continue;
+      g.append(sv('path', { class: 'mw-case mw-' + k, d: far(w.d), 'stroke-width': WAY_W[k][0] }));
+    }
+    // The town's own decorative roads (a plain list of paths) are roads too.
+    for (const d of L.decoRoads) g.append(sv('path', { class: 'mw-case mw-road', d: far(d), 'stroke-width': WAY_W.road[0] }));
+    for (const w of ways) {
+      const k = wayKind(w);
+      if (k === 'track') g.append(sv('path', { class: 'mw-track', d: far(w.d) }));
+      else g.append(sv('path', { class: 'mw-fill mw-' + k, d: far(w.d), 'stroke-width': WAY_W[k][1] }));
+    }
+    for (const d of L.decoRoads) g.append(sv('path', { class: 'map-road deco', d: far(d), 'stroke-width': WAY_W.road[1] }));
+    for (const w of ways) if (wayKind(w) === 'highway') g.append(sv('path', { class: 'mw-centre', d: far(w.d) }));
+    out.push(g);
+    const lines = L.ways.filter(w => wayKind(w) === 'boundary');
+    if (lines.length) out.push(sv('g', { class: 'map-boundaries', 'aria-hidden': 'true' }, lines.map(w => sv('path', { class: 'mw-boundary', d: far(w.d) }))));
+  }
+  /* The bridges: piers in the water, the deck cased like a road, and a
+     through truss seen from above: its two rails and the cross-bracing. */
+  function drawBridges(L, out) {
+    for (const d of L.bridges) {
+      const pts = pathAlong(d, 1).pts;
+      if (pts.length < 2) continue;
+      const g = sv('g', { class: 'map-bridge', 'aria-hidden': 'true' });
+      for (const f of [0.3, 0.7]) {
+        const q = pts[Math.round((pts.length - 1) * f)];
+        g.append(sv('ellipse', { class: 'mb-pier', cx: r2(q.x), cy: r2(q.y), rx: 5, ry: 2.2, transform: `rotate(${r2(q.a * 180 / Math.PI + 90)} ${r2(q.x)} ${r2(q.y)})` }));
+      }
+      g.append(sv('path', { class: 'map-bridge-rail', d }));
+      g.append(sv('path', { class: 'map-bridge-deck', d }));
+      const side = off => pts.map((q, j) => `${j ? 'L' : 'M'}${r2(q.x - Math.sin(q.a) * off)},${r2(q.y + Math.cos(q.a) * off)}`).join(' ');
+      let x = '';
+      const step = 5;
+      for (let k = 0; k + step < pts.length; k += step) {
+        const a = pts[k];
+        const b = pts[k + step];
+        x += `M${r2(a.x - Math.sin(a.a) * 2.7)},${r2(a.y + Math.cos(a.a) * 2.7)} L${r2(b.x + Math.sin(b.a) * 2.7)},${r2(b.y - Math.cos(b.a) * 2.7)} `;
+        x += `M${r2(a.x + Math.sin(a.a) * 2.7)},${r2(a.y - Math.cos(a.a) * 2.7)} L${r2(b.x - Math.sin(b.a) * 2.7)},${r2(b.y + Math.cos(b.a) * 2.7)} `;
+      }
+      g.append(sv('path', { class: 'mb-brace', d: x.trim() }));
+      g.append(sv('path', { class: 'mb-truss', d: side(2.9) + ' ' + side(-2.9) }));
+      out.push(g);
+    }
+  }
+  // ----- small drawings (world.map.marks) -----
+  function drawMark(o, big) {
+    const kind = MAP_MARK_KINDS.includes(o.kind) ? o.kind : 'tree';
+    const rot = Number.isFinite(o.rotate) ? o.rotate : 0;
+    const at = `translate(${r2(o.x)} ${r2(o.y)})`;
+    const g = sv('g', { class: 'map-markart mark-' + kind, transform: at + (rot && kind !== 'tree' && kind !== 'pine' ? ` rotate(${r2(rot)})` : '') });
+    if (kind === 'tree') g.append(sv('use', { href: '#mapart-tree1', transform: 'scale(1.35)' }));
+    else if (kind === 'pine') g.append(sv('use', { href: '#mapart-pine0', transform: 'scale(1.2)' }));
+    else if (kind === 'trees') for (const [x, y, k] of [[-3, -1, 0], [3, -0.5, 2], [0, 2, 1]]) g.append(sv('use', { href: '#mapart-tree' + k, transform: `translate(${x} ${y})` }));
+    else if (kind === 'boat') g.append(
+      sv('path', { class: 'mk-wake', d: 'M-6.5,-1.2 L-10,-2.4 M-6.5,1.2 L-10,2.4' }),
+      sv('path', { class: 'mk-hull', d: 'M-5,-1.5 L3.6,-1.5 L5.6,0 L3.6,1.5 L-5,1.5 Z' }),
+      sv('path', { class: 'mk-seat', d: 'M-2.5,-1.5 L-2.5,1.5 M0.8,-1.5 L0.8,1.5' }));
+    else if (kind === 'camp') g.append(
+      sv('path', { class: 'b-side', d: 'M2,0 L4.4,-1.2 L4.4,-4.4 L2,-3.4 Z' }),
+      sv('path', { class: 'b-wood', d: 'M-3,0 L2,0 L2,-3.4 L-3,-3.4 Z' }),
+      sv('path', { class: 'b-tin', d: 'M-3.6,-3.2 L2.4,-3.2 L4.8,-4.4 L-1.2,-4.4 Z' }),
+      sv('path', { class: 'mk-line', d: 'M-2.6,0 L-2.6,1.6 M1.6,0 L1.6,1.6 M4,-1 L4,0.8 M-5,2.4 L-1,2.4' }));
+    else if (kind === 'rock') g.append(sv('path', { class: 'mk-rock', d: 'M-3,1 L-2.4,-1.4 L-0.4,-2.4 L2,-1.8 L3,0.6 L1,1.4 Z' }), sv('path', { class: 'mt-hatch', d: 'M0.6,-1.4 L1.6,0.6 M1.6,-1.4 L2.4,0.2' }));
+    else if (kind === 'sign') g.append(sv('path', { class: 'mk-line', d: 'M0,1 L0,-4' }), sv('rect', { class: 'b-sign', x: -2.6, y: -6.6, width: 5.2, height: 2.8, rx: 0.3 }));
+    else if (kind === 'mailboxes') {
+      for (let k = 0; k < 4; k++) g.append(sv('path', { class: 'mk-line', d: `M${k * 2.2 - 3.3},1 L${k * 2.2 - 3.3},-1.6` }), sv('rect', { class: 'b-tin', x: k * 2.2 - 4.1, y: -2.8, width: 1.7, height: 1.3, rx: 0.5 }));
+    } else if (kind === 'dock') g.append(sv('path', { class: 'b-wood', d: 'M-1.2,-4 L1.2,-4 L1.2,4 L-1.2,4 Z' }), sv('path', { class: 'mk-line', d: 'M-1.2,-2 L1.2,-2 M-1.2,0 L1.2,0 M-1.2,2 L1.2,2' }));
+    else if (kind === 'fish') {
+      // A catfish under the water, the way an old map drew what the river is said to hold.
+      g.append(
+        sv('path', { class: 'mk-fish', d: 'M-14,0 C-10,-4.6 -2,-5.4 5,-3.6 C8,-2.8 10.4,-1.4 12,0 C10.4,1.4 8,2.6 5,3.2 C-2,4.8 -10,4.2 -14,0 Z' }),
+        sv('path', { class: 'mk-fin', d: 'M-14,0 L-19,-3.6 L-17.6,0 L-19,3.6 Z M-2,-5 C-1,-7.4 2,-7.6 3.6,-3.9 M-1,4.2 C0,6.4 2.4,6.2 3,3.4' }),
+        sv('path', { class: 'mk-whisker', d: 'M11.4,-0.6 C14,-2 16,-4 18.4,-4.2 M11.6,0.4 C14.2,2 16,4.4 18.6,4.4 M10.6,-1.2 C12.4,-3.6 13,-5 14.6,-6.2' }),
+        sv('circle', { class: 'mk-eye', cx: 8.6, cy: -1, r: 0.55 }),
+        sv('path', { class: 'mt-hatch', d: 'M-8,1 l2,-2 M-5,1.6 l2,-2 M-2,1.8 l2,-2 M1,1.8 l2,-2' }));
+    }
+    if (big && hasText(o.label)) g.append(sv('text', { class: 'map-mark-label', x: 0, y: kind === 'fish' ? 11 : 6.4, 'text-anchor': 'middle' }, cleanText(o.label, 40)));
+    return g;
+  }
+  // ----- ornaments -----
+  /* The compass rose: four long points and four short, each half light and
+     half dark, inside a ring of ticks, with N above. */
+  function compass(cx, cy, R) {
+    const g = sv('g', { class: 'map-compass', transform: `translate(${r2(cx)} ${r2(cy)})`, 'aria-hidden': 'true' });
+    g.append(sv('circle', { class: 'mc-ring', r: r2(R * 0.78) }), sv('circle', { class: 'mc-ring2', r: r2(R * 0.7) }));
+    let ticks = '';
+    for (let i = 0; i < 32; i++) {
+      const a = i / 32 * Math.PI * 2;
+      const l = i % 4 === 0 ? 0.14 : 0.07;
+      ticks += `M${r2(Math.cos(a) * R * 0.7)},${r2(Math.sin(a) * R * 0.7)} L${r2(Math.cos(a) * R * (0.7 + l))},${r2(Math.sin(a) * R * (0.7 + l))} `;
+    }
+    g.append(sv('path', { class: 'mc-tick', d: ticks.trim() }));
+    const point = (a, len, w, cls) => {
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      const tip = [c * len, s * len];
+      const l = [-s * w, c * w];
+      const r = [s * w, -c * w];
+      g.append(sv('path', { class: cls + ' mc-light', d: `M0,0 L${r2(tip[0])},${r2(tip[1])} L${r2(l[0])},${r2(l[1])} Z` }));
+      g.append(sv('path', { class: cls + ' mc-dark', d: `M0,0 L${r2(tip[0])},${r2(tip[1])} L${r2(r[0])},${r2(r[1])} Z` }));
+    };
+    for (let i = 0; i < 4; i++) point(Math.PI / 4 + i * Math.PI / 2, R * 0.62, R * 0.11, 'mc-short');
+    for (let i = 0; i < 4; i++) point(-Math.PI / 2 + i * Math.PI / 2, R * (i === 0 ? 1 : 0.92), R * 0.16, 'mc-long');
+    g.append(sv('circle', { class: 'mc-hub', r: r2(R * 0.07) }));
+    g.append(sv('text', { class: 'mc-n', x: 0, y: r2(-R * 1.06), 'text-anchor': 'middle', 'font-size': r2(R * 0.42) }, 'N'));
+    return g;
+  }
+  /* The title scroll: the town's name and the map's subtitle on a ribbon
+     whose ends roll under. */
+  function cartouche(cx, cy, w, title, sub) {
+    const h = sub ? w * 0.36 : w * 0.26;
+    const x0 = cx - w / 2;
+    const y0 = cy - h / 2;
+    const roll = Math.min(5, w * 0.07);
+    const g = sv('g', { class: 'map-cartouche', 'aria-hidden': 'true' });
+    g.append(sv('path', { class: 'mca-shadow', d: `M${r2(x0 + 1.2)},${r2(y0 + 1.6)} h${r2(w)} v${r2(h)} h${r2(-w)} Z` }));
+    g.append(sv('path', { class: 'mca-paper', d: `M${r2(x0)},${r2(y0)} h${r2(w)} v${r2(h)} h${r2(-w)} Z` }));
+    for (const [x, dir] of [[x0, -1], [x0 + w, 1]]) {
+      g.append(sv('path', { class: 'mca-roll', d: `M${r2(x)},${r2(y0)} C${r2(x + dir * roll * 1.4)},${r2(y0 - roll * 0.2)} ${r2(x + dir * roll * 1.4)},${r2(y0 + h + roll * 0.2)} ${r2(x)},${r2(y0 + h)} Z` }));
+      g.append(sv('path', { class: 'mca-curl', d: `M${r2(x + dir * roll * 0.5)},${r2(y0 + h * 0.2)} C${r2(x + dir * roll)},${r2(y0 + h * 0.35)} ${r2(x + dir * roll)},${r2(y0 + h * 0.65)} ${r2(x + dir * roll * 0.5)},${r2(y0 + h * 0.8)}` }));
+    }
+    g.append(sv('path', { class: 'mca-rule', d: `M${r2(x0 + 3)},${r2(y0 + 2.2)} h${r2(w - 6)} M${r2(x0 + 3)},${r2(y0 + h - 2.2)} h${r2(w - 6)}` }));
+    const fs = Math.min(w * 0.13, h * (sub ? 0.36 : 0.5));
+    g.append(sv('text', { class: 'mca-title', x: r2(cx), y: r2(y0 + h * (sub ? 0.5 : 0.62)), 'text-anchor': 'middle', 'font-size': r2(fs) }, title));
+    if (sub) g.append(sv('text', { class: 'mca-sub', x: r2(cx), y: r2(y0 + h * 0.78), 'text-anchor': 'middle', 'font-size': r2(fs * 0.5) }, sub));
+    return g;
+  }
+  // The scale bar: four checked segments over units map units, and what that is.
+  function scaleBar(x, y, units, text, fs) {
+    const g = sv('g', { class: 'map-scale', 'aria-hidden': 'true' });
+    for (let i = 0; i < 4; i++) g.append(sv('rect', { class: i % 2 ? 'ms-light' : 'ms-dark', x: r2(x + units * i / 4), y: r2(y), width: r2(units / 4), height: 1.6 }));
+    g.append(sv('rect', { class: 'ms-frame', x: r2(x), y: r2(y), width: r2(units), height: 1.6 }));
+    g.append(sv('text', { class: 'ms-text', x: r2(x), y: r2(y - 1.6), 'font-size': r2(fs) }, '0'));
+    g.append(sv('text', { class: 'ms-text', x: r2(x + units), y: r2(y - 1.6), 'text-anchor': 'middle', 'font-size': r2(fs) }, text));
+    return g;
+  }
+  /* A name written along a line (a road, a river, a district's edge): a
+     stretch of len units around the point nearest at (or the middle),
+     turned so the words never read upside down. Null when the line is too
+     short or cannot be measured. */
+  let alongId = 0;
+  function nameAlong(d, text, cls, fs, near, defs, avoid, view) {
+    const pts = pathAlong(d, 1).pts;
+    const len = String(text).length * fs * (cls.includes('map-river-label') ? 0.82 : cls.includes('boundary') ? 0.66 : 0.92) + fs * 2;
+    if (pts.length < 3 || len >= pts.length - 2) return null;
+    const half = Math.ceil(len / 2);
+    const turnOf = (p, q) => { let t = Math.abs(p.a - q.a); if (t > Math.PI) t = Math.PI * 2 - t; return t; };
+    let best = null;
+    // How clear each point is of what the name must not cover, worked out once.
+    const clearAt = pts.map(q => { let c = 40; for (const o of avoid || []) c = Math.min(c, Math.hypot(q.x - o.x, q.y - o.y) - (o.r || 0)); return c; });
+    for (let mid = half; mid <= pts.length - 1 - half; mid += 2) {
+      const seg = pts.slice(mid - half, mid + half + 1);
+      if (view && !seg.every(q => q.x >= view.x + fs && q.x <= view.x + view.w - fs && q.y >= view.y + fs && q.y <= view.y + view.h - fs)) continue;
+      let turn = 0;
+      for (let j = 3; j < seg.length; j += 3) turn += turnOf(seg[j], seg[j - 3]);
+      let clear = 40;
+      for (let j = mid - half; j <= mid + half; j++) clear = Math.min(clear, clearAt[j]);
+      const pull = near ? Math.hypot(pts[mid].x - near.x, pts[mid].y - near.y) * 0.25 : Math.abs(mid - pts.length / 2) * 0.04;
+      const score = clear - turn * 10 - pull;
+      if (!best || score > best.score) best = { score, seg, mid, clear };
+    }
+    // A name with nowhere clear to go (a short street between two places) is left off: the places are named.
+    if (!best || (avoid && avoid.length && best.clear < 1)) return null;
+    let seg = best.seg;
+    if (seg[seg.length - 1].x < seg[0].x) seg = seg.slice().reverse();
+    const id = 'mapalong-' + (++alongId);
+    defs.append(sv('path', { id, d: seg.map((q, j) => `${j ? 'L' : 'M'}${r2(q.x)},${r2(q.y)}`).join(' ') }));
+    const t = sv('text', { class: cls, 'font-size': r2(fs), dy: r2(fs * 0.34) }, sv('textPath', { href: '#' + id, startOffset: '50%', 'text-anchor': 'middle' }, text));
+    // Where it went, for what is placed after it to keep clear of.
+    t.spot = seg[Math.floor(seg.length / 2)];
+    t.span = seg;
+    return t;
+  }
+  // ----- the ground layer, drawn once per town and view -----
+  /* The base: parchment, district washes, the ground, district edges, the
+     river, the roads, the bridges, the marks, the names, the ornaments.
+     Cached on everything it is drawn from; renderMap copies it. */
+  const MAP_BASE = { key: null, node: null, orn: [] };
+  const baseCache = new Map(); // one drawing for the small map and one for the large, so opening and closing draws nothing again
+  function mapBase(L, vb, big, far, allPlaces, title) {
+    const m = L.m;
+    const key = JSON.stringify([m, L.W, L.H, vb, big, allPlaces, title, L.rw]);
+    const hit = baseCache.get(big ? 'big' : 'small');
+    if (hit && hit.key === key) { Object.assign(MAP_BASE, hit); return { node: hit.node.cloneNode(true), orn: hit.orn }; }
+    alongId = 0;
+    const g = sv('g', { class: 'map-base' });
+    const defs = artDefs();
+    g.append(defs);
+    g.append(sv('rect', { class: 'map-land', x: vb.x, y: vb.y, width: vb.w, height: vb.h }));
+    // Ornaments first (where they go), so the ground keeps clear of them.
+    const orn = [];
+    const ornNodes = [];
+    const margin = { l: -vb.x, r: vb.x + vb.w - L.W };
+    const corner = R => {
+      const tries = [[R + 6, L.H - R - 6], [L.W - R - 6, L.H - R - 6], [R + 6, R + 8], [L.W - R - 6, R + 8]];
+      let best = null;
+      for (const [x, y] of tries) {
+        let near = Infinity;
+        for (const p of allPlaces) near = Math.min(near, Math.hypot(p.x - x, p.y - y));
+        if (L.riverPts.length) for (const q of L.riverPts) near = Math.min(near, Math.hypot(q.x - x, q.y - y) - L.rw / 2 + 4);
+        if (!best || near > best.near) best = { x, y, near };
+      }
+      return best;
+    };
+    if (big && margin.r >= 40) {
+      const R = Math.min(margin.r * 0.34, 26);
+      const cx = L.W + margin.r / 2;
+      const cy = vb.y + vb.h - R * 1.5 - 6;
+      ornNodes.push(compass(cx, cy, R));
+      orn.push({ x: cx - R, y: cy - R * 1.3, w: R * 2, h: R * 2.3 });
+    } else {
+      const R = big ? 15 : 13;
+      const c = corner(R);
+      ornNodes.push(compass(c.x, c.y, R));
+      orn.push({ x: c.x - R, y: c.y - R * 1.3, w: R * 2, h: R * 2.3 });
+    }
+    if (big && margin.l >= 50) {
+      const w = Math.min(margin.l - 10, 86);
+      const cx = vb.x + margin.l / 2;
+      ornNodes.push(cartouche(cx, vb.y + vb.h * 0.16 + 10, w, title, hasText(m.subtitle) ? cleanText(m.subtitle, 48) : ''));
+      if (isObj(m.scale) && Number.isFinite(m.scale.units) && m.scale.units <= margin.l - 12) {
+        const u = m.scale.units;
+        ornNodes.push(scaleBar(cx - u / 2, vb.y + vb.h - 18, u, cleanText(m.scale.text || '', 30), 3.4));
+      }
+    } else if (big && isObj(m.scale) && Number.isFinite(m.scale.units)) {
+      const c = orn[0];
+      ornNodes.push(scaleBar(Math.max(6, c.x + c.w / 2 - m.scale.units / 2), c.y - 6, m.scale.units, cleanText(m.scale.text || '', 30), 3.4));
+      orn.push({ x: c.x + c.w / 2 - m.scale.units / 2, y: c.y - 12, w: m.scale.units, h: 8 });
+    }
+    const clear = clearance(L, allPlaces, orn);
+    const keep = (x, y, r) => !clear.blocked(x, y, r);
+    // District washes (they take the pointer; nothing else on the ground does).
+    const zones = sv('g', { class: 'map-zones' });
+    const zoneView = new Map();
+    L.areas.forEach((a, i) => {
+      if (areaKind(a) !== 'district') return;
+      const v = inView(a.d, vb);
+      if (!v) return;
+      zoneView.set(i, v);
+      zones.append(sv('path', { class: 'map-zone', d: v.d, dataset: { zone: String(i), tone: String(zones.children.length % 5 + 1) } }));
+    });
+    g.append(zones);
+    // The ground.
+    const ground = sv('g', { class: 'map-ground', 'aria-hidden': 'true' });
+    const parts = [];
+    L.areas.forEach((a, i) => drawArea(a, i, keep, parts, vb, !big));
+    parts.forEach(p => (p.tagName === 'clipPath' ? defs.append(p) : ground.append(p)));
+    // Tufts of grass on open land: nowhere in an area of ground, never on a road.
+    const open = L.areas.filter(a => !['district', 'cliff'].includes(areaKind(a)));
+    const rng = mapRng(mapHash('tufts' + L.W + 'x' + L.H));
+    const tufts = sv('g', { class: 'mt-tufts' });
+    let tuftD = '';
+    const step = big ? 9 : 14;
+    for (let y = vb.y + 4; y < vb.y + vb.h; y += step) {
+      for (let x = vb.x + 4; x < vb.x + vb.w; x += step) {
+        if (rng() < 0.45) continue;
+        const px = x + rng() * step * 0.8;
+        const py = y + rng() * step * 0.8;
+        if (px < vb.x + 4 || px > vb.x + vb.w - 4 || py < vb.y + 7 || py > vb.y + vb.h - 2) continue;
+        if (!keep(px, py, 3) || open.some(a => inside(a.d, px, py))) continue;
+        // Now and then a lone tree instead.
+        const tree = rng() < (big ? 0.12 : 0.08) && keep(px, py, 4);
+        if (tree) tufts.append(sv('use', { href: '#mapart-tree' + Math.floor(rng() * 3), transform: `translate(${r2(px)} ${r2(py)}) scale(${r2(0.8 + rng() * 0.4)})` }));
+        else tuftD += `M${r2(px - 1.1)},${r2(py)} L${r2(px - 1.6)},${r2(py - 1.5)} M${r2(px)},${r2(py)} L${r2(px - 0.1)},${r2(py - 2)} M${r2(px + 1.1)},${r2(py)} L${r2(px + 1.6)},${r2(py - 1.4)} `;
+      }
+    }
+    if (tuftD) tufts.prepend(sv('path', { class: 'mt-tuft', d: tuftD.trim() }));
+    ground.append(tufts);
+    g.append(ground);
+    // District edges, over the ground.
+    const edges = sv('g', { class: 'map-zone-edges', 'aria-hidden': 'true' });
+    for (const [i, v] of zoneView) if (v.edge) edges.append(sv('path', { class: 'map-zone-edge', d: v.edge, dataset: { zone: String(i), tone: zones.querySelector(`[data-zone="${i}"]`).dataset.tone } }));
+    g.append(edges);
+    parts.length = 0;
+    if (L.river) drawRiver(L, far(L.river), parts);
+    drawWays(L, far, parts);
+    drawBridges(L, parts);
+    parts.forEach(p => g.append(p));
+    g.append(sv('g', { class: 'map-marks', 'aria-hidden': 'true' }, L.marks.filter(o => big || o.kind !== 'fish').map(o => drawMark(o, big))));
+    // Names: districts (large map), ground, roads, the river, free labels.
+    const names = sv('g', { class: 'map-names', 'aria-hidden': 'true' });
+    const fsZone = big ? 6 : 0;
+    L.areas.forEach((a, i) => {
+      const kind = areaKind(a);
+      if (!hasText(a.name)) return;
+      const lab = isObj(a.label) && Number.isFinite(a.label.x) && Number.isFinite(a.label.y) ? a.label : null;
+      if (kind === 'district') {
+        if (!big || !lab || !zoneView.has(i)) return;
+        const tone = zones.querySelector(`[data-zone="${i}"]`).dataset.tone;
+        const text = cleanText(a.name, 40);
+        names.append(sv('text', { class: 'map-zone-label', x: lab.x, y: lab.y, 'text-anchor': 'middle', 'font-size': fsZone, dataset: { zone: String(i), tone }, transform: Number.isFinite(lab.rotate) ? `rotate(${lab.rotate} ${lab.x} ${lab.y})` : null }, text));
+        // The place labels keep clear of a district's name, as of the ornaments.
+        const w = text.length * fsZone * 0.86;
+        const upright = Number.isFinite(lab.rotate) && Math.abs(Math.abs(lab.rotate) - 90) < 20;
+        orn.push(upright ? { x: lab.x - fsZone * 0.8, y: lab.y - w / 2, w: fsZone * 1.1, h: w } : { x: lab.x - w / 2, y: lab.y - fsZone * 0.8, w, h: fsZone * 1.1 });
+      } else if (big && lab) {
+        names.append(sv('text', { class: 'map-terrain-label', x: lab.x, y: lab.y, 'text-anchor': 'middle', 'font-size': 4.2, transform: Number.isFinite(lab.rotate) ? `rotate(${lab.rotate} ${lab.x} ${lab.y})` : null }, cleanText(a.name, 40)));
+      }
+    });
+    // Names along lines keep clear of the places (their drawings and labels) and of each other.
+    const avoid = [].concat(...allPlaces.map(q => [{ x: q.x, y: q.y - 7, r: 15 }, { x: q.x, y: q.y + 3, r: 16 }])).concat(L.marks.map(o => ({ x: o.x, y: o.y, r: o.kind === 'fish' ? 18 : 6 })));
+    const keepOut = t => { if (t && t.span) for (let j = 0; j < t.span.length; j += 4) avoid.push({ x: t.span[j].x, y: t.span[j].y, r: 8 }); };
+    const frame = big ? vb : { x: 0, y: 0, w: L.W, h: L.H };
+    const rl = m.riverLabel;
+    if (L.river && isObj(rl) && hasText(rl.text)) {
+      const fs = big ? 6.4 : r2(11 * L.W / 316);
+      const t = nameAlong(L.river, cleanText(rl.text, 40), 'map-river-label', fs, Number.isFinite(rl.x) ? { x: rl.x, y: rl.y } : null, defs, [], frame);
+      names.append(t || sv('text', { class: 'map-river-label', x: rl.x, y: rl.y, 'text-anchor': 'middle', 'font-size': fs, transform: Number.isFinite(rl.rotate) ? `rotate(${rl.rotate} ${rl.x} ${rl.y})` : null }, cleanText(rl.text, 40)));
+      keepOut(t);
+    }
+    if (big) for (const w of L.ways) {
+      if (!hasText(w.name)) continue;
+      const k = wayKind(w);
+      const t = nameAlong(w.d, cleanText(w.name, 40), 'map-way-label' + (k === 'boundary' ? ' boundary' : ''), k === 'boundary' ? 3.2 : 3.6, null, defs, avoid, frame);
+      if (!t) continue;
+      names.append(t);
+      keepOut(t);
+      // The place labels keep clear of a road's name too.
+      const xs = t.span.map(q => q.x);
+      const ys = t.span.map(q => q.y);
+      orn.push({ x: Math.min(...xs) - 1, y: Math.min(...ys) - 2.6, w: Math.max(...xs) - Math.min(...xs) + 2, h: Math.max(...ys) - Math.min(...ys) + 5.2 });
+    }
+    for (const o of Array.isArray(m.labels) ? m.labels : []) {
+      if (!isObj(o) || !hasText(o.text) || !Number.isFinite(o.x) || !Number.isFinite(o.y)) continue;
+      names.append(sv('text', { class: 'map-area', x: o.x, y: o.y, 'text-anchor': ['start', 'middle', 'end'].includes(o.anchor) ? o.anchor : 'middle', 'font-size': big ? 5 : r2(11 * L.W / 316) }, cleanText(o.text, 40)));
+    }
+    g.append(names);
+    ornNodes.forEach(n => g.append(n));
+    // The small map has a ruled border, as a printed map does.
+    if (!big) g.append(sv('path', { class: 'map-border', d: `M1.2,1.2 H${L.W - 1.2} V${L.H - 1.2} H1.2 Z M3.4,3.4 H${L.W - 3.4} V${L.H - 3.4} H3.4 Z`, 'aria-hidden': 'true' }));
+    MAP_BASE.key = key;
+    MAP_BASE.node = g;
+    MAP_BASE.orn = orn;
+    baseCache.set(big ? 'big' : 'small', { key, node: g, orn });
+    return { node: g.cloneNode(true), orn };
+  }
+  // ----- the places, as drawings -----
+  /* A building seen from the front and a little above: a front wall w wide
+     and h high standing on (x, y), a side wall going back d, and a roof:
+     'gable' (a gable on the front), 'side' (the ridge along the front),
+     'hip', or 'flat' (with a parapet). Windows and a door on the front. */
+  const PT = list => 'M' + list.map(p => r2(p[0]) + ',' + r2(p[1])).join(' L') + ' Z';
+  function bldg(o) {
+    const x = o.x || 0;
+    const y = o.y || 0;
+    const w = o.w;
+    const h = o.h;
+    const d = o.d === undefined ? 4 : o.d;
+    const rh = o.rh === undefined ? 3 : o.rh;
+    const roof = o.roof || 'gable';
+    const wall = o.wall || 'b-wall';
+    const top = o.top || 'b-roof';
+    const L = x - w / 2;
+    const R = x + w / 2;
+    const T = y - h;
+    const dx = d;
+    const dy = -d * 0.5;
+    const out = [];
+    if (d > 0) {
+      const side = PT([[R, y], [R + dx, y + dy], [R + dx, T + dy], [R, T]]);
+      out.push(sv('path', { class: 'b-side ' + wall, d: side }), sv('path', { class: 'b-hatch', d: side }));
+    }
+    out.push(sv('path', { class: wall, d: PT([[L, y], [R, y], [R, T], [L, T]]) }));
+    if (roof === 'flat') {
+      out.push(sv('path', { class: top, d: PT([[L, T], [R, T], [R + dx, T + dy], [L + dx, T + dy]]) }));
+      out.push(sv('path', { class: 'b-line', d: `M${r2(L)},${r2(T + 0.7)} H${r2(R)}` }));
+    } else if (roof === 'gable') {
+      const plane = PT([[x, T - rh], [x + dx, T - rh + dy], [R + dx, T + dy], [R + 0.4, T + 0.3]]);
+      out.push(sv('path', { class: top, d: plane }), sv('path', { class: 'b-hatch', d: plane }));
+      out.push(sv('path', { class: wall, d: PT([[L - 0.4, T + 0.3], [x, T - rh], [R + 0.4, T + 0.3]]) }));
+    } else if (roof === 'side') {
+      const rl = [L + dx / 2, T + dy / 2 - rh];
+      const rr = [R + dx / 2, T + dy / 2 - rh];
+      const gable = PT([[R, T], [R + dx, T + dy], rr]);
+      out.push(sv('path', { class: 'b-side ' + wall, d: gable }), sv('path', { class: 'b-hatch', d: gable }));
+      out.push(sv('path', { class: top, d: PT([[L - 0.6, T + 0.4], [R + 0.6, T + 0.4], rr, rl]) }));
+    } else {
+      const ins = Math.min(w * 0.28, 3.5);
+      const al = [L + ins + dx / 2, T + dy / 2 - rh];
+      const ar = [R - ins + dx / 2, T + dy / 2 - rh];
+      const hip = PT([[R + 0.5, T + 0.3], [R + dx, T + dy], ar]);
+      out.push(sv('path', { class: 'b-side ' + top, d: hip }), sv('path', { class: 'b-hatch', d: hip }));
+      out.push(sv('path', { class: top, d: PT([[L - 0.6, T + 0.4], [R + 0.6, T + 0.4], ar, al]) }));
+    }
+    const win = o.win || 0;
+    const rows = o.rows || 1;
+    for (let r = 0; r < rows; r++) {
+      const wy = y - h + 1.2 + r * (h - 1.6) / rows;
+      for (let i = 0; i < win; i++) {
+        const wx = L + (i + 0.5) * w / win - 0.55;
+        if (o.door !== false && r === rows - 1 && Math.abs(wx + 0.55 - x) < 1.4) continue;
+        out.push(sv('rect', { class: 'b-win', x: r2(wx), y: r2(wy), width: 1.1, height: r2(Math.min(1.6, h / rows * 0.4)) }));
+      }
+    }
+    if (o.door !== false) out.push(sv('rect', { class: 'b-door', x: r2(x - 0.7 + (o.doorX || 0)), y: r2(y - Math.min(2.4, h * 0.45)), width: 1.4, height: r2(Math.min(2.4, h * 0.45)) }));
+    return out;
+  }
+  const ink = (d, cls) => sv('path', { class: cls || 'b-line', d });
+  /* A wall's colour from the place's own words: the first colour word in
+     its description ("A neat yellow house", "a gray two-story", "a brick
+     ranch house"); white when it names none. */
+  function wallTone(l) {
+    const m = /\b(white|yellow|gr[ae]y|blue|green|brick|red|brown|pink|tan)\b/i.exec(String((l && l.description) || ''));
+    const w = m ? m[1].toLowerCase().replace('grey', 'gray') : 'white';
+    return 'b-wall-' + (w === 'red' ? 'brick' : w);
+  }
+  const has = (l, re) => re.test(String((l && l.description) || ''));
+  /* The drawing for one place: { key, nodes, box } where box is what it
+     covers around its point (x0, y0, x1, y1), for the labels to avoid. */
+  const ART_TYPES = {
+    gas: 'gas', garage: 'gas', bar: 'bar', tavern: 'bar', diner: 'bar', motel: 'motel', church: 'church', police: 'hall', watch: 'hall', office: 'hall',
+    school: 'hall', hospital: 'hall', clinic: 'hall', care: 'hall', prison: 'hall', pawn: 'pawn', shop: 'pawn', store: 'pawn', market: 'pawn',
+    street: 'street', trailerpark: 'trailers', trailer: 'trailer', marina: 'landing', docks: 'landing', dock: 'landing', landing: 'landing',
+    ramp: 'landing', riverbank: 'landing', wharf: 'landing', pier: 'landing', bighouse: 'bighouse', bridge: 'bridge', cemetery: 'cemetery',
+    tower: 'tower', highway: 'lookout', road: 'signpost', parking: 'signpost', apartment: 'apartment', farm: 'farm', fields: 'farm',
+    mill: 'mill', woods: 'grove', cabin: 'cabin', house: 'house', home: 'house'
+  };
+  function placeArt(l) {
+    const key = ART_TYPES[String(l.type || '').toLowerCase()] || 'house';
+    const rng = mapRng(mapHash(l.id));
+    const n = [];
+    let box = [-10, -12, 10, 6];
+    if (key === 'gas') {
+      n.push(...bldg({ x: 6, y: 3.5, w: 8, h: 5, d: 4, roof: 'flat', top: 'b-flat', win: 2 }));
+      n.push(ink('M-9.6,5 L-9.6,-1.6 M0.2,5 L0.2,-1.6 M-7.4,3.2 L-7.4,1.6 M-2.6,3.2 L-2.6,1.6'));
+      n.push(sv('rect', { class: 'b-pump', x: -8.2, y: 1.6, width: 1.6, height: 3.2 }), sv('rect', { class: 'b-pump', x: -3.4, y: 1.6, width: 1.6, height: 3.2 }));
+      n.push(sv('path', { class: 'b-flat', d: PT([[-11.4, -1.6], [2, -1.6], [5, -3.2], [-8.4, -3.2]]) }));
+      n.push(sv('path', { class: 'b-band', d: PT([[-11.4, -1.6], [2, -1.6], [2, -0.2], [-11.4, -0.2]]) }));
+      n.push(ink('M13,5 L13,-6'), sv('circle', { class: 'b-band', cx: 13, cy: -7.6, r: 1.8 }));
+      box = [-11.6, -9.6, 15, 5.6];
+    } else if (key === 'bar') {
+      n.push(...bldg({ w: 16, h: 6, d: 5, roof: 'flat', wall: 'b-wall-block', top: 'b-flat', win: 4, doorX: -3 }));
+      n.push(sv('path', { class: 'b-neon', d: 'M1.2,-4.4 l1,-1 l1,1 l1,-1 l1,1' }));
+      n.push(ink('M-8,-2.2 H8', 'b-flood'));
+      n.push(sv('path', { class: 'b-gravel', d: 'M-9,7 h0.01 M-6,7.6 h0.01 M-3,7 h0.01 M0,7.8 h0.01 M3,7.2 h0.01 M6,7.8 h0.01 M9,7 h0.01' }));
+      box = [-8.6, -9, 13.4, 8];
+    } else if (key === 'motel') {
+      n.push(...bldg({ x: -9, y: 5, w: 4.4, h: 4.4, d: 9, roof: 'flat', top: 'b-flat', win: 0, door: true }));
+      n.push(...bldg({ x: 2.6, y: 0.5, w: 15, h: 4.4, d: 3, roof: 'flat', top: 'b-flat', win: 0, door: false }));
+      for (let i = 0; i < 6; i++) n.push(sv('rect', { class: 'b-door', x: r2(-4 + i * 2.4), y: -2.4, width: 1.1, height: 2.4 }));
+      n.push(ink('M13.4,5 L13.4,-7'), sv('rect', { class: 'b-sign', x: 10.6, y: -11.4, width: 5.6, height: 3.4, rx: 0.4 }), ink('M11.4,-9.6 h4', 'b-sign-line'));
+      box = [-11.4, -11.6, 16.4, 5.6];
+    } else if (key === 'church') {
+      n.push(...bldg({ x: 1.5, y: 5, w: 8, h: 6, d: 8, roof: 'gable', rh: 4.6, win: 0, door: false }));
+      for (let i = 0; i < 3; i++) n.push(sv('path', { class: 'b-win', d: `M${r2(6.6 + i * 2.4)},${r2(1.4 - i * 1.2)} v-2.6 q0.5,-0.9 1,0 v2.6 Z` }));
+      const tower = sv('g', { transform: 'rotate(3 1.5 -1)' },
+        sv('path', { class: 'b-wall-white', d: PT([[-0.4, -1], [3.4, -1], [3.4, -7.6], [-0.4, -7.6]]) }),
+        sv('path', { class: 'b-side b-wall-white', d: PT([[3.4, -1], [4.6, -1.6], [4.6, -8.2], [3.4, -7.6]]) }),
+        sv('path', { class: 'b-win', d: 'M0.8,-4.2 v-2 q0.7,-1 1.4,0 v2 Z' }),
+        sv('path', { class: 'b-roof', d: PT([[-0.8, -7.4], [1.8, -15.6], [4.9, -8.1], [3.6, -7.4]]) }),
+        ink('M1.8,-15.6 L1.8,-18.6 M0.7,-17.4 H2.9'));
+      n.push(tower);
+      n.push(sv('path', { class: 'b-door', d: 'M0.8,5 v-2.6 q0.7,-1.1 1.4,0 V5 Z' }));
+      n.push(ink('M-8.6,5 v-3 M-4.4,5 v-3'), sv('rect', { class: 'b-sign-white', x: -9.4, y: -0.4, width: 5.8, height: 2.6, rx: 0.3 }), ink('M-8.6,0.8 h4.2', 'b-sign-line'));
+      box = [-9.6, -18.8, 13.6, 5.6];
+    } else if (key === 'hall') {
+      const two = l.type !== 'office';
+      n.push(...bldg({ w: 13, h: two ? 9.6 : 6, d: 5, roof: 'flat', wall: 'b-wall-brick', top: 'b-flat', win: 4, rows: two ? 2 : 1 }));
+      n.push(ink('M-6.5,-8.4 H6.5', 'b-line'), sv('path', { class: 'b-step', d: 'M-2.2,5 h4.4 v0.9 h-4.4 Z' }));
+      n.push(ink(`M-4.4,${two ? -9.6 : -6} L-4.4,${two ? -16.6 : -13}`), sv('path', { class: 'b-flag', d: `M-4.4,${two ? -16.6 : -13} l3.6,0.9 l-3.6,0.9 Z` }));
+      if (l.type === 'police') n.push(sv('rect', { class: 'b-car', x: -10.6, y: 4.2, width: 4.4, height: 2, rx: 0.8 }), sv('path', { class: 'b-car-top', d: 'M-9.6,4.2 l0.7,-1 h1.8 l0.7,1 Z' }));
+      box = [-10.8, two ? -16.8 : -13.2, 9, 6.4];
+    } else if (key === 'pawn') {
+      const hs = [6.4, 7.2, 6];
+      hs.forEach((h, i) => n.push(...bldg({ x: -5.2 + i * 5.2, w: 5.2, h, d: i === 2 ? 3 : 0, roof: 'flat', wall: i === 1 ? 'b-wall-brick' : 'b-wall-tan', top: 'b-flat', win: 0, door: i === 1 })));
+      n.push(ink('M-7.4,-4.6 l3.6,3 M-3.8,-4.6 l-3.6,3 M5,-4.4 l2.6,2.8 M7.6,-4.4 l-2.6,2.8', 'b-board'));
+      n.push(sv('path', { class: 'b-awning', d: 'M-2.8,-3.6 H2.8 L3.4,-2 H-3.4 Z' }), ink('M-1.6,-3.6 l-0.3,1.6 M0,-3.6 v1.6 M1.6,-3.6 l0.3,1.6', 'b-awning-line'));
+      n.push(ink('M-2,-1.4 V5 M-1,-1.4 V5 M1,-1.4 V5 M2,-1.4 V5', 'b-grille'));
+      box = [-7.8, -8.8, 10.8, 5.6];
+    } else if (key === 'street') {
+      const tones = ['b-wall-brick', 'b-wall-tan', 'b-wall-brick', 'b-wall-block'];
+      const hs = [6.6, 5.2, 7.4, 5.6];
+      for (let i = 0; i < 4; i++) n.push(...bldg({ x: -7.5 + i * 5, y: 3 - i * 0.6, w: 5, h: hs[i], d: i === 3 ? 3 : 0, roof: 'flat', wall: tones[i], top: 'b-flat', win: 2, door: i !== 1 }));
+      n.push(ink('M-8.4,-0.4 l3.2,2.8 M-5.2,-0.4 l-3.2,2.8 M6.2,-1.6 l2.6,2.4 M8.8,-1.6 l-2.6,2.4', 'b-board'));
+      n.push(sv('rect', { class: 'b-bay', x: -4.4, y: -0.2, width: 3.6, height: 2.6 }));
+      n.push(ink('M-11,6.4 Q0,4.4 12.6,3.6', 'b-kerb'));
+      box = [-10.2, -6.4, 11.6, 6.6];
+    } else if (key === 'trailers') {
+      n.push(sv('ellipse', { class: 'b-loop', cx: 0.5, cy: 1.6, rx: 11, ry: 4.6 }));
+      n.push(sv('ellipse', { class: 'b-tramp', cx: 0.5, cy: 1.6, rx: 1.8, ry: 0.9 }));
+      const spots = [[-7, -2.6], [1, -3.6], [8.4, -2.4], [-5.4, 5.4], [5, 5.6]];
+      spots.forEach(([x, y], i) => n.push(...bldg({ x, y, w: 6, h: 2.6, d: 2, roof: 'flat', wall: 'b-wall-trailer', top: i === 2 ? 'b-tarp' : 'b-flat', win: 2, door: false })));
+      box = [-11, -8, 12.4, 6.6];
+    } else if (key === 'trailer') {
+      n.push(...bldg({ w: 11, h: 3.2, d: 2.6, roof: 'flat', wall: 'b-wall-trailer', top: 'b-flat', win: 3, doorX: 2.4 }));
+      n.push(ink('M-5.5,4.4 H5.5', 'b-line'), sv('path', { class: 'b-step', d: 'M1.4,5 h2 v0.8 h-2 Z' }));
+      n.push(ink('M-3.6,5.6 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0 M-0.6,5.6 m-1,0 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0', 'b-bike'));
+      box = [-6, -5, 8.4, 6.8];
+    } else if (key === 'landing') {
+      n.push(sv('path', { class: 'b-ramp', d: PT([[5, 2], [9, 2], [12, 11], [8, 11]]) }));
+      n.push(sv('path', { class: 'b-wood', d: PT([[-3.4, 2.4], [-1.6, 2.4], [-1.6, 9], [-3.4, 9]]) }), sv('path', { class: 'b-wood', d: PT([[-9, 9], [3, 9], [3, 11], [-9, 11]]) }));
+      n.push(sv('path', { class: 'mk-hull', d: 'M-8.6,12 h4.6 l1,0.9 l-1,0.9 h-4.6 Z' }), sv('path', { class: 'mk-hull', d: 'M-2,12.2 h4.2 l1,0.9 l-1,0.9 h-4.2 Z' }));
+      n.push(ink('M-8,1.8 V5 M-3,1.8 V5 M-6.4,1.8 V5'));
+      n.push(...bldg({ x: -5.4, y: 1.4, w: 6.4, h: 4, d: 3, roof: 'side', rh: 2.4, wall: 'b-wall-wood', top: 'b-tin', win: 1, doorX: 1.6 }));
+      n.push(sv('rect', { class: 'b-pump', x: 2.2, y: 0, width: 1.4, height: 2.6 }));
+      box = [-9.6, -6.6, 12, 13.4];
+    } else if (key === 'bighouse') {
+      n.push(...bldg({ w: 18, h: 9, d: 7, roof: 'hip', rh: 4.2, wall: 'b-wall-white', win: 6, rows: 2 }));
+      n.push(sv('path', { class: 'b-wall-white', d: PT([[-7.4, -9], [7.4, -9], [0, -12.8]]) }), sv('path', { class: 'b-line', d: 'M-7.4,-9 H7.4' }));
+      const cols = has(l, /\beight columns\b/i) ? 8 : has(l, /columns?/i) ? 6 : 6;
+      let c = '';
+      for (let i = 0; i < cols; i++) c += `M${r2(-6.8 + i * 13.6 / (cols - 1))},-8.8 V5 `;
+      n.push(ink(c.trim(), 'b-column'));
+      n.push(sv('rect', { class: 'b-chimney', x: -5.6, y: -15.4, width: 1.4, height: 2.8 }), sv('rect', { class: 'b-chimney', x: 7.4, y: -14.4, width: 1.4, height: 2.8 }));
+      box = [-9.6, -15.6, 16, 5.6];
+    } else if (key === 'bridge') {
+      n.push(sv('path', { class: 'b-truss', d: 'M-4.6,5 V-7 M4.6,5 V-7 M-5.4,-7 H5.4 M-4.6,-5.2 H4.6 M-4.6,-7 L4.6,-0.8 M4.6,-7 L-4.6,-0.8' }));
+      n.push(sv('rect', { class: 'b-sign-white', x: -1.6, y: -10.6, width: 3.2, height: 2.4, rx: 0.3 }), ink('M-1,-9.4 h2', 'b-sign-line'));
+      box = [-5.8, -10.8, 5.8, 5.4];
+    } else if (key === 'cemetery') {
+      n.push(sv('path', { class: 'b-grass', d: PT([[-11, 5.4], [8.6, 5.4], [12, 0.6], [-7.6, 0.6]]) }));
+      n.push(sv('path', { class: 'b-fence', d: PT([[-11, 5.4], [8.6, 5.4], [12, 0.6], [-7.6, 0.6]]) }));
+      for (const [x, y] of [[-5.6, 3], [-2.4, 3.4], [0.8, 3], [4, 3.4], [-3.6, 1.4], [-0.4, 1.6], [2.8, 1.2]]) n.push(sv('path', { class: 'b-stone', d: `M${x},${y} v-1.4 q0.55,-0.7 1.1,0 v1.4 Z` }));
+      n.push(ink('M6.8,3.6 v-2.8 M6,1.6 h1.6 M-8.4,3.6 v-2.6 M-9.1,1.8 h1.4'));
+      n.push(sv('path', { class: 'b-cedar', d: 'M-6.6,1 C-7.6,-2 -7.4,-6 -6,-9.4 C-4.6,-6 -4.4,-2 -5.4,1 Z' }), sv('path', { class: 'b-cedar', d: 'M9,0.6 C8,-2.4 8.2,-5.6 9.6,-8.6 C11,-5.6 11.2,-2.4 10.2,0.6 Z' }));
+      box = [-11, -9.6, 12, 5.8];
+    } else if (key === 'tower') {
+      n.push(ink('M-4.6,5 L-2.6,-11 M4.6,5 L2.6,-11 M-1.6,5 L-1.2,-11 M1.6,5 L1.2,-11 M-4,0 L4,-5.6 M4,0 L-4,-5.6 M-3,-6 L3,-10.4 M3,-6 L-3,-10.4', 'b-legs'));
+      n.push(sv('path', { class: 'b-silver', d: 'M-5.4,-11 V-17 A5.4,1.6 0 0 1 5.4,-17 V-11 A5.4,1.6 0 0 1 -5.4,-11 Z' }));
+      n.push(sv('path', { class: 'b-silver-shade', d: 'M1.8,-9.6 A5.4,1.6 0 0 0 5.4,-11 V-17 A5.4,1.6 0 0 0 2.4,-18.4 Z' }));
+      n.push(sv('path', { class: 'b-silver', d: 'M-5.6,-17 L0,-21.6 L5.6,-17 A5.6,1.6 0 0 1 -5.6,-17 Z' }), ink('M0,-21.6 V-23.2'));
+      n.push(ink('M-5.4,-14.2 A5.4,1.6 0 0 0 5.4,-14.2', 'b-band-line'));
+      box = [-5.8, -23.4, 5.8, 5.4];
+    } else if (key === 'lookout') {
+      n.push(ink('M-10,3 Q0,0.6 10,2.4', 'b-rail'), ink('M-8,3.2 v1.6 M-4,2.4 v1.6 M0,1.9 v1.6 M4,1.9 v1.6 M8,2.3 v1.6'));
+      n.push(ink('M2,1.8 V-3.6 M6.4,1.9 V-3.6'), sv('rect', { class: 'b-sign', x: 1, y: -8.6, width: 6.6, height: 5, rx: 0.4 }), ink('M2,-7 h4.6 M2,-5.2 h3', 'b-sign-line'));
+      n.push(sv('use', { href: '#mapart-pine0', transform: 'translate(-6 0.6) scale(1.15)' }));
+      box = [-10, -8.8, 10, 5];
+    } else if (key === 'signpost') {
+      n.push(ink('M-4,5 V-8'), sv('path', { class: 'b-sign-white', d: 'M-4,-8 h6 l1.4,1.1 l-1.4,1.1 h-6 Z' }), sv('path', { class: 'b-sign-white', d: 'M-4,-5 h-5 l-1.3,1 l1.3,1 h5 Z' }));
+      for (let k = 0; k < 3; k++) n.push(ink(`M${2 + k * 2.6},5 V2.2`), sv('rect', { class: 'b-tin', x: r2(1.1 + k * 2.6), y: 0.6, width: 1.9, height: 1.6, rx: 0.6 }));
+      box = [-10.4, -8.2, 9, 5.4];
+    } else if (key === 'apartment') {
+      n.push(...bldg({ x: -1.6, w: 8, h: 9.4, d: 4, roof: 'flat', wall: 'b-wall-brick', top: 'b-flat', win: 2, rows: 2 }));
+      n.push(ink('M2.4,5 L6.4,-2.6 L6.4,-4.4 M3.2,5 L7.2,-2.6 M3,3.6 h1 M3.8,2 h1 M4.6,0.4 h1 M5.4,-1.2 h1 M6,-4.4 h2.4 V-3', 'b-stair'));
+      n.push(sv('rect', { class: 'b-unit', x: -4.6, y: -7.4, width: 1.8, height: 1.2 }));
+      box = [-5.8, -11.8, 8.6, 5.4];
+    } else if (key === 'farm') {
+      n.push(...bldg({ x: -5, w: 8.4, h: 5.4, d: 5, roof: 'side', rh: 3, wall: 'b-wall-white', top: 'b-tin', win: 2 }));
+      n.push(sv('path', { class: 'b-tin', d: PT([[3.6, -3.6], [12, -3.6], [13.6, -5], [5.2, -5]]) }), ink('M4,5 V-3.6 M11.6,5 V-3.6'));
+      n.push(sv('path', { class: 'b-truck', d: 'M5.4,4.6 h4.6 v-2.6 h-4.6 Z M10,4.6 h1.6 v-1.8 l-0.8,-0.8 h-0.8 Z' }));
+      box = [-9.4, -10, 13.8, 5.4];
+    } else if (key === 'mill') {
+      n.push(...bldg({ w: 14, h: 6, d: 5, roof: 'flat', wall: 'b-wall-brick', top: 'b-flat', win: 4 }));
+      n.push(sv('path', { class: 'b-roof', d: 'M-7,-6 L-4.6,-9 V-6 L-2.2,-9 V-6 L0.2,-9 V-6 L2.6,-9 V-6 L5,-9 V-6 Z' }));
+      n.push(sv('rect', { class: 'b-wall-brick', x: 8, y: -16, width: 2.2, height: 12 }));
+      box = [-7.4, -16.2, 12.6, 5.4];
+    } else if (key === 'grove') {
+      for (const [x, y, k] of [[-4, 1, 0], [3, 0.4, 1], [0, 4, 2], [6, 4.4, 0]]) n.push(sv('use', { href: '#mapart-tree' + k, transform: `translate(${x} ${y}) scale(1.3)` }));
+      box = [-8, -8, 10, 6];
+    } else if (key === 'cabin') {
+      n.push(...bldg({ w: 9, h: 4.6, d: 5, roof: 'gable', rh: 3.4, wall: 'b-wall-wood', top: 'b-roof-dark', win: 1 }));
+      n.push(sv('rect', { class: 'b-chimney', x: 5.6, y: -9.4, width: 1.3, height: 2.8 }));
+      box = [-5, -9.6, 9.6, 5.4];
+    } else {
+      // A house: its colour and shape from its own words.
+      const tone = wallTone(l);
+      const two = has(l, /\btwo[- ]stor(y|ey)\b/i);
+      const ranch = has(l, /\branch\b/i);
+      const small = has(l, /\bsmall\b/i);
+      const w = ranch ? 13 : small ? 7.6 : two ? 9.6 : 9;
+      const h = two ? 8.4 : ranch ? 4.2 : 5;
+      const roof = ranch || two || rng() < 0.5 ? 'side' : 'gable';
+      n.push(...bldg({ w, h, d: 5, roof, rh: ranch ? 2.4 : 3.2, wall: tone, top: rng() < 0.5 ? 'b-roof' : 'b-roof-dark', win: Math.max(2, Math.round(w / 3)), rows: two ? 2 : 1 }));
+      if (has(l, /\bporch\b/i)) n.push(sv('path', { class: 'b-porch', d: PT([[-w / 2 - 0.6, -h * (two ? 0.5 : 0.62)], [w / 2 + 0.6, -h * (two ? 0.5 : 0.62)], [w / 2 + 1.6, -h * (two ? 0.5 : 0.62) + 1.2], [-w / 2 + 0.4, -h * (two ? 0.5 : 0.62) + 1.2]]) }), ink(`M${r2(-w / 2 + 0.4)},${r2(-h * (two ? 0.5 : 0.62) + 1.2)} V5 M${r2(w / 2 + 1.6)},${r2(-h * (two ? 0.5 : 0.62) + 1.2)} V5`));
+      if (has(l, /\bcarport\b/i)) n.push(sv('path', { class: 'b-tin', d: PT([[w / 2 + 5, -2.6], [w / 2 + 10, -2.6], [w / 2 + 11.4, -3.4], [w / 2 + 6.4, -3.4]]) }), ink(`M${r2(w / 2 + 5.4)},5 V-2.6 M${r2(w / 2 + 9.6)},5 V-2.6`));
+      if (has(l, /\bflag\b/i)) n.push(ink(`M${r2(-w / 2 - 1.6)},5 V${r2(-h - 3)}`), sv('path', { class: 'b-flag', d: `M${r2(-w / 2 - 1.6)},${r2(-h - 3)} l3,0.8 l-3,0.8 Z` }));
+      if (has(l, /\bbasketball\b/i)) n.push(ink(`M${r2(w / 2 + 2.4)},5 V${r2(-h + 0.4)} h1.2`), sv('rect', { class: 'b-sign-white', x: r2(w / 2 + 2.8), y: r2(-h - 1.2), width: 1.8, height: 1.4 }));
+      if (!two && !ranch) n.push(sv('rect', { class: 'b-chimney', x: r2(-w / 2 + 1.6), y: r2(-h - (roof === 'side' ? 4.2 : 2.6)), width: 1.2, height: 2.4 }));
+      const right = w / 2 + 5 + (has(l, /\bcarport\b/i) ? 6.4 : 0);
+      box = [-w / 2 - (has(l, /\bflag\b/i) ? 2 : 0.8), -h - (roof === 'side' ? 5.4 : 3.6) - (two ? 0 : 1), right, 5.6];
+    }
+    return { key, nodes: n, box: { x0: box[0], y0: box[1], x1: box[2], y1: box[3] } };
+  }
+  /* The drawing for a place, cached by place and words (the nodes are
+     copied for each render). */
+  const artCache = new Map();
+  function artFor(l) {
+    const k = [l.id, l.type, l.description || ''].join('|');
+    let a = artCache.get(k);
+    if (!a) {
+      a = placeArt(l);
+      if (artCache.size > 200) artCache.clear();
+      artCache.set(k, a);
+    }
+    return { key: a.key, box: a.box, nodes: a.nodes.map(x => x.cloneNode(true)) };
   }
   /* A place the player has only heard of: told about, never visited. */
   function heardOf(l) { return !!l && isObj(l.revealed) && !l.revealed.visited; }
@@ -43449,13 +44995,15 @@ const UI = (() => {
      the map's own font (an estimate if there is no canvas). */
   let measureCtx = null;
   const measured = new Map();
+  // The map's type (the CSS --map-font), for measuring a label before it is drawn.
+  const MAP_FONT = '"IM Fell English", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif';
   function textWidth(text, fs, bold) {
     const key = `${bold ? 'b' : ''}${fs}|${text}`;
     if (measured.has(key)) return measured.get(key);
     let w = text.length * fs * 0.58;
     try {
       if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
-      measureCtx.font = `${bold ? '600 ' : ''}${fs}px ${getComputedStyle(document.body).fontFamily}`;
+      measureCtx.font = `${bold ? '600 ' : ''}${fs}px ${MAP_FONT}`;
       const m = measureCtx.measureText(text).width;
       if (m > 0) w = m;
     } catch (e) { /* the estimate stands */ }
@@ -43473,19 +45021,22 @@ const UI = (() => {
     const close = anchor.endsWith('.');
     const mod = anchor.slice(1).replace('.', '');
     const corner = mod === 'e' || mod === 'w';
-    const gap = close ? 8 : 11;
+    // Around the place's drawing (its box, in map units from its point), a little away from it.
+    const b = p.box || { x0: -7, y0: -7, x1: 7, y1: 6 };
+    const pad = u.fs * (close ? 0.06 : 0.22);
+    const midY = p.y + (b.y0 + b.y1) / 2;
     let align;
     let x0;
     let top;
     if (side === 'n' || side === 's') {
       align = corner ? (mod === 'e' ? 'start' : 'end') : mod === '<' ? 'end' : mod === '>' ? 'start' : 'middle';
-      x0 = corner ? p.x + (mod === 'e' ? 6 : -6) : mod === '<' ? p.x + 8 : mod === '>' ? p.x - 8 : p.x;
-      const off = corner ? 7 : gap;
-      top = side === 'n' ? p.y - off - blockH : p.y + off;
+      x0 = corner ? (mod === 'e' ? p.x + b.x1 + pad : p.x + b.x0 - pad) : mod === '<' ? p.x + b.x1 : mod === '>' ? p.x + b.x0 : p.x + (b.x0 + b.x1) / 2;
+      if (corner) top = side === 'n' ? p.y + b.y0 - blockH + u.lh * 0.45 : p.y + b.y1 - u.lh * 0.45;
+      else top = side === 'n' ? p.y + b.y0 - pad - blockH : p.y + b.y1 + pad;
     } else {
       align = side === 'e' ? 'start' : 'end';
-      x0 = side === 'e' ? p.x + gap : p.x - gap;
-      top = mod === '^' ? p.y + u.lh / 2 - blockH : mod === 'v' ? p.y - u.lh / 2 + 1 : p.y - (lines.length * u.lh) / 2;
+      x0 = side === 'e' ? p.x + b.x1 + pad : p.x + b.x0 - pad;
+      top = mod === '^' ? midY + u.lh / 2 - blockH : mod === 'v' ? midY - u.lh / 2 + 1 : midY - (lines.length * u.lh) / 2;
     }
     const leftOf = x => (align === 'start' ? x : align === 'end' ? x - blockW : x - blockW / 2);
     x0 += clamp(leftOf(x0), 3, L.W - 3 - blockW) - leftOf(x0);
@@ -43497,12 +45048,8 @@ const UI = (() => {
      top to bottom), then a few rounds in which any label still hiding
      something moves if another spot hides less, now that all are placed. */
   function placeLabels(L, people, u, s) {
-    // Each marker as mapGlyph draws it: a 14 by 10 wedge, a 10 by 10 square, a 13 by 13 house.
-    const marks = L.pts.map(p => {
-      const t = p.loc.type;
-      const [w, h, dy] = MAP_WEDGE.includes(t) ? [14, 10, 0] : MAP_SQUARE.includes(t) ? [10, 10, 0] : [13, 13, -0.5];
-      return { x: p.x - w / 2, y: p.y - h / 2 + dy, w, h, id: p.id };
-    });
+    // Each place's drawing as it is drawn (its box at its scale), and the ornaments on the map (the compass).
+    const marks = L.pts.map(p => ({ x: p.x + p.box.x0, y: p.y + p.box.y0, w: p.box.x1 - p.box.x0, h: p.box.y1 - p.box.y0, id: p.id })).concat(L.orn || []);
     for (const p of L.pts) {
       const list = people[p.id] || [];
       p.shown = Math.min(3, list.length);
@@ -43557,45 +45104,58 @@ const UI = (() => {
     }
     for (const p of L.pts) p.lab = best.lab.get(p);
   }
-  /* One place: the hit area (44px or more on screen), the ring and a bold
-     label if the player is here, the marker, a strike if closed, then the
-     label block: the label and the people seen there. */
-  function mapPlace(s, L, p, people, u) {
+  /* One place: the hit area (44px or more on screen, and at least its
+     drawing), a plot of bare ground under its foot and its shadow, the ring
+     if the player is here, its drawing (the marker: .map-mark, which the
+     labels keep clear of), a strike if closed, then the label block: the
+     label and the people seen there. */
+  function mapPlace(s, L, p, people, u, exits) {
     const here = p.id === s.player.locationId;
     const closed = closedNow(p.loc);
     const heard = heardOf(p.loc) && !here;
     const shown = people.slice(0, 3);
     const extra = people.length - shown.length;
-    const kids = [sv('rect', { class: 'map-hit', x: r1(p.x - u.hit / 2), y: r1(p.y - u.hit / 2), width: u.hit, height: u.hit, rx: 8 })];
-    if (here) kids.push(sv('circle', { class: 'map-ring', cx: r1(p.x), cy: r1(p.y), r: 11.5 }));
-    kids.push(mapGlyph(p));
-    if (closed) kids.push(sv('line', { class: 'map-strike', x1: r1(p.x - 9), y1: r1(p.y + 8), x2: r1(p.x + 9), y2: r1(p.y - 8) }));
+    const b = p.box;
+    const cx = p.x + (b.x0 + b.x1) / 2;
+    const cy = p.y + (b.y0 + b.y1) / 2;
+    const hw = Math.max(u.hit, b.x1 - b.x0 + 2);
+    const hh = Math.max(u.hit, b.y1 - b.y0 + 2);
+    const kids = [sv('rect', { class: 'map-hit', x: r1(cx - hw / 2), y: r1(cy - hh / 2), width: r1(hw), height: r1(hh), rx: r1(6 * u.k) })];
+    kids.push(sv('ellipse', { class: 'map-plot', cx: r1(cx), cy: r1(p.y + b.y1 - 1.6 * p.sc), rx: r1((b.x1 - b.x0) / 2 + 2.4), ry: r1(3.6 * p.sc) }));
+    kids.push(sv('ellipse', { class: 'map-shadow', cx: r1(cx + 1.6 * p.sc), cy: r1(p.y + b.y1 - 0.6 * p.sc), rx: r1((b.x1 - b.x0) / 2), ry: r1(1.7 * p.sc) }));
+    if (here) {
+      const R = r1(Math.max(b.x1 - b.x0, b.y1 - b.y0) / 2 + 3);
+      kids.push(sv('circle', { class: 'map-ring-glow', cx: r1(cx), cy: r1(cy), r: R }));
+      kids.push(sv('circle', { class: 'map-ring', cx: r1(cx), cy: r1(cy), r: R }));
+    }
+    kids.push(sv('g', { class: 'map-mark', 'data-glyph': p.art.key, transform: `translate(${r1(p.x + (p.ax || 0))} ${r1(p.y + (p.ay || 0))}) scale(${p.sc})` }, p.art.nodes));
+    if (closed) kids.push(sv('line', { class: 'map-strike', x1: r1(p.x + b.x0 + 1), y1: r1(p.y + b.y1 - 1), x2: r1(p.x + b.x1 - 1), y2: r1(p.y + b.y0 + 1) }));
     const lab = p.lab || labelLayout(L, p, u, p.anchor);
     const { align, x0, top } = lab;
     p.lines.forEach((t, i) => kids.push(sv('text', { class: 'map-label' + (closed ? ' struck' : ''), x: r1(x0), y: r1(top + i * u.lh + u.fs * 0.84), 'text-anchor': align }, t)));
     const more = extra > 0 ? `+${extra}` : '';
     if (shown.length) {
       const rowW = p.rowW;
-      const cy = top + p.lines.length * u.lh + 1.5 + u.mono / 2;
-      let cx = align === 'start' ? x0 + u.mono / 2 : align === 'end' ? x0 - rowW + u.mono / 2 : x0 - rowW / 2 + u.mono / 2;
+      const my = top + p.lines.length * u.lh + 1.5 * u.k + u.mono / 2;
+      let mx = align === 'start' ? x0 + u.mono / 2 : align === 'end' ? x0 - rowW + u.mono / 2 : x0 - rowW / 2 + u.mono / 2;
       for (const n of shown) {
         const label = npcLabel(n);
         kids.push(sv('g', { class: 'map-mono', dataset: { npc: n.id, hue: String(personHue(n.id)) } },
           sv('title', null, label),
-          sv('circle', { cx: r1(cx), cy: r1(cy), r: r1(u.mono / 2) }),
-          sv('text', { x: r1(cx), y: r1(cy + u.mono * 0.19), 'text-anchor': 'middle', 'font-size': r1(u.mono * 0.52) }, initials(label))));
-        cx += u.mono + 2;
+          sv('circle', { cx: r1(mx), cy: r1(my), r: r1(u.mono / 2) }),
+          sv('text', { x: r1(mx), y: r1(my + u.mono * 0.19), 'text-anchor': 'middle', 'font-size': r1(u.mono * 0.52) }, initials(label))));
+        mx += u.mono + 2 * u.k;
       }
-      if (more) kids.push(sv('text', { class: 'map-more', x: r1(cx - u.mono / 2 + 1), y: r1(cy + u.fs * 0.34) }, more));
+      if (more) kids.push(sv('text', { class: 'map-more', x: r1(mx - u.mono / 2 + 1), y: r1(my + u.fs * 0.34) }, more));
     }
     const who = people.map(npcLabel);
     // Shut for good or only today, as the exits and the chip say it ("closed today").
     const shut = closed ? closedTag(p.loc).trim().replace(/^\(|\)$/g, '') : null;
     const aria = [p.loc.name, here ? 'you are here' : null, heard ? 'heard of, not visited yet' : null, shut, who.length ? 'with ' + who.join(', ') : null].filter(Boolean).join(', ');
-    const tap = e => { if (e) e.stopPropagation(); mapTap(p.id, false); };
+    const tap = e => { if (e) e.stopPropagation(); if (mapDragged) return; mapTap(p.id, false); };
     return sv('g', {
       class: 'map-place', role: 'button', tabindex: '0', 'aria-label': aria, 'aria-current': here ? 'location' : null, 'aria-disabled': here ? 'true' : null,
-      dataset: { loc: p.id, here: here ? '1' : '0', closed: closed ? '1' : '0', heard: heard ? '1' : '0', picked: mapPick === p.id ? '1' : '0', glyph: kids[here ? 2 : 1].getAttribute('data-glyph'), anchor: lab.anchor },
+      dataset: { loc: p.id, here: here ? '1' : '0', closed: closed ? '1' : '0', heard: heard ? '1' : '0', picked: mapPick === p.id ? '1' : '0', exit: exits.has(p.id) ? '1' : '0', glyph: p.art.key, anchor: lab.anchor },
       onclick: tap,
       onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); mapTap(p.id, true); } }
     }, kids);
@@ -43615,7 +45175,9 @@ const UI = (() => {
      land beyond it. w, h: the canvas in CSS px; scale: px per unit; vb:
      the viewBox, the town's frame grown to the canvas and centred on it. */
   const MAP_BAR = 57; // the bar (56) and its rule
-  function expandedSize(W, H) {
+  /* zoom (a laptop's expanded map, 1 to MAP_ZOOM_MAX): the same view
+     drawn zoom times larger, so it pans; the viewBox stays the same. */
+  function expandedSize(W, H, zoom) {
     const vw = Math.max(1, window.innerWidth);
     const vh = Math.max(1, window.innerHeight - MAP_BAR);
     const fit = Math.min(vw / W, vh / H);
@@ -43623,8 +45185,8 @@ const UI = (() => {
     const scale = isMobile() ? cover : Math.max(fit, 1.6 * 316 / W);
     const w = Math.max(vw, Math.round(W * scale));
     const h = Math.max(vh, Math.round(H * scale));
-    const r2 = n => Math.round(n * 100) / 100;
-    return { w, h, scale, vb: { x: r2((W - w / scale) / 2), y: r2((H - h / scale) / 2), w: r2(w / scale), h: r2(h / scale) } };
+    const z = clamp(Number.isFinite(zoom) ? zoom : 1, 1, MAP_ZOOM_MAX);
+    return { w: Math.round(w * z), h: Math.round(h * z), scale: scale * z, zoom: z, vb: { x: r2((W - w / scale) / 2), y: r2((H - h / scale) / 2), w: r2(w / scale), h: r2(h / scale) } };
   }
   /* A line that ends on the town's frame (the river, a road off the map)
      runs on past it, straight along the tangent at its end, by reach units:
@@ -43664,43 +45226,133 @@ const UI = (() => {
     } catch (e) { return dPath; }
     return head + d0 + tail;
   }
-  function renderMap(s) {
-    s = s || State.current;
-    if (!s) return null;
+  /* Every point a place in town is drawn at (found or not, and the spots
+     worked out for places without one), so the ground keeps clear of them. */
+  function mapAllPoints(s, L) {
+    const src = mapSource(s);
+    const out = [];
+    for (const l of s.locations) {
+      if (l.away === true) continue;
+      const c = isObj(l.map) ? l.map : src.coords(l.id);
+      if (c && Number.isFinite(c.x) && Number.isFinite(c.y)) out.push({ x: r1(c.x), y: r1(c.y) });
+    }
+    for (const p of L.pts) if (!out.some(q => q.x === r1(p.x) && q.y === r1(p.y))) out.push({ x: r1(p.x), y: r1(p.y) });
+    return out;
+  }
+  /* The paper's grain: specks and fibres on a small tile, made once on a
+     canvas and laid over the map (the CSS --map-grain). */
+  let grainMade = false;
+  function mapGrain() {
+    if (grainMade) return;
+    grainMade = true;
+    try {
+      const c = document.createElement('canvas');
+      c.width = 180;
+      c.height = 180;
+      const g = c.getContext('2d');
+      const rng = mapRng(1838);
+      const img = g.createImageData(180, 180);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = 255 - Math.floor(rng() * rng() * 70);
+        img.data[i] = v;
+        img.data[i + 1] = v - 6;
+        img.data[i + 2] = v - 16;
+        img.data[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+      g.strokeStyle = 'rgba(120, 90, 50, .16)';
+      g.lineWidth = 0.6;
+      for (let i = 0; i < 70; i++) {
+        const x = rng() * 180;
+        const y = rng() * 180;
+        const a = rng() * Math.PI;
+        const l = 3 + rng() * 9;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + Math.cos(a) * l / 2 + rng() * 2, y + Math.sin(a) * l / 2 + rng() * 2, x + Math.cos(a) * l, y + Math.sin(a) * l);
+        g.stroke();
+      }
+      document.documentElement.style.setProperty('--map-grain', `url(${c.toDataURL('image/png')})`);
+    } catch (e) { /* plain paper */ }
+  }
+  // The drawings on the small map are drawn a little smaller, so the labels have room.
+  const ART_SMALL = 0.78;
+  const ART_BIG = 1.15;
+  /* What a render draws from: the layout, the view (its size and zoom, the
+     viewBox, the sizes in units) and each place's drawing at its scale. */
+  function mapView(s) {
     const L = mapLayout(s);
-    const m = L.m;
-    if (mapPick && (mapPick === s.player.locationId || !L.byId[mapPick])) mapPick = null;
     // Sizes in viewBox units, so labels are 11px or more on a map 316px wide
     // (the laptop panel is 319, a 375px phone's sheet 375) and taps hit 44px.
     // Expanded, the map is drawn larger: labels 14px on screen, so there is more room between them.
-    const big = mapExpanded ? expandedSize(L.W, L.H) : null;
+    const big = mapExpanded ? expandedSize(L.W, L.H, isMobile() ? 1 : mapZoom) : null;
     const k = big ? 1 / big.scale : L.W / 316;
     // The viewBox: the town's frame, grown to the canvas when expanded (lines that end on the frame run on).
     const vb = big ? big.vb : { x: 0, y: 0, w: L.W, h: L.H };
     const reach = big ? Math.max(-vb.x, -vb.y, 0) + 20 : 0;
     const far = d => (reach > 20 ? runOn(d, L, reach) : d);
-    const u = big ? { fs: r1(14 * k), lh: r1(16.8 * k), hit: Math.ceil(44 * k), mono: r1(17 * k) } : { fs: r1(11 * k), lh: r1(13.2 * k), hit: Math.ceil(44 * k), mono: r1(14 * k) };
+    // Zoomed in, the labels grow a little too (not as fast as the drawing), so they still read as the map's.
+    const zs = big ? Math.pow(big.zoom, 0.33) : 1;
+    const u = big ? { fs: r2(14 * k * zs), lh: r2(16.8 * k * zs), hit: Math.ceil(44 * k), mono: r2(17 * k * zs), k: k * zs } : { fs: r1(11 * k), lh: r1(13.2 * k), hit: Math.ceil(44 * k), mono: r1(14 * k), k };
+    // Each place's drawing, at the size it is drawn on this map.
+    const sc = big ? ART_BIG : ART_SMALL;
+    for (const p of L.pts) {
+      p.art = artFor(p.loc);
+      p.sc = sc;
+      p.box = { x0: p.art.box.x0 * sc, y0: p.art.box.y0 * sc, x1: p.art.box.x1 * sc, y1: p.art.box.y1 * sc };
+      // A drawing that would run off the view (a tall tower by the top edge) is drawn a little inside it.
+      const lo = { x: Math.max(vb.x, big ? -Infinity : 0), y: Math.max(vb.y, big ? -Infinity : 0) };
+      const hi = { x: Math.min(vb.x + vb.w, big ? Infinity : L.W), y: Math.min(vb.y + vb.h, big ? Infinity : L.H) };
+      const dx = Math.max(0, lo.x + 1 - (p.x + p.box.x0)) - Math.max(0, p.x + p.box.x1 - (hi.x - 1));
+      const dy = Math.max(0, lo.y + 1 - (p.y + p.box.y0)) - Math.max(0, p.y + p.box.y1 - (hi.y - 1));
+      p.ax = dx;
+      p.ay = dy;
+      p.box = { x0: p.box.x0 + dx, y0: p.box.y0 + dy, x1: p.box.x1 + dx, y1: p.box.y1 + dy };
+    }
+    return { L, big, k, vb, far, u };
+  }
+  /* The layers drawn on every render: the ways between connected places
+     (hidden where the town draws its roads, except from here and from a
+     place pointed at) and the places with their labels. Sizes that stay
+     the same on screen read --k from these two layers. */
+  function placesLayer(s, V, orn) {
+    const { L, u } = V;
+    L.orn = orn;
     const people = mapPeople(s);
     placeLabels(L, people, u, s);
-    const rw = L.rw;
-    const text = (cls, o) => (isObj(o) && typeof o.text === 'string' && Number.isFinite(o.x) && Number.isFinite(o.y)
-      ? sv('text', { class: cls, x: o.x, y: o.y, 'text-anchor': ['start', 'middle', 'end'].includes(o.anchor) ? o.anchor : 'middle', transform: Number.isFinite(o.rotate) ? `rotate(${o.rotate} ${o.x} ${o.y})` : null }, cleanText(o.text, 40))
-      : null);
-    const paths = v => (Array.isArray(v) ? v : []).filter(d => typeof d === 'string' && d.trim());
+    const hereLoc = State.loc(s.player.locationId);
+    const exits = new Set(hereLoc ? hereLoc.exits : []);
+    const fromHere = r => r.a.id === s.player.locationId || r.b.id === s.player.locationId;
+    const routes = L.roads.slice().sort((a, b) => fromHere(a) - fromHere(b)).map(r => sv('path', { class: 'map-road' + (fromHere(r) ? ' from-here' : ''), d: r.d, dataset: { road: r.key, a: r.a.id, b: r.b.id } }));
+    const k = `--k:${r2(u.k)}`;
+    return {
+      people,
+      routes: sv('g', { class: 'map-routes', style: k, 'aria-hidden': 'true' }, routes),
+      places: sv('g', { class: 'map-places', style: k, 'font-size': u.fs }, L.pts.map(p => mapPlace(s, L, p, people[p.id] || [], u, exits)))
+    };
+  }
+  function renderMap(s) {
+    s = s || State.current;
+    if (!s) return null;
+    mapGrain();
+    if (mapPick) { const L0 = mapLayout(s); if (mapPick === s.player.locationId || !L0.byId[mapPick]) mapPick = null; }
+    const V = mapView(s);
+    const { L, big, vb, far, u } = V;
+    const base = mapBase(L, vb, !!big, far, mapAllPoints(s, L), cleanText(s.meta.townName || '', 40));
+    const layer = placesLayer(s, V, base.orn);
+    const people = layer.people;
+    // The district the player is in shows a little stronger.
+    const herePt = L.byId[s.player.locationId];
+    if (herePt) for (const z of base.node.querySelectorAll('.map-zone')) if (inside(z.getAttribute('d'), herePt.x, herePt.y)) { z.classList.add('here'); break; }
     const svg = sv('svg', {
       class: 'map-svg', viewBox: `${vb.x} ${vb.y} ${vb.w} ${vb.h}`, role: 'group', 'aria-label': `Map of ${s.meta.townName}`, 'font-size': u.fs,
-      onclick: () => { if (mapPick) setPick(null); }
+      dataset: { phase: s.time && s.time.phase ? s.time.phase : 'morning', routes: L.ways.length ? 'paths' : 'roads', lod: big ? 'big' : 'small', zoom: big ? zoomLevel(big.zoom) : '0' },
+      onclick: () => { if (mapDragged) return; if (mapPick) setPick(null); }
     },
-    sv('rect', { class: 'map-land', x: vb.x, y: vb.y, width: vb.w, height: vb.h }),
-    L.river ? [
-      sv('path', { class: 'map-bank', d: far(L.river), 'stroke-width': rw + 5, 'aria-hidden': 'true' }),
-      sv('path', { class: 'map-water', d: far(L.river), 'stroke-width': rw, 'aria-hidden': 'true' })] : null,
-    sv('g', { class: 'map-roads', 'aria-hidden': 'true' },
-      paths(m.roads).map(d => sv('path', { class: 'map-road deco', d: far(d) })),
-      L.roads.map(r => sv('path', { class: 'map-road', d: r.d, dataset: { road: r.key } }))),
-    paths(m.bridges).map(d => sv('g', { class: 'map-bridge', 'aria-hidden': 'true' }, sv('path', { class: 'map-bridge-rail', d }), sv('path', { class: 'map-bridge-deck', d }))),
-    sv('g', { 'aria-hidden': 'true' }, text('map-river-label', m.riverLabel), (Array.isArray(m.labels) ? m.labels : []).map(o => text('map-area', o))),
-    L.pts.map(p => mapPlace(s, L, p, people[p.id] || [], u)));
+    base.node,
+    sv('rect', { class: 'map-night', x: vb.x, y: vb.y, width: vb.w, height: vb.h, 'aria-hidden': 'true' }),
+    layer.routes,
+    layer.places);
     const pick = mapPick ? L.byId[mapPick] : null;
     const chip = pick ? el('button', {
       type: 'button', class: 'map-go', disabled: !!actBlock(),
@@ -43709,15 +45361,219 @@ const UI = (() => {
       onclick: e => { e.stopPropagation(); confirmTravel(null, e.currentTarget); },
       onkeydown: e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setPick(null, pick.id); } }
     }, `Go to ${placePhrase(pick.loc.name)}${closedTag(pick.loc)}?`) : null;
+    const zoomBtn = (label, cls, f, aria) => el('button', { type: 'button', class: 'btn small map-zoom-btn ' + cls, 'aria-label': aria, title: aria, onclick: e => { e.stopPropagation(); f(); } }, label);
     const bar = mapExpanded ? el('div', { class: 'map-bar' },
       el('h2', { id: 'map-title' }, `Map of ${s.meta.townName}`),
+      isMobile() ? null : el('p', { class: 'map-hint' }, 'Scroll or pinch to zoom, drag to move. M opens and closes the map.'),
+      isMobile() ? null : el('div', { class: 'map-zoom', role: 'group', 'aria-label': 'Zoom' },
+        zoomBtn('−', 'map-zoom-out', () => zoomMap(1 / 1.5, null), 'Zoom out'),
+        zoomBtn('+', 'map-zoom-in', () => zoomMap(1.5, null), 'Zoom in'),
+        zoomBtn('Fit', 'map-zoom-fit', () => zoomMap(0, null), 'Fit the whole town')),
       el('button', { type: 'button', class: 'btn small map-close', onclick: e => { e.stopPropagation(); setMapExpanded(false); } }, 'Close map')) : null;
     const canvas = el('div', { class: 'map-canvas', style: big ? `width:${big.w}px;height:${big.h}px` : null }, svg, chip);
-    return el('div', {
+    const pan = el('div', { class: 'map-pan', dataset: { zoom: big ? String(big.zoom) : '1' }, onfocusin: mapExpanded ? keepFocusInView : null }, canvas);
+    const node = el('div', {
       class: 'map' + (mapExpanded ? ' expanded' : ''), dataset: { pick: mapPick || '' },
       role: mapExpanded ? 'dialog' : null, 'aria-labelledby': mapExpanded ? 'map-title' : null, 'aria-modal': mapExpanded ? 'true' : null,
-      onkeydown: mapExpanded ? trapMapFocus : null
-    }, bar, el('div', { class: 'map-pan', onfocusin: mapExpanded ? keepFocusInView : null }, canvas));
+      onkeydown: mapExpanded ? mapKeys : null
+    }, bar, pan);
+    wireMapPointer(node, svg, s, L, people);
+    if (big && !isMobile()) wireMapPan(pan);
+    return node;
+  }
+  // ----- Places: pointing at the map (a card, and what lights up) -----
+  /* With a mouse or trackpad: a place pointed at lifts, its ways to the
+     places it connects to show, and a card says what it is, whether it is
+     open, who you have seen there and that a click walks there; a district
+     pointed at lights up, and the card gives its name, its note and the
+     places you know in it. Nothing changes on a phone (no hover). */
+  function wireMapPointer(node, svg, s, L, people) {
+    let hover = false;
+    try { hover = window.matchMedia('(hover: hover)').matches; } catch (e) { hover = false; }
+    if (!hover) return;
+    const card = el('div', { class: 'map-card', hidden: true, 'aria-hidden': 'true' });
+    node.append(card);
+    let hot = null;
+    const clearHot = () => {
+      for (const x of svg.querySelectorAll('.hot')) x.classList.remove('hot');
+      hot = null;
+    };
+    const placeCardKids = id => {
+      const l = State.loc(id);
+      if (!l) return null;
+      const here = id === s.player.locationId;
+      const ban = bannedUntil(s, l);
+      const seen = (people[id] || []).map(npcLabel);
+      const tail = here ? 'You are here.' : mapPick === id ? 'Click "Go to" to walk there.' : 'Click to walk there.';
+      return [
+        el('b', { class: 'mc-name' }, l.name),
+        el('span', { class: 'mc-type' }, placeStatusLine(l)),
+        heardOf(l) && !here ? el('span', { class: 'mc-note' }, 'Heard of, not visited yet.') : null,
+        ban ? el('span', { class: 'mc-warn' }, Number.isInteger(ban) ? `You are banned until Day ${ban}.` : 'You are banned from here.') : null,
+        seen.length ? el('span', { class: 'mc-who' }, (here ? 'Here: ' : 'Last seen here: ') + (seen.length > 4 ? seen.slice(0, 4).join(', ') + ` and ${seen.length - 4} more` : joinList(seen))) : null,
+        el('span', { class: 'mc-tail' }, tail)
+      ];
+    };
+    const zoneCardKids = i => {
+      const a = L.areas[i];
+      if (!a) return null;
+      const known = L.pts.filter(p => inside(a.d, p.x, p.y)).map(p => p.loc.name.replace(/^The /, ''));
+      return [
+        el('b', { class: 'mc-zone' }, cleanText(a.name || '', 40)),
+        hasText(a.note) ? el('span', { class: 'mc-note' }, cleanText(a.note, 200)) : null,
+        known.length ? el('span', { class: 'mc-who' }, 'You know: ' + joinList(known)) : null
+      ];
+    };
+    const move = e => {
+      const r = node.getBoundingClientRect();
+      const w = card.offsetWidth;
+      const h = card.offsetHeight;
+      let x = e.clientX - r.left + 16;
+      let y = e.clientY - r.top + 18;
+      if (x + w > r.width - 8) x = Math.max(8, e.clientX - r.left - w - 16);
+      if (y + h > r.height - 8) y = Math.max(8, e.clientY - r.top - h - 14);
+      card.style.left = r1(x) + 'px';
+      card.style.top = r1(y) + 'px';
+    };
+    svg.addEventListener('pointermove', e => {
+      if (mapDragging) { card.hidden = true; return; }
+      const t = e.target && e.target.closest ? e.target : null;
+      const g = t && t.closest('.map-place');
+      const z = !g && t && t.closest('.map-zone');
+      const key = g ? 'p:' + g.dataset.loc : z ? 'z:' + z.dataset.zone : null;
+      if (key !== hot) {
+        clearHot();
+        hot = key;
+        let kids = null;
+        if (g) {
+          g.classList.add('hot');
+          for (const x of svg.querySelectorAll('.map-road')) if (x.dataset.a === g.dataset.loc || x.dataset.b === g.dataset.loc) x.classList.add('hot');
+          kids = placeCardKids(g.dataset.loc);
+        } else if (z) {
+          for (const x of svg.querySelectorAll(`[data-zone="${z.dataset.zone}"]`)) x.classList.add('hot');
+          kids = zoneCardKids(Number(z.dataset.zone));
+        }
+        card.replaceChildren(...(kids || []).filter(Boolean));
+        card.hidden = !kids;
+      }
+      if (!card.hidden) move(e);
+    });
+    svg.addEventListener('pointerleave', () => { clearHot(); card.hidden = true; });
+  }
+  // ----- Places: zoom and pan (a laptop's expanded map) -----
+  /* The wheel (a mouse's notches, or a pinch on a trackpad) zooms about the
+     pointer; a trackpad's two-finger scroll pans as it always does; a drag
+     on the map pans it; + and - (keys or buttons) zoom about the middle, 0
+     or Fit shows the whole town again; a double click zooms in there. The
+     zoom is memory only and starts at 1 each time the map opens. */
+  const MAP_ZOOM_MAX = 4;
+  let mapZoom = 1;
+  const zoomLevel = z => String(z >= 1.9 ? 3 : z >= 1.35 ? 2 : 1);
+  /* A new zoom on the open map: the canvas takes its new size and only the
+     places (labels the same size on screen) are drawn again; the ground is
+     the same drawing, larger. Anything unexpected draws the whole map. */
+  function rezoom() {
+    const s = State.current;
+    const map = d.panelBody ? $('.map.expanded', d.panelBody) : null;
+    const svg = map && $('.map-svg', map);
+    const canvas = map && $('.map-canvas', map);
+    const pan = map && $('.map-pan', map);
+    const oldRoutes = svg && $('.map-routes', svg);
+    const oldPlaces = svg && $('.map-places', svg);
+    if (!s || !svg || !canvas || !pan || !oldRoutes || !oldPlaces || !MAP_BASE.node) { refreshMap(null); return; }
+    const had = map.contains(document.activeElement) ? document.activeElement : null;
+    const V = mapView(s);
+    const layer = placesLayer(s, V, MAP_BASE.orn);
+    oldRoutes.replaceWith(layer.routes);
+    oldPlaces.replaceWith(layer.places);
+    canvas.style.width = V.big.w + 'px';
+    canvas.style.height = V.big.h + 'px';
+    svg.dataset.zoom = zoomLevel(V.big.zoom);
+    pan.dataset.zoom = String(V.big.zoom);
+    placeChip(map);
+    // A place that had the focus keeps it (its node is new).
+    if (had && had.dataset && had.dataset.loc && !map.contains(had)) { const f = $(`.map-place[data-loc="${CSS.escape(had.dataset.loc)}"]`, map); if (f) f.focus({ preventScroll: true }); }
+  }
+  let mapDragging = false;
+  let mapDragged = false;
+  let zoomQueued = null;
+  function zoomMap(factor, at) {
+    if (!mapExpanded || isMobile()) return;
+    const next = factor === 0 ? 1 : clamp(Math.round(mapZoom * factor * 100) / 100, 1, MAP_ZOOM_MAX);
+    if (Math.abs(next - mapZoom) < 0.001) return;
+    const pan = d.panelBody ? $('.map.expanded .map-pan', d.panelBody) : null;
+    const canvas = pan && $('.map-canvas', pan);
+    if (!pan || !canvas) { mapZoom = next; return; }
+    const pr = pan.getBoundingClientRect();
+    const px = at ? at.x - pr.left : pr.width / 2;
+    const py = at ? at.y - pr.top : pr.height / 2;
+    const fx = (pan.scrollLeft + px) / Math.max(1, canvas.offsetWidth);
+    const fy = (pan.scrollTop + py) / Math.max(1, canvas.offsetHeight);
+    mapZoom = next;
+    rezoom();
+    const pan2 = $('.map.expanded .map-pan', d.panelBody);
+    const c2 = pan2 && $('.map-canvas', pan2);
+    if (!pan2 || !c2) return;
+    pan2.scrollLeft = fx * c2.offsetWidth - px;
+    pan2.scrollTop = fy * c2.offsetHeight - py;
+  }
+  // Wheel events come many to a frame: they are gathered and applied once per frame.
+  function queueZoom(factor, at) {
+    if (zoomQueued) { zoomQueued.factor *= factor; zoomQueued.at = at; return; }
+    zoomQueued = { factor, at };
+    requestAnimationFrame(() => { const q = zoomQueued; zoomQueued = null; if (q) zoomMap(q.factor, q.at); });
+  }
+  function wireMapPan(pan) {
+    pan.addEventListener('wheel', e => {
+      // A pinch (ctrl + wheel) or a mouse's notched wheel zooms; a trackpad's fine scroll pans.
+      const notch = e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 40 && Math.abs(e.deltaY) % 1 === 0 && !e.shiftKey);
+      if (!e.ctrlKey && !e.metaKey && !notch) return;
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      queueZoom(Math.exp(-clamp(dy, -240, 240) * (e.ctrlKey ? 0.01 : 0.0022)), { x: e.clientX, y: e.clientY });
+    }, { passive: false });
+    let drag = null;
+    pan.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.pointerType === 'touch' || (e.target.closest && e.target.closest('button'))) return;
+      drag = { x: e.clientX, y: e.clientY, l: pan.scrollLeft, t: pan.scrollTop, id: e.pointerId };
+      mapDragged = false;
+    });
+    pan.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!mapDragging && Math.hypot(dx, dy) < 5) return;
+      if (!mapDragging) { mapDragging = true; pan.classList.add('dragging'); try { pan.setPointerCapture(e.pointerId); } catch (err) { /* the drag works without */ } }
+      pan.scrollLeft = drag.l - dx;
+      pan.scrollTop = drag.t - dy;
+    });
+    const end = e => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      mapDragged = mapDragging;
+      mapDragging = false;
+      drag = null;
+      pan.classList.remove('dragging');
+      // The click that ends a drag is not a tap on a place or the background.
+      if (mapDragged) setTimeout(() => { mapDragged = false; }, 0);
+    };
+    pan.addEventListener('pointerup', end);
+    pan.addEventListener('pointercancel', end);
+    pan.addEventListener('dblclick', e => {
+      if (e.target.closest && e.target.closest('.map-place, button')) return;
+      zoomMap(2, { x: e.clientX, y: e.clientY });
+    });
+  }
+  /* Keys on the expanded map: Tab stays inside it (trapMapFocus); + and -
+     zoom, 0 fits the town again (a laptop), wherever the focus is (a click
+     on the map leaves it on the page), but never in a field. */
+  function mapKeys(e) { trapMapFocus(e); }
+  function mapZoomKeys(e) {
+    if (!mapExpanded || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isMobile()) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomMap(1.5, null); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomMap(1 / 1.5, null); }
+    else if (e.key === '0') { e.preventDefault(); zoomMap(0, null); }
   }
   /* The expanded map pans: a place reached with Tab is scrolled into view
      (an SVG mark is not scrolled to by the browser on focus). */
@@ -43761,6 +45617,7 @@ const UI = (() => {
     const want = !!on && tab === 'places' && !!State.current && !State.muted && screen === 'game';
     if (want === mapExpanded) return mapExpanded;
     mapExpanded = want;
+    mapZoom = 1;
     if (!d.panelBody || d.panelBody.dataset.tab !== 'places') { syncMapModal(); return mapExpanded; }
     const was = document.activeElement;
     refreshMap(mapExpanded ? 'close' : null);
@@ -43768,6 +45625,15 @@ const UI = (() => {
     if (mapExpanded) panMapTo(State.current.player.locationId);
     else { const f = $('.map-expand', d.panelBody); if (f) moveFocus(f, was); }
     return mapExpanded;
+  }
+  /* The Map button and the M key: the Places tab's map, expanded (and
+     closed again if it is open). */
+  function toggleMapView() {
+    if (!State.current || State.muted || screen !== 'game') return false;
+    if (mapExpanded) return setMapExpanded(false);
+    if (tab !== 'places' || (!isMobile() && d.gameBody.classList.contains('panel-collapsed'))) openPanel('places');
+    else if (isMobile() && !d.gameBody.classList.contains('sheet-open')) openPanel('places');
+    return setMapExpanded(true);
   }
   /* Scroll the expanded map so a place sits in the middle of the view. */
   function panMapTo(id) {
@@ -47251,7 +49117,8 @@ const UI = (() => {
     editPerson: editPersonFromCommand, saveEdit, cancelEdit,
     openActions, closeActions, showTip, takeNotes, otherTab, continueLine, renderTitle, markUndo, sessionLine, restoreAction,
     MOCK_OFF, READ_ONLY_NOTICE, pendingNotes, showRecap, canAct, runAction, travel: confirmTravel, cancelQueued,
-    placeTypeLabel, placeLabel, placeUndo, expandedSize, effectText, compactComposer, runOn,
+    placeTypeLabel, placeLabel, placeUndo, expandedSize, effectText, compactComposer, runOn, toggleMapView, zoomMap,
+    get mapZoom() { return mapZoom; },
     // Wave 30: where someone stands, in words (the People card's chip and its standing block).
     stanceChip, personStanding,
     get status() { return { stage: status.stage, queued: status.queued, text: d.turnStatus && !d.turnStatus.hidden ? d.turnStatusText.textContent : '' }; },

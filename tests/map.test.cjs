@@ -75,15 +75,13 @@ s.test('the map shows every discovered place with its label, rings the current p
   for (const l of discovered) for (const x of l.exits) if (discovered.some(o => o.id === x)) pairs.add([l.id, x].sort().join('|'));
   assert.equal(m.roads.length, pairs.size, 'roads = unique exit pairs');
   assert.deepEqual(m.roads.slice().sort(), [...pairs].sort());
-  // Marker glyphs hint at the type: three shapes at most.
-  const glyphs = new Set(m.places.map(p => p.glyph));
-  assert.ok(glyphs.size <= 3 && [...glyphs].every(g => ['house', 'square', 'wedge'].includes(g)), 'glyphs: ' + [...glyphs]);
+  // Each place is drawn as what it is (its type picks the drawing; an unknown type is a house).
+  const DRAWINGS = ['gas', 'bar', 'motel', 'church', 'hall', 'pawn', 'street', 'trailers', 'trailer', 'landing', 'bighouse', 'bridge', 'cemetery', 'tower', 'lookout', 'signpost', 'apartment', 'farm', 'mill', 'grove', 'cabin', 'house'];
+  assert.ok(m.places.every(p => DRAWINGS.includes(p.glyph)), 'drawings: ' + m.places.map(p => p.glyph));
   const typeOf = id => st.locations.find(l => l.id === id).type;
-  for (const p of m.places) {
-    if (['marina', 'docks'].includes(typeOf(p.id))) assert.equal(p.glyph, 'wedge', p.id);
-    if (['gas', 'pawn'].includes(typeOf(p.id))) assert.equal(p.glyph, 'square', p.id);
-    if (['bar', 'church', 'motel'].includes(typeOf(p.id))) assert.equal(p.glyph, 'house', p.id);
-  }
+  const want = { marina: 'landing', docks: 'landing', gas: 'gas', pawn: 'pawn', bar: 'bar', church: 'church', motel: 'motel', police: 'hall', cemetery: 'cemetery', tower: 'tower', bridge: 'bridge', bighouse: 'bighouse', trailerpark: 'trailers', street: 'street', house: 'house' };
+  for (const p of m.places) if (want[typeOf(p.id)]) assert.equal(p.glyph, want[typeOf(p.id)], p.id);
+  assert.ok(new Set(m.places.map(p => p.glyph)).size >= 10, 'a different drawing for each kind of place');
   // Geometry: no road from exits enters the river, and every label is inside the map.
   const geo = await page.evaluate(() => {
     const svg = document.querySelector('.map-svg');

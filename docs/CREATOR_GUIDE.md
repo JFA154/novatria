@@ -672,7 +672,7 @@ of each field is in [Examples, by path](#examples-by-path).
 
 <!-- Written by node tests/guide-doc.cjs from Pack.SCHEMA in index.html; do not edit by hand (tests/run.cjs runs it with --check). -->
 
-Every field of pack format 1: 450 fields in 113 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
+Every field of pack format 1: 468 fields in 118 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
 
 #### `packFormat`: Pack format
 
@@ -799,6 +799,32 @@ A section. The town: its places, people, factions and what is going on. Needs `n
 - `world.map.labels[].x`: a number. **x**.
 - `world.map.labels[].y`: a number. **y**.
 - `world.map.labels[].anchor`: one of `start`, `middle`, `end`. **Anchor**.
+- `world.map.subtitle`: one line of text, up to 500 characters. **Subtitle**. The line under the town's name in the map's title scroll, such as "on the Lusk River".
+- `world.map.scale`: a section. **Scale bar**. The scale bar: how many map units long it is and what it says ("half a mile").
+- `world.map.scale.units`: a number, 10 to 400. **Map units**.
+- `world.map.scale.text`: one line of text, up to 500 characters. **Says**.
+- `world.map.areas`: a list of records. **Areas on the map**. Ground drawn on the map. A district is a named part of town that lights up when pointed at; woods, pines, fields, hills, marsh and yard fill their outline with trees, furrows, hills or reeds; a cliff is a line with its drop to the right of the way it is drawn.
+- `world.map.areas[]`: one record.
+- `world.map.areas[].name`: one line of text, up to 500 characters. **Name**.
+- `world.map.areas[].kind`: one of `district`, `woods`, `pines`, `fields`, `hills`, `cliff`, `marsh`, `yard`. **Kind**.
+- `world.map.areas[].d`: one line of text, up to 4,000 characters. **Outline**. An SVG path in map units ("M x,y L x,y ... Z"); a cliff's is an open line.
+- `world.map.areas[].note`: one line of text, up to 500 characters. **Note**. One line the player reads when they point at a district.
+- `world.map.areas[].label`: a section.
+- `world.map.areas[].label.x`: a number. **x**.
+- `world.map.areas[].label.y`: a number. **y**.
+- `world.map.areas[].label.rotate`: a number. **Rotate**.
+- `world.map.ways`: a list of records. **Roads with names**. Roads with a kind (highway, road, street, lane, track, or a boundary such as a state line) and, if it has one, a name written along it.
+- `world.map.ways[]`: one record.
+- `world.map.ways[].kind`: one of `highway`, `road`, `street`, `lane`, `track`, `boundary`. **Kind**.
+- `world.map.ways[].d`: one line of text, up to 4,000 characters. **Path**.
+- `world.map.ways[].name`: one line of text, up to 500 characters. **Name**.
+- `world.map.marks`: a list of records. **Small drawings**. Small drawings: a tree, a pine, a stand of trees, a boat, a fish camp, a rock, a sign, mailboxes, a dock, or a fish in the river.
+- `world.map.marks[]`: one record.
+- `world.map.marks[].kind`: one of `tree`, `pine`, `trees`, `boat`, `camp`, `rock`, `sign`, `mailboxes`, `dock`, `fish`. **Kind**.
+- `world.map.marks[].x`: a number. **x**.
+- `world.map.marks[].y`: a number. **y**.
+- `world.map.marks[].rotate`: a number. **Rotate**.
+- `world.map.marks[].label`: one line of text, up to 500 characters. **Label**.
 - `world.locations`: a list of records. **Places**.
 - `world.locations[]`: one record.
 - `world.locations[].id`: an id starting `loc_`. **Id**.
@@ -1330,8 +1356,26 @@ The labels and help above say what most fields are. These need more:
   map until visited). `away: true` is out of town: talked about, never gone
   to, with `distance` saying how far. `closedOn` lists the weekdays it is
   shut; `hours` must name them too. Exits go both ways. `map` places it on
-  the town map (an SVG in the map's own units; roads are drawn between
-  exits). `npcIdsBySchedule` is who is there in each of the four phases.
+  the town map (an SVG in the map's own units; the way between connected
+  places is drawn from the exits). The place is drawn as what its `type`
+  says (a `gas` station is a canopy over pumps, a `church` has a steeple, a
+  `motel` is an L of rooms; an unknown type is a house), coloured from its
+  own `description` (the first colour word, such as "a neat yellow house"
+  or "a brick ranch house", and words such as "two-story", "porch",
+  "carport", "columns" or "flag"). `npcIdsBySchedule` is who is there in
+  each of the four phases.
+- **`world.map`.** The drawn map: `river`, `bridges` and `riverLabel` as
+  before; `areas` are ground (a `district` the player can point at for its
+  name and `note`; `woods`, `pines`, `hills`, `marsh`, `fields` and a mown
+  `yard` filled with trees, hills, reeds, furrows or stripes; a `cliff` is
+  an open line with its drop on the right of the way it is drawn); `ways`
+  are roads with a kind (`highway`, `road`, `street`, `lane`, `track`, or a
+  `boundary` such as a state line) and a name written along them; `marks`
+  are small drawings (a boat, a fish camp, a lone tree, a fish in the
+  river); `subtitle` and `scale` go in the title scroll and the scale bar
+  of the large map. A town with `ways` draws the way between connected
+  places only from where the player is (a red dotted path) and from a place
+  pointed at; a town without them draws those ways as roads.
 - **`world.npcs[]`.** `presence` is `here` (scheduled, met in scenes),
   `away` (alive and elsewhere: `where` and `reach` say where and how) or
   `dead` (`died` and `buried`). A minor (under 18) is never a romance. The
@@ -1597,12 +1641,30 @@ starport writes credits after the number, which reads "40 cr":
   "river": "M0,226 C60,222 96,252 160,252 C224,252 280,232 360,244",
   "riverLabel": { "text": "Lusk River", "x": 186, "y": 255, "rotate": -3 },
   "bridges": ["M266,216 L270,266"],
-  "roads": ["M264,0 C262,22 254,38 250,56"],
-  "labels": [{ "text": "dry county", "x": 120, "y": 288 }]
+  "roads": [],
+  "labels": [],
+  "subtitle": "on the Lusk River, pop. 812",
+  "scale": { "units": 50, "text": "half a mile" },
+  "areas": [
+    { "name": "Riverside", "kind": "district", "d": "M10,96 C40,90 74,100 104,110 L148,108 L154,140 L152,168 L112,178 L70,172 L36,150 L10,128 Z", "note": "The white church on the slope above Front Street, its cemetery, the parsonage and the old Gentry house.", "label": { "x": 50, "y": 124 } },
+    { "name": "The Hill", "kind": "district", "d": "M18,0 L106,0 C110,26 104,56 94,88 L28,90 C20,62 16,30 18,0 Z", "note": "The Sturdivant place and the water tower above town.", "label": { "x": 12, "y": 52, "rotate": -90 } },
+    { "name": "pine woods", "kind": "pines", "d": "M140,-80 L500,-80 L500,64 C440,62 400,60 360,56 L286,46 L240,30 L200,26 C184,24 166,22 146,18 Z", "label": { "x": 330, "y": 14 } },
+    { "name": "the bluff", "kind": "cliff", "d": "M286,46 C300,48 314,48 330,50 C344,52 352,54 360,56", "label": { "x": 340, "y": 62 } }
+  ],
+  "ways": [
+    { "kind": "highway", "name": "State Highway", "d": "M236,0 C235,6 234,10 234,16 C233,22 222,22 212,24" },
+    { "kind": "track", "d": "M156,78 C162,64 170,52 177,44" },
+    { "kind": "boundary", "name": "state line", "d": "M0,226 C60,222 96,252 160,252 C224,252 280,232 360,244" }
+  ],
+  "marks": [
+    { "kind": "boat", "x": 112, "y": 236, "rotate": -12 },
+    { "kind": "fish", "x": 322, "y": 246, "rotate": -4 },
+    { "kind": "camp", "x": 348, "y": 196, "label": "fish camps" }
+  ]
 }
 ```
 
-A label's `anchor` (`start`, `middle` or `end`) sets which end of the text sits on its point; Low Water's labels all take the default.
+A free label in `labels` is `{ text, x, y, anchor }`, where `anchor` (`start`, `middle` or `end`) sets which end of the text sits on its point; `roads` is a list of plain paths drawn as roads. Low Water draws its map from `areas`, `ways` and `marks` and leaves `roads` and `labels` empty; a town of your own can use either, or both. An area or a way may run past the map's edge (the large map shows land beyond it); a mark and a label's point stay inside it.
 
 #### `world.locations[]` (Low Water's bar)
 

@@ -352,15 +352,41 @@ TOWN_DATA.map = {
   river: "M0,226 C...",                // optional: SVG path of the river's centre line
   riverWidth: 34,                      // optional (default 34)
   riverLabel: { text, x, y, rotate },  // optional; rotate in degrees
-  bridges: ["M266,216 L270,266"],      // optional: crossings drawn over the river
-  roads: ["M264,0 C..."],              // decorative only (the highway in and out)
-  labels: [{ text, x, y, anchor }]     // area labels; anchor start | middle | end
+  bridges: ["M266,216 L270,266"],      // optional: crossings drawn over the river (a truss from above)
+  roads: ["M264,0 C..."],              // decorative only: plain paths drawn as roads
+  labels: [{ text, x, y, anchor }],    // free labels; anchor start | middle | end
+  subtitle: "on the Lusk River, pop. 812",  // optional: under the town's name in the title scroll
+  scale: { units: 50, text: "half a mile" }, // optional: the scale bar
+  areas: [{ name, kind, d, note, label: { x, y, rotate } }], // ground: district | woods | pines | fields | hills | cliff | marsh | yard
+  ways: [{ kind, d, name }],           // roads: highway | road | street | lane | track | boundary; the name is written along it
+  marks: [{ kind, x, y, rotate, label }] // small drawings: tree | pine | trees | boat | camp | rock | sign | mailboxes | dock | fish
 };
 location.map = { x, y, label, anchor }; // label 1-3 words; anchor n | s | e | w: the label's side
 ```
 
-Roads between places come from `exits` (one per connected pair, a gentle
-curve toward open space, never into the river). Once `world.map` exists,
+Wave 40 (the drawn map; the owner: "a really good map, with areas that are highlighted, like a really really good one like dnd, with details", "played on a laptop so optimise accordingly"): the map is inked on parchment, in both themes
+(lamp-lit, darker parchment under the dark theme). The ground layer (the
+paper, district washes, woods and pines drawn tree by tree in rows, fields
+of furrows, hills, a cliff's hachures, the river with its banks lined,
+cased roads named along their length, the bridge's truss, the marks, the
+compass rose, and on the large map the title scroll and the scale bar) is
+built once per town and view and copied after; the places are drawn on
+every render, each as a small drawing picked by its `type` (`ART_TYPES`)
+and coloured from its own description. A district lights up when pointed
+at (a laptop), with a card giving its name, its note and the places known
+in it; a place pointed at shows its card and the ways to the places it
+connects to. At evening and night the ground darkens and the windows of
+open places light up. The expanded map on a laptop zooms (the wheel's
+notches or a pinch, + and -, 0, a double click, the zoom buttons) and pans
+by dragging; only the places are drawn again for a zoom. M (outside a
+field) and the top bar's Map button open and close it. A save of the
+built-in town from before the drawn map borrows the built-in pack's
+drawing (it is drawing only; the story never reads it).
+
+The ways between places come from `exits` (one per connected pair, a gentle
+curve toward open space, never into the river): drawn as roads in a town
+without `ways`, else as a red dotted path from where the player is (and an
+ink one from a place pointed at), hidden otherwise. Once `world.map` exists,
 the pack validator (`tests/validate-pack.cjs`; `validate-town.cjs` before wave 37) wants `map` on every location, inside the bounds,
 places at least 28 apart. A place without `map` (made in play, or a town
 without map data) goes beside its first mapped exit, else on a grid. People

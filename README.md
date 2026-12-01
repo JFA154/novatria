@@ -228,13 +228,51 @@ have (a fishing camp up the creek) is added the same way, at most one a turn
 and twelve a game. Walking to a place nobody has told you about yet says
 "You don't know where that is yet. Ask around." and spends nothing.
 
-Each label sits where it hides the fewest markers and other labels; where you
-are shows as a ring and a bold label. **Expand map** (phone and laptop) opens
-the map larger, over everything else, filling the screen below its bar: a
-phone covers it and pans (sideways held upright, up and down on its side), a
-laptop shows the whole town with land to the edges, and after a resize or a
-turn of the phone it is drawn again, centred on you (Close map or Escape to go
-back).
+**The map is drawn like a campaign map**, inked on parchment: woods drawn
+tree by tree, the pine woods on the bluff, the soybean fields, hill marks
+around the water tower and hachures along the bluff, the Lusk River with
+its banks lined, its current and a catfish under the water, the state line
+down its middle, the green truss of the old bridge, roads cased in ink and
+named along their length (the State Highway with its two switchbacks, the
+River Road, Front Street, the County Road), a compass rose and, on the
+large map, a title scroll ("Lockett's Ferry, on the Lusk River, pop. 812")
+and a scale bar. Every place is a small drawing of what it is: Pittman's
+canopy over its pumps, the Low Water's cinderblock and neon, the motor
+court's L of rooms, the church's leaning steeple, the brick Town Hall with
+its flag and patrol car, the Sturdivant house's eight columns, the water
+tower on its legs, the trailers round the Riverbend loop. A house takes
+its colour and shape from its own description (the yellow Overstreet
+house, the gray two-story Gentry house with its porch, the Pittmans' brick
+ranch house). The dark theme lays the same map out lamp-lit, on darker
+parchment.
+
+**Districts.** Five parts of the town are washed in their own colour with a
+dashed edge: Downtown, Riverside, Riverbend, The Hill and the dry county
+across the river. The one you are in shows a little stronger. With a mouse
+or trackpad, pointing at a district lights it up and a card gives its name,
+a line about it and the places you know in it.
+
+**Pointing at a place** (a mouse or trackpad) outlines it in red ink, turns its label red,
+shows the dotted ways to the places it connects to, and a card says what it
+is, whether it is open today, who you have seen there and that a click
+walks there. The ways from where you are always show, as a red dotted
+path. At evening and at night the map darkens and the windows of every
+place that is open light up.
+
+Each label sits where it hides the fewest drawings, other labels, district
+names and road names; where you are shows as a red ring that breathes and a
+bold label. **Expand map** (phone and laptop), the top bar's **Map** button
+(laptop) or **M** (anywhere but a field) opens the map larger, over
+everything else, filling the screen below its bar: a phone covers it and
+pans (sideways held upright, up and down on its side), a laptop shows the
+whole town with land to the edges, and after a resize or a turn of the
+phone it is drawn again, centred on you (Close map, Escape or M to go
+back). **On a laptop the large map zooms**: the mouse wheel or a pinch on
+the trackpad zooms about the pointer (two-finger scrolling pans), so do
+the **+** and **−** buttons and keys, a double click zooms in there, and
+**Fit** or **0** shows the whole town again; drag the map to move it. The
+labels grow a little as you zoom in; the drawing grows with the map.
+A game saved before the drawn map shows it too (it is drawing only).
 
 **Places tab.** Under the map, **Places you know** lists every place you have
 been or heard of, with what kind of place it is in words (Gas station, Trailer
