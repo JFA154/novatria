@@ -10494,10 +10494,16 @@ const Pack = (() => {
      them from the copy; iOS localStorage holds five envelopes near its 5 MB
      limit (wave 37, Creator Mode; plan decision C). The pack keeps them. */
   const STATIC_WORLD_KEYS = Object.freeze(['tables', 'grudgeTemplates', 'favourTemplates', 'law', 'gates']);
+  /* Wave 40, the drawn map: the map's drawing (its areas, ways and marks,
+     the title scroll's subtitle and the scale) never changes in play
+     either, and stays in the pack too; the map drawn reads it from the
+     game's own pack (UI mapSource). */
+  const STATIC_MAP_KEYS = Object.freeze(['areas', 'ways', 'marks', 'subtitle', 'scale']);
   // The mutable town a save carries: a deep copy of the world without the static keys.
   function townOf(world) {
     const out = deepCopy(world);
     if (isObj(out)) for (const k of STATIC_WORLD_KEYS) delete out[k];
+    if (isObj(out) && isObj(out.map)) for (const k of STATIC_MAP_KEYS) delete out.map[k];
     return out;
   }
   /* The preview pack when one is set (setPreview), else the running game's
@@ -11835,7 +11841,7 @@ const Pack = (() => {
   }
 
   return {
-    FORMAT, TOKEN_BUDGET, DEFAULTS, SCHEMA, STATIC_WORLD_KEYS, tokenEstimate, builtIn, current, setPreview, syncAliases, lookup, get, isBuiltIn,
+    FORMAT, TOKEN_BUDGET, DEFAULTS, SCHEMA, STATIC_WORLD_KEYS, STATIC_MAP_KEYS, tokenEstimate, builtIn, current, setPreview, syncAliases, lookup, get, isBuiltIn,
     // Wave 37, Creator Mode, milestone 5 (task M5-D): the eight content readers that replaced the old bindings.
     world: readWorld, tables: readTables, backgrounds: readBackgrounds, flaws: readFlaws, looseEnds: readLooseEnds,
     grudgeTemplates: readGrudges, favourTemplates: readFavours, goalPresets: readGoalPresets,
@@ -43681,12 +43687,22 @@ const UI = (() => {
     const same = Pack.isBuiltIn(s);
     const B = same && isObj(Pack.builtIn().world.map) ? Pack.builtIn().world.map : null;
     let map = t && isObj(t.map) ? t.map : B;
-    /* A save of the built-in town from before the drawn map (no areas and
-       no ways) is drawn with the built-in town's drawing: it is drawing
-       only, which the story never reads, and the places and the river are
-       where they were. */
-    if (B && map && map !== B && !Array.isArray(map.areas) && !Array.isArray(map.ways) && map.river === B.river) {
-      map = Object.assign({}, map, { roads: B.roads, labels: B.labels, subtitle: B.subtitle, scale: B.scale, areas: B.areas, ways: B.ways, marks: B.marks });
+    /* The drawing (areas, ways, marks, subtitle, scale) stays in the story
+       pack (Pack.townOf leaves it out of the save's town): it is read from
+       the game's own pack. A save of the built-in town from before the
+       drawn map is drawn with the built-in town's drawing, its places and
+       river being where they were (and the roads and labels go with it, so
+       nothing is drawn twice); it is drawing only, which the story never
+       reads. */
+    const drawn = m => isObj(m) && Pack.STATIC_MAP_KEYS.some(k => m[k] !== undefined);
+    if (map && !drawn(map)) {
+      let own = null;
+      try { const P = Pack.current(); own = P && isObj(P.world) && isObj(P.world.map) ? P.world.map : null; } catch (e) { own = null; }
+      const D = drawn(own) && own.river === map.river ? own : drawn(B) && B.river === map.river ? B : null;
+      if (D) {
+        map = Object.assign({}, map, { roads: D.roads, labels: D.labels });
+        for (const k of Pack.STATIC_MAP_KEYS) if (D[k] !== undefined) map[k] = D[k];
+      }
     }
     const coords = id => {
       const from = (t && Array.isArray(t.locations) ? t.locations.find(l => l.id === id) : null) || (same ? Pack.builtIn().world.locations.find(l => l.id === id) : null);

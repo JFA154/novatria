@@ -321,8 +321,10 @@ s.test('a save of the built-in town from before the drawn map is drawn with it; 
   }, OLD);
   assert.deepEqual(old, { zones: 5, deco: 0, routes: 'paths', saved: true }, 'drawn with the built-in drawing; the save itself unchanged');
   const other = await page.evaluate(() => {
+    // Another town: its own name, its own river, and nothing drawn but its old fields.
     delete Game.state.meta.packId;
     Game.state.meta.townName = 'Somewhere Else';
+    Game.State.town.map.river = 'M0,200 C120,212 240,192 360,206';
     Game.UI.renderPanel();
     const r = document.querySelector('.map-road:not(.deco)');
     return { zones: document.querySelectorAll('.map-zone').length, deco: document.querySelectorAll('.map-road.deco').length, routes: document.querySelector('.map-svg').dataset.routes, label: [...document.querySelectorAll('.map-area')].map(t => t.textContent), shown: getComputedStyle(r).strokeOpacity };

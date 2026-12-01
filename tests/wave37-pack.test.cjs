@@ -505,17 +505,21 @@ s.test('a fresh game\'s town copy leaves out the five static world keys and is o
     const town = Game.State.town;
     const world = JSON.parse(JSON.stringify(P.builtIn().world));
     for (const k of P.STATIC_WORLD_KEYS) delete world[k];
+    // Wave 40: the map's drawing stays in the pack too.
+    for (const k of P.STATIC_MAP_KEYS) delete world.map[k];
     return {
       keys: P.STATIC_WORLD_KEYS.slice(),
-      left: P.STATIC_WORLD_KEYS.filter(k => k in town),
+      left: P.STATIC_WORLD_KEYS.filter(k => k in town).concat(P.STATIC_MAP_KEYS.filter(k => k in town.map).map(k => 'map.' + k)),
+      mapKeys: P.STATIC_MAP_KEYS.slice(), mapInPack: P.STATIC_MAP_KEYS.filter(k => k in P.builtIn().world.map),
       town: JSON.parse(JSON.stringify(town)), world,
       stillInPack: P.STATIC_WORLD_KEYS.filter(k => k in P.builtIn().world),
       bytes: new TextEncoder().encode(JSON.stringify(Game.Storage.envelope('x'))).length
     };
   });
   assert.deepEqual(r.keys, ['tables', 'grudgeTemplates', 'favourTemplates', 'law', 'gates']);
-  assert.deepEqual(r.left, [], 'none of the five in the save\'s town');
+  assert.deepEqual(r.left, [], 'none of the five (nor the map\'s drawing) in the save\'s town');
   assert.deepEqual(r.stillInPack, r.keys, 'the pack keeps all five');
+  assert.deepEqual(r.mapInPack, r.mapKeys, 'and the map\'s drawing');
   assert.deepEqual(r.town, r.world, 'the town is the built-in world minus the five');
   assert.ok(r.bytes < 435000, 'the envelope is within 1,000 bytes of the pre-wave 433,657: ' + r.bytes);
 });
