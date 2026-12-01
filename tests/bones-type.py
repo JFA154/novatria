@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bones' embedded type: rebuilds the <style id="fonts"> block of index.html.
+"""Bones' embedded type: rebuilds the <style id="fonts"> block of bones.html.
 
 Not part of the tests and not a build step: the block is committed, and this is
 how it was made (run it only to add a letter or change a face).
@@ -72,12 +72,12 @@ def main():
         block += ('@font-face { font-family: "%s"; font-weight: %s; font-style: %s; font-display: swap; '
                   'src: url(data:font/woff2;base64,%s) format("woff2"); }\n' % (family, weight, style, base64.b64encode(data).decode()))
     block += '</style>\n'
-    page = os.path.join(ROOT, 'index.html')
+    page = os.path.join(ROOT, 'bones.html')
     html = open(page, encoding='utf8').read()
     a = html.index('<style id="fonts">')
     b = html.index('</style>', a) + len('</style>\n')
     open(page, 'w', encoding='utf8').write(html[:a] + block + html[b:])
-    print('%d faces, %d bytes of woff2, written into index.html' % (len(FACES), total))
+    print('%d faces, %d bytes of woff2, written into bones.html' % (len(FACES), total))
 
 
 if __name__ == '__main__':

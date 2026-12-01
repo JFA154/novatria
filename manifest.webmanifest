@@ -3,7 +3,7 @@
   "short_name": "Bones",
   "description": "Liar's dice at the Low Water. The math says one thing. Their face says another.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./bones.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

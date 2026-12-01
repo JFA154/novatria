@@ -1,4 +1,4 @@
-/* Bones' offline copy. index.html registers this worker; it keeps Bones' own files
+/* Bones' offline copy. bones.html registers this worker; it keeps Bones' own files
    (the page, its manifest and its icons) so the game opens with no network after
    one visit. It answers for those files only. Every other request (the other
    games on this site, the Anthropic API, anything on another origin) is left
@@ -8,21 +8,20 @@
    online; the cache is the fallback); the manifest and icons are cache-first.
    Change VERSION whenever these files change: the old caches are deleted. */
 'use strict';
-const VERSION = 'bones-v2';
+const VERSION = 'bones-v3'; // v3: Bones moved from index.html to bones.html (the town game is the front page)
 const SCOPE = self.registration.scope; // e.g. https://host/ or https://host/novatria/
 const CACHE = VERSION + ' ' + SCOPE;   // the scope in the name: two copies of the site on one origin keep apart
-const PAGE = 'index.html';
+const PAGE = 'bones.html';
 const FILES = [PAGE, 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const OWN = new Set(FILES.map(f => new URL(f, SCOPE).href));
 const PAGE_URL = new URL(PAGE, SCOPE).href;
 
-// The file a request is for, by path only (a ?query is ignored); the scope itself is the page. Null: not Bones'.
+// The file a request is for, by path only (a ?query is ignored). Null: not Bones' (the site's root is the town game's front page).
 function ownFile(request) {
   if (request.method !== 'GET') return null;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return null;
   const bare = url.origin + url.pathname;
-  if (bare === SCOPE) return PAGE_URL;
   return OWN.has(bare) ? bare : null;
 }
 

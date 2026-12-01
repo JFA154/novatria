@@ -1,5 +1,5 @@
 'use strict';
-/* Bones (index.html, the front page): the whole game in the browser. The rules engine has
+/* Bones (bones.html; the front page from 36531d4 until the town game was again, the owner: "get the rp game back to main"): the whole game in the browser. The rules engine has
    its own Node suite (tests/bones-engine.test.cjs); this one covers the page
    that plays it: the file alone from file:// with the network shut; no
    markup from strings and one fetch; the engine block the page runs is the
@@ -24,7 +24,7 @@ const vm = require('vm');
 const assert = require('assert/strict');
 const { suite, overflowReport, PHONE } = require('./helpers.cjs');
 
-const FILE = path.resolve(__dirname, '..', 'index.html');
+const FILE = path.resolve(__dirname, '..', 'bones.html');
 const URL = 'file://' + FILE;
 const HTML = fs.readFileSync(FILE, 'utf8');
 const s = suite('bones');

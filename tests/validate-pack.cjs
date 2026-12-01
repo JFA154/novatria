@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validates a Story Pack with the page's own validator (wave 37, Creator
 // Mode; plan decision B, "one validator, run in the page"): it opens
-// town.html in the installed Playwright's Chromium from file://, with every
+// index.html in the installed Playwright's Chromium from file://, with every
 // other request aborted, and evaluates Game.Pack.validate(pack, { profile }).
 // It runs the page rather than reading the content in a vm because the
 // editor checks a pack live with the same rules (Pack.SCHEMA's shape pass
@@ -22,7 +22,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = process.env.VALIDATE_FILE ? path.resolve(process.env.VALIDATE_FILE) : path.join(ROOT, 'town.html');
+const PAGE = process.env.VALIDATE_FILE ? path.resolve(process.env.VALIDATE_FILE) : path.join(ROOT, 'index.html');
 const args = process.argv.slice(2);
 const packFile = args.find(a => !a.startsWith('--') && a.endsWith('.json')) || null;
 const profileArg = (args.find(a => a.startsWith('--profile=')) || '').slice('--profile='.length);

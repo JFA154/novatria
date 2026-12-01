@@ -2,11 +2,15 @@
 
 Four games live here, each one self-contained HTML file with no build step.
 
-- **`index.html`: Bones** (the front page). Liar's dice at the Low Water:
-  a night of tables against the same fifty people, ones wild, with the
-  exact odds from your own dice on one side and each person's habits on
-  the other. Fully playable with no API key. See [Bones](#bones-indexhtml)
-  below.
+- **`index.html`: the one-town text RPG** (Lockett's Ferry), the front
+  page again (the owner: "get the rp game back to main"). Its title screen
+  links to the three games next door. Everything from the next heading down
+  to "Last Call" is about it.
+- **`bones.html`: Bones** (the front page before the town game took it
+  back). Liar's dice at the Low Water: a night of tables against the same
+  fifty people, ones wild, with the exact odds from your own dice on one
+  side and each person's habits on the other. Fully playable with no API
+  key. See [Bones](#bones-boneshtml) below.
 - **`lockin.html`: Lock-In** (the front page before Bones; the owner: "make
   lock-in the front page"). A detective game at the Low Water: something
   has been done, one of the people Loretta kept back did it, and you
@@ -16,10 +20,6 @@ Four games live here, each one self-contained HTML file with no build step.
   hidden-role table game of lying and deduction in the same bar with the
   same fifty people, with Claude at every other seat. Bones' and Lock-In's
   first screens link to it. See [Last Call](#last-call-lastcallhtml) below.
-- **`town.html`: the one-town text RPG** (Lockett's Ferry). It is kept here,
-  whole and tested, but hidden for now: nothing on the front page links to
-  it. Open the file directly to play it. Everything from the next heading
-  down to "Last Call" is about it.
 
 # One-Town Text RPG: Lockett's Ferry
 
@@ -36,7 +36,7 @@ and the town's story reaches an ending by the third week.
 
 ## How to play
 
-1. Open `town.html` in a browser. It is one self-contained file, so it works
+1. Open `index.html` in a browser (the site's front page). It is one self-contained file, so it works
    straight from disk (`file://`) or from any static host. No build step, no
    server.
 2. **New game** first asks how you want to play, until you have chosen:
@@ -1677,7 +1677,7 @@ first turn. See Creator Mode.
 
 Behind the scenes a save carries `state.meta.rulesVersion` (11 now; a save
 without it reads as 1). The steps that bring a game up to date are listed in
-`Upgrade.MIGRATIONS` in `town.html`.
+`Upgrade.MIGRATIONS` in `index.html`.
 
 The bookkeeper's reply format gained three fields with this change (people
 hurt, arrested, gone or dead; memories a turn settled; obligations met). Since
@@ -1774,7 +1774,7 @@ quoting the sentence each value came from, and invents nothing.
   budget. Drafts save themselves on the device; Save puts the pack in the
   Library.
 - **Two packs.** Low Water, built in (`packs/low-water.json`, inlined into
-  `town.html` by `node tests/pack-inline.cjs`), and a starport sample,
+  `index.html` by `node tests/pack-inline.cjs`), and a starport sample,
   `packs/starport.json`, a second, smaller story (credits after the number,
   a security chief for the law, a brig), shipped as a file to import so the
   page stays its size.
@@ -1807,7 +1807,7 @@ ends and goal suggestions). There are two ways to change it.
   with the editor (see Creator Mode and `docs/CREATOR_GUIDE.md`). Export it
   to keep it as a file. The built-in story itself never changes in the app.
 - **By hand, for the built-in story**: edit `packs/low-water.json`, never the
-  copy in `town.html`; `node tests/pack-inline.cjs` inlines it into the page
+  copy in `index.html`; `node tests/pack-inline.cjs` inlines it into the page
   (CI runs it with `--check`, which fails when the two differ), and `node
   tests/validate-pack.cjs` validates it (`node tests/validate-pack.cjs
   my-pack.json` validates any pack file).
@@ -2373,9 +2373,10 @@ What it showed:
 `ANTHROPIC_API_KEY=… node tests/probe-lockin.cjs [model] [seed]` plays that
 live case again and says what held (not part of `run.cjs`).
 
-## Bones (`index.html`)
+## Bones (`bones.html`)
 
-The front page. Liar's dice at the Low Water, against the same fifty people
+Next door to the town game (the front page until the town game took it
+back; a link on the town game's title screen). Liar's dice at the Low Water, against the same fifty people
 as Last Call and Lock-In. Everyone shakes a cup of dice and looks only under
 their own. A bid says "at least this many of a face, in all the cups
 together"; **ones are wild** (a 1 counts as any face bid). On your turn you
@@ -3044,7 +3045,8 @@ been visited once.
   (and a key); the game does not.
 - **It needs https.** Installing and the offline copy only work when the
   site is served over https (or `localhost`), as GitHub Pages serves it,
-  from the site's root or a sub-path. Opening `index.html` straight from
+  from the site's root or a sub-path; the home-screen app opens `bones.html`
+  (the site's root is the town game). Opening `bones.html` straight from
   the disk (`file://`) plays as before but cannot install or work offline,
   and shows no install line.
 - What it adds: `manifest.webmanifest`, `sw.js` and `icons/` (192 and 512,
@@ -3059,7 +3061,7 @@ been visited once.
   cannot vibrate from a web page, so they show no switch).
 
 **Tests.** `node tests/bones-engine.test.cjs` (97 tests, Node only, no
-browser) loads the engine block from `index.html` into `vm` and checks the
+browser) loads the engine block from `bones.html` into `vm` and checks the
 rules exactly: determinism and the JSON round trip, the view hiding what it
 must, every call and its money, every house rule, the Count against brute
 force (Loaded Six included), the bluff line and the Book, the tells by kind
@@ -3221,7 +3223,7 @@ fails it with a message saying so; the CI checkout fetches it all).
 - `wave22-appointments`, `wave25-arrivals` and `wave26-objectives` for
   meetings kept, narrated arrivals and the Objectives tab (main's own wave
   26, built alongside the relationship branch's);
-- `bones-engine` and `bones` for Bones (`index.html`): the rules engine in
+- `bones-engine` and `bones` for Bones (`bones.html`): the rules engine in
   Node (`vm`, no browser), and the page played through its buttons on a
   phone. See Bones above for what each covers.
 - `lockin` for Lock-In (`lockin.html`): the page alone with the network

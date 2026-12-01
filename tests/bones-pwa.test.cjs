@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 'use strict';
-/* Bones on a phone (index.html, manifest.webmanifest, sw.js, icons/): the page
+/* Bones on a phone (bones.html, manifest.webmanifest, sw.js, icons/): the page
    served over http from localhost (a secure context, as https is) by a tiny
    static server on this checkout, at the root and under a sub-path
    (/novatria/, as a project site is). The manifest parses and its icons load
    at their sizes; the worker registers and takes control; after one visit the
    page reloads and plays a whole night with the network cut and the server
-   gone; the other three games always come from the network, never from the
-   worker; requests to another origin and to the Anthropic API pass the worker
+   gone; the other three games (and the site's root, the town game's front
+   page since the owner's "get the rp game back to main") always come from
+   the network, never from the worker; requests to another origin and to the Anthropic API pass the worker
    by; from file:// and in a sandboxed frame nothing is registered, nothing is
    logged and there is no install row; the install row itself (the browser's
    prompt, the iOS hint, nothing once installed); the Vibration switch.
@@ -19,8 +20,9 @@ const assert = require('assert/strict');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const OTHERS = ['lockin.html', 'lastcall.html', 'town.html'];
-const OWN = ['index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+// The other games' pages, and the site's root ('', the folder itself), which is the town game's front page (index.html), not Bones'.
+const OTHERS = ['lockin.html', 'lastcall.html', 'index.html', ''];
+const OWN = ['bones.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const PHONE = { width: 390, height: 780 };
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json' };
@@ -124,7 +126,7 @@ test('the manifest parses, says what it should with relative URLs, and its icons
     assert.equal(`${size.w}x${size.h}`, icon.sizes, icon.src);
   }
   // Chrome's own reading of it, from the page's <link rel="manifest">.
-  const page = await open(t, srv.origin + '/index.html');
+  const page = await open(t, srv.origin + '/bones.html');
   const cdp = await page.context().newCDPSession(page);
   const got = await cdp.send('Page.getAppManifest');
   assert.equal(got.url, srv.origin + '/manifest.webmanifest');
@@ -137,7 +139,7 @@ test('the manifest parses, says what it should with relative URLs, and its icons
 // ===================================================================== the worker
 test('the worker registers, takes control and keeps exactly Bones’ own files; no errors, no CSP violations', async t => {
   const srv = t.server = await serve();
-  const page = await open(t, srv.origin + '/index.html');
+  const page = await open(t, srv.origin + '/bones.html');
   await controlled(page);
   const info = await page.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
@@ -156,7 +158,7 @@ test('the worker registers, takes control and keeps exactly Bones’ own files; 
 
 test('after one visit the page reloads with the network cut and the server gone, and a whole night plays', async t => {
   const srv = t.server = await serve();
-  const page = await open(t, srv.origin + '/index.html', { init: RETURNING });
+  const page = await open(t, srv.origin + '/bones.html', { init: RETURNING });
   await controlled(page);
   await srv.close(); t.server = null;
   await page.context().setOffline(true);
@@ -171,8 +173,8 @@ test('after one visit the page reloads with the network cut and the server gone,
   for (let i = 0; i < 4000 && ph !== 'over'; i++) ph = await page.evaluate(STEP);
   assert.equal(ph, 'over', 'the night ends');
   assert.ok(await page.isVisible('#btn-again'), 'the end screen');
-  // The start URL (the folder) opens offline too.
-  await page.goto(srv.origin + '/');
+  // The start URL (bones.html, as the home screen opens it) opens offline too.
+  await page.goto(srv.origin + '/bones.html?from=home');
   await page.waitForFunction(() => window.Game && window.Game.App);
   assert.deepEqual(await problems(page), []);
 });
@@ -180,15 +182,15 @@ test('after one visit the page reloads with the network cut and the server gone,
 test('a new page arrives as soon as the player is online (network first), and the cache follows it', async t => {
   const marker = '<!-- a newer Bones -->';
   const srv = t.server = await serve();
-  const page = await open(t, srv.origin + '/index.html');
+  const page = await open(t, srv.origin + '/bones.html');
   await controlled(page);
   await srv.close();
-  // The same port, a newer index.html.
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace('</body>', marker + '\n</body>');
+  // The same port, a newer bones.html.
+  const html = fs.readFileSync(path.join(ROOT, 'bones.html'), 'utf8').replace('</body>', marker + '\n</body>');
   const port = srv.port;
   const s2 = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x');
-    if (u.pathname === '/index.html' || u.pathname === '/') { res.writeHead(200, { 'content-type': TYPES['.html'], 'cache-control': 'no-cache' }); return res.end(html); }
+    if (u.pathname === '/bones.html') { res.writeHead(200, { 'content-type': TYPES['.html'], 'cache-control': 'no-cache' }); return res.end(html); }
     const file = path.join(ROOT, u.pathname);
     if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' }); res.end(fs.readFileSync(file));
@@ -197,7 +199,7 @@ test('a new page arrives as soon as the player is online (network first), and th
   t.server = { close: () => new Promise(r => { s2.closeAllConnections(); s2.close(() => r()); }) };
   await page.reload();
   await page.waitForFunction(() => window.Game && window.Game.App);
-  const resp = await page.evaluate(async () => (await (await caches.open((await caches.keys())[0])).match('index.html')).text());
+  const resp = await page.evaluate(async () => (await (await caches.open((await caches.keys())[0])).match('bones.html')).text());
   assert.ok(resp.includes(marker), 'the cache holds the newer page');
   assert.ok((await page.content()).includes(marker), 'the page shown is the newer one');
   assert.deepEqual(await problems(page), []);
@@ -205,7 +207,7 @@ test('a new page arrives as soon as the player is online (network first), and th
 
 test('the other three games come from the network every time, never from the worker, and are never kept', async t => {
   const srv = t.server = await serve();
-  const page = await open(t, srv.origin + '/index.html');
+  const page = await open(t, srv.origin + '/bones.html');
   await controlled(page);
   for (const g of OTHERS) {
     for (let n = 0; n < 2; n++) {
@@ -217,7 +219,7 @@ test('the other three games come from the network every time, never from the wor
     }
   }
   // Back on Bones, still controlled; nothing of theirs in any cache.
-  await page.goto(srv.origin + '/index.html');
+  await page.goto(srv.origin + '/bones.html');
   await controlled(page);
   const urls = await page.evaluate(async () => { const out = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) out.push(r.url); return out; });
   for (const g of OTHERS) assert.ok(!urls.some(u => u.endsWith('/' + g)), g + ' is not cached');
@@ -231,7 +233,7 @@ test('requests to another origin and to the Anthropic API pass the worker by; Bo
   // A probe page in the worker's scope, with no CSP of its own, so it can ask another origin at all.
   const srv = t.server = await serve({ '/probe.html': [TYPES['.html'], '<!doctype html><title>probe</title><script>window.Game = { App: {} };</script>'] });
   t.extra = other;
-  const page = await open(t, srv.origin + '/index.html');
+  const page = await open(t, srv.origin + '/bones.html');
   await controlled(page);
   let apiSeen = 0;
   await page.route('https://api.anthropic.com/**', route => { apiSeen++; return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
@@ -258,7 +260,7 @@ test('requests to another origin and to the Anthropic API pass the worker by; Bo
 
 // ===================================================================== where it must stay quiet
 test('from file:// nothing is registered, nothing is logged, and there is no install row', async t => {
-  const page = await open(t, 'file://' + path.join(ROOT, 'index.html'), { init: () => { window.__regs = 0; try { const r = ServiceWorkerContainer.prototype.register; ServiceWorkerContainer.prototype.register = function () { window.__regs++; return r.apply(this, arguments); }; } catch (e) { /* none on file:// */ } } });
+  const page = await open(t, 'file://' + path.join(ROOT, 'bones.html'), { init: () => { window.__regs = 0; try { const r = ServiceWorkerContainer.prototype.register; ServiceWorkerContainer.prototype.register = function () { window.__regs++; return r.apply(this, arguments); }; } catch (e) { /* none on file:// */ } } });
   await page.waitForTimeout(600);
   assert.equal(await page.evaluate(() => window.__regs), 0);
   assert.equal(await page.$('#home-install'), null, 'no install row at all');
@@ -270,8 +272,8 @@ test('from file:// nothing is registered, nothing is logged, and there is no ins
 
 test('in a sandboxed frame, and in a same-origin frame, nothing is registered or logged and there is no install row', async t => {
   const srv = t.server = await serve({
-    '/frame-sandboxed.html': [TYPES['.html'], '<!doctype html><title>host</title><iframe sandbox="allow-scripts" src="/index.html" style="width:390px;height:700px"></iframe>'],
-    '/frame-same.html': [TYPES['.html'], '<!doctype html><title>host</title><iframe sandbox="allow-scripts allow-same-origin" src="/index.html" style="width:390px;height:700px"></iframe>']
+    '/frame-sandboxed.html': [TYPES['.html'], '<!doctype html><title>host</title><iframe sandbox="allow-scripts" src="/bones.html" style="width:390px;height:700px"></iframe>'],
+    '/frame-same.html': [TYPES['.html'], '<!doctype html><title>host</title><iframe sandbox="allow-scripts allow-same-origin" src="/bones.html" style="width:390px;height:700px"></iframe>']
   });
   for (const host of ['/frame-sandboxed.html', '/frame-same.html']) {
     const page = await open(t, null);
@@ -290,7 +292,7 @@ test('in a sandboxed frame, and in a same-origin frame, nothing is registered or
 test('the install row: the browser’s prompt as a button, nothing before it or after it is used, nothing once installed', async t => {
   const srv = t.server = await serve();
   for (const theme of ['dark', 'parchment']) {
-    const page = await open(t, srv.origin + '/index.html', { init: new Function(`try { localStorage.setItem('novatria.bones.settings', JSON.stringify({ v: 1, theme: '${theme}' })); } catch (e) {}`) });
+    const page = await open(t, srv.origin + '/bones.html', { init: new Function(`try { localStorage.setItem('novatria.bones.settings', JSON.stringify({ v: 1, theme: '${theme}' })); } catch (e) {}`) });
     await controlled(page);
     const row = await page.$('#home-install');
     assert.ok(row, 'the row is in the page');
@@ -331,7 +333,7 @@ test('the install row: the browser’s prompt as a button, nothing before it or 
 test('the install row on iOS Safari: a one-line hint (Share, then Add to Home Screen); none when already on the home screen', async t => {
   const srv = t.server = await serve();
   const ios = { userAgent: IPHONE_UA, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
-  const page = await open(t, srv.origin + '/index.html', { context: ios });
+  const page = await open(t, srv.origin + '/bones.html', { context: ios });
   const hint = await page.waitForSelector('#install-hint', { state: 'visible' });
   const text = await hint.textContent();
   assert.match(text, /Share/);
@@ -343,15 +345,15 @@ test('the install row on iOS Safari: a one-line hint (Share, then Add to Home Sc
   }
   assert.deepEqual(await problems(page), []);
   // Opened from the home screen (navigator.standalone): nothing.
-  const inApp = await open(t, srv.origin + '/index.html', { context: ios, init: () => { Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }); } });
+  const inApp = await open(t, srv.origin + '/bones.html', { context: ios, init: () => { Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }); } });
   await inApp.waitForTimeout(300);
   assert.equal(await inApp.isVisible('#home-install'), false);
   // Chrome on iOS is not Safari: no hint (its own menu differs).
-  const crios = await open(t, srv.origin + '/index.html', { context: Object.assign({}, ios, { userAgent: IPHONE_UA.replace('Version/18.1', 'CriOS/131.0.0.0') }) });
+  const crios = await open(t, srv.origin + '/bones.html', { context: Object.assign({}, ios, { userAgent: IPHONE_UA.replace('Version/18.1', 'CriOS/131.0.0.0') }) });
   await crios.waitForTimeout(300);
   assert.equal(await crios.isVisible('#home-install'), false);
   // A desktop browser that never offers to install: nothing.
-  const desk = await open(t, srv.origin + '/index.html');
+  const desk = await open(t, srv.origin + '/bones.html');
   await controlled(desk);
   assert.equal(await desk.isVisible('#home-install'), false);
 });
@@ -360,7 +362,7 @@ test('installed (display-mode standalone): no install row even when the browser 
   const srv = t.server = await serve();
   // Chromium here cannot be launched as an installed app, so the one query the page asks is answered as an installed app's would be.
   const page = await open(t, null, { init: () => { const mm = window.matchMedia.bind(window); window.matchMedia = q => (/display-mode:\s*standalone/.test(q) ? mm('all') : mm(q)); } });
-  await page.goto(srv.origin + '/index.html');
+  await page.goto(srv.origin + '/bones.html');
   await page.waitForFunction(() => window.Game && window.Game.App);
   assert.equal(await page.evaluate(() => matchMedia('(display-mode: standalone)').matches), true);
   await page.evaluate(() => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = () => Promise.resolve(); e.userChoice = Promise.resolve({ outcome: 'dismissed' }); window.dispatchEvent(e); });
@@ -370,7 +372,7 @@ test('installed (display-mode standalone): no install row even when the browser 
   const fill = await page.evaluate(() => ({ app: document.getElementById('app').getBoundingClientRect().height, vh: innerHeight, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   assert.equal(Math.round(fill.app), fill.vh);
   assert.ok(fill.sw <= fill.cw);
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'bones.html'), 'utf8');
   for (const s of ['--sat: env(safe-area-inset-top, 0px);', '--sab: env(safe-area-inset-bottom, 0px);', '#app { height: 100%; height: 100dvh; }', 'viewport-fit=cover']) assert.ok(html.includes(s), s);
   assert.deepEqual(await problems(page), []);
 });
@@ -378,7 +380,7 @@ test('installed (display-mode standalone): no install row even when the browser 
 // ===================================================================== a sub-path
 test('served from a sub-path (/novatria/): worker scope, manifest, icons and the offline reload all resolve there', async t => {
   const srv = t.server = await serve();
-  const page = await open(t, srv.origin + '/novatria/', { init: RETURNING });
+  const page = await open(t, srv.origin + '/novatria/bones.html', { init: RETURNING });
   await controlled(page);
   const info = await page.evaluate(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
@@ -394,14 +396,14 @@ test('served from a sub-path (/novatria/): worker scope, manifest, icons and the
   const m = await cdp.send('Page.getAppManifest');
   assert.deepEqual(m.errors, []);
   const parsed = JSON.parse(m.data);
-  assert.equal(new URL(parsed.start_url, m.url).href, srv.origin + '/novatria/');
+  assert.equal(new URL(parsed.start_url, m.url).href, srv.origin + '/novatria/bones.html');
   assert.equal(new URL(parsed.scope, m.url).href, srv.origin + '/novatria/');
   for (const i of parsed.icons) assert.ok(srv.hits.includes(new URL(new URL(i.src, m.url).href).pathname), i.src + ' fetched under /novatria/');
   assert.ok(!srv.hits.some(h => /^\/(sw\.js|manifest\.webmanifest|icons\/)/.test(h)), 'nothing asked for at the root');
-  // Offline at the start URL and at index.html.
+  // Offline at the start URL (bones.html), with and without a query.
   await srv.close(); t.server = null;
   await page.context().setOffline(true);
-  for (const u of ['/novatria/', '/novatria/index.html', '/novatria/index.html?from=home']) {
+  for (const u of ['/novatria/bones.html', '/novatria/bones.html?from=home']) {
     await page.goto(srv.origin + u);
     await page.waitForFunction(() => window.Game && window.Game.App);
     assert.ok(await page.isVisible('#btn-sit') || await page.isVisible('#btn-daily'), u + ' plays');
@@ -422,7 +424,7 @@ test('vibration: its own switch where the phone can vibrate; off by default with
     return page.evaluate(() => window.__buzz.length);
   };
   // Reduced motion, never chosen: Off, and silent in play.
-  const calm = await open(t, srv.origin + '/index.html', { init: record });
+  const calm = await open(t, srv.origin + '/bones.html', { init: record });
   assert.equal(await calm.getAttribute('#l-vibrate', 'id'), 'l-vibrate');
   assert.equal(await calm.getAttribute('[aria-labelledby="l-vibrate"] button[aria-pressed="true"]', 'aria-pressed') && await calm.textContent('[aria-labelledby="l-vibrate"] button[aria-pressed="true"]'), 'Off');
   assert.equal(await play(calm), 0, 'no vibration under reduced motion');
@@ -432,7 +434,7 @@ test('vibration: its own switch where the phone can vibrate; off by default with
   assert.equal(await calm.evaluate(() => localStorage.getItem('novatria.bones.vibrate')), 'on');
   assert.ok(await play(calm) > 0, 'it buzzes once switched on');
   // No reduced motion: On by default; Off silences it, with the sound left on.
-  const lively = await open(t, srv.origin + '/index.html', { init: record, context: { reducedMotion: 'no-preference' } });
+  const lively = await open(t, srv.origin + '/bones.html', { init: record, context: { reducedMotion: 'no-preference' } });
   assert.equal(await lively.textContent('[aria-labelledby="l-vibrate"] button[aria-pressed="true"]'), 'On');
   assert.ok(await play(lively) > 0);
   await lively.evaluate(() => Game.App.home());
@@ -443,7 +445,7 @@ test('vibration: its own switch where the phone can vibrate; off by default with
   for (let i = 0; i < 40; i++) await lively.evaluate(STEP);
   assert.equal(await lively.evaluate(() => window.__buzz.length), 0, 'switched off: no vibration');
   // Where there is no vibration at all (iOS), no switch.
-  const none = await open(t, srv.origin + '/index.html', { init: () => { delete Navigator.prototype.vibrate; } });
+  const none = await open(t, srv.origin + '/bones.html', { init: () => { delete Navigator.prototype.vibrate; } });
   assert.equal(await none.$('#l-vibrate'), null);
   for (const p of [calm, lively, none]) assert.deepEqual(await problems(p), []);
 });

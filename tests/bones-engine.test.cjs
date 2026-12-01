@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /* Bones engine tests: Node only, no browser. Extracts the engine block from
-   index.html by its markers, runs it in vm, and checks the rules exactly.
+   bones.html by its markers, runs it in vm, and checks the rules exactly.
    Most rule tests rig a table: S is plain JSON, so a test can set the cups and
    the bids in front of you, then act and read the events.
    Usage: node tests/bones-engine.test.cjs   (or node tests/run.cjs bones-engine) */
@@ -10,7 +10,7 @@ const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
 
-const HTML = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+const HTML = fs.readFileSync(path.resolve(__dirname, '..', 'bones.html'), 'utf8');
 const BEGIN = '/* ==BONES:ENGINE:BEGIN== */', END = '/* ==BONES:ENGINE:END== */';
 const BLOCK = HTML.slice(HTML.indexOf(BEGIN), HTML.indexOf(END) + END.length);
 function loadEngine() { const ctx = vm.createContext({}); vm.runInContext(BLOCK, ctx, { filename: 'bones-engine.js' }); return ctx.Game.Engine; }
