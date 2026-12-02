@@ -357,13 +357,12 @@ TOWN_DATA.map = {
   labels: [{ text, x, y, anchor }],    // free labels; anchor start | middle | end
   subtitle: "on the Lusk River, pop. 812",  // optional: under the town's name in the title scroll
   scale: { units: 50, text: "half a mile" }, // optional: the scale bar
-  areas: [{ name, kind, d, note, label: { x, y, rotate, path } }], // ground: district | woods | pines | fields | hills | cliff | marsh | yard | rock | water | ash | deadwood | paved; label.path: an SVG path the name follows (wave 41)
+  areas: [{ name, kind, d, note, height, roofs, label: { x, y, rotate, path } }], // ground: district | woods | pines | fields | hills | cliff | marsh | yard | rock | water | ash | deadwood | paved; label.path: an SVG path the name follows (wave 41); height: a plate's cliff, how far its face runs in (wave 42); roofs: a district's stuff on the lit map, slate | tile | lead | shale | rust | thatch | pale (wave 42)
   ways: [{ kind, d, name }],           // roads: highway | road | street | lane | track | boundary | wall | stair | tunnel | canal; the name is written along it
   marks: [{ kind, x, y, rotate, label }], // small drawings: tree | pine | trees | boat | camp | rock | sign | mailboxes | dock | fish | gate | lamp
   weather,                             // wave 41: ash | snow | rain, drifting over the whole map
-  fabric: { blocks, yards, parks,      // wave 41: the town house by house (SVG paths of closed shapes)
-            streets: [{ w, d }],       //   lanes by width
-            buildings: [{ kind, d }],  //   footprints: house | rich | poor | work | civic | temple | stall
+  style,                               // wave 42: ink (the default) | plate
+  fabric: { buildings: [{ kind, zone, d }], // waves 41, 42: the town house by house: footprints (one SVG path of closed shapes) by kind (house | rich | poor | work | civic | temple | stall) and district (zone: its name)
             trees: [x, y, x, y, ...] }
 };
 location.map = { x, y, label, anchor }; // label 1-3 words; anchor n | s | e | w: the label's side
@@ -456,6 +455,84 @@ street for each pair, kept every building, street, yard and park inside the
 crater (classed by district and use), seated each place near its old spot on
 a cleared plot, and named the districts round the rim. Only the geometry
 ships; the generator's code and artwork do not.
+
+Wave 42 (the owner, of that map: "i like the layout but graphics is bad",
+"do not keep anything from the old drawing, do it from scratch", "there is
+a lot of stuff going on and it doesn't make it look good", "make it have 2d
+and 3d, 3d will look beautiful, not basic and not too much", "More
+impressive!"): the Hollow's map keeps its plan and nothing of its drawing.
+`world.map.style: "plate"` hands the whole base to `UI.plateBase`, and a
+plate with a town on it (`fabric`) is drawn **lit** where WebGL is to be had
+(`UI.litMap`: `MW.can()`, once; `window.NOVATRIA_NO_GL` or a lost context
+gives the plain plate).
+
+- **The lit town (`MW`, in the UI module; WebGL 1 by hand, no libraries).**
+  `MW.load(key, make)` builds one world from the map's own data and keeps it
+  until the key changes (the story, the town, its size, its counts):
+  one mesh (15 floats a point: place, normal, colour, a wall's window grid
+  or a roof's courses, and a material with a random, a district and a
+  "how lit"); the ground and the crater in one skin from a height function
+  (`ground(x, z)`: the floor, a sheer face, two broken benches, gullies, the
+  ash lands beyond, and the breach where a `rockfall` place stands; the wall
+  stands `height` times three); every `fabric.buildings` footprint as walls
+  and a roof (pitched on four sides, hipped otherwise; height by kind, stuff
+  by the district's `roofs`: `TONES`); the trees; `wall` ways with merlons
+  and a tower at each turn; `gate`, `lamp` and `boat` marks; a `stair` laid
+  on the rock; `water` areas triangulated; and for each place a building of
+  its own kind (`LM`: the plate's glyph keys, `PT_KEYS`), stone with a red
+  roof. Two maps are painted on 2D canvases and sampled by where a point
+  stands: the ground's colours (district tints, worn ground round every
+  house, paved squares, tracks, the dark every building sits in, the mere's
+  bed) and the lamplight (every lamp, door light, forge and the ward, added
+  up). The lamps themselves are point sprites; ash is 900 falling points.
+- **The light.** `SKY[phase]` (morning, afternoon, evening, night) gives the
+  sun's bearing and height, its colour, the sky's and the ground's, the
+  haze, how many windows are lit, how strong the lamps and the ward. The sun
+  keeps to the north of the sky so that from above the light falls from the
+  top and the crater reads as a hollow. A 2048 shadow map (depth packed into
+  RGBA, nine taps) is drawn once for each part of the day. The main shader:
+  hemisphere light, the sun with its shadow, lamplight from the painted map
+  (falling off with height), the ward as a point light, windows counted out
+  on each wall and lit by a hash against the hour, strata and fluting on the
+  rock with ash on its ledges, water with a rippled normal that mirrors the
+  sun, the ward and the lamps. Then the print: what glows is spread (two
+  blurs), the tones are set (a filmic curve, a cool shade, a vignette, a
+  little grain), and in 3D the far and the near go soft.
+- **2D.** The kept canvas (`canvas.mw-canvas`, `aria-hidden`) is the first
+  child of `.map-canvas`, under the SVG, which keeps only what lies over the
+  picture (`plateBase(..., lit)`: the districts to point at, their names
+  round the rim, the title, north and the scale, the tunnels; `litArt` gives
+  each place a pin the same size at every zoom, and its building's box for
+  the name). `UI.litTick` (one `requestAnimationFrame` loop, begun by
+  `litKick` from `renderMap`, ended when the canvas leaves the page) sets
+  the canvas over the part of the sheet the view shows (80px more each way,
+  never more than four million points), works out that part in map units
+  from the SVG's viewBox, and draws: at once when anything changed, and
+  every third frame otherwise for the lamps' flicker and the water. A
+  district pointed at lights its roofs (`MW.S.hot`).
+- **3D** (`UI.model3d`, the expanded map's second view; `.map-view-btn`):
+  the same canvas on a stage (`.map-3d`), a camera that comes down from
+  straight above and then turns slowly until touched (`LIT.goal`, eased), a
+  drag to turn, the wheel, a pinch, + and - to come nearer, Fit to begin
+  again. The near wall sinks out of the eye's way (in the vertex shader),
+  the ward has a beam, where the player stands a thin gold light. The
+  places' names are buttons set over their buildings each frame
+  (`litLabels`; the nearer hides the further where they would cross; a name
+  pressed is `mapTap`, and the chip is the map's).
+- **Slow machines.** Frames that come late make the picture smaller
+  (`LIT.q`), then still (`LIT.still`: drawn only when something changes);
+  reduced motion is still from the start, and 3D then neither swoops nor
+  turns by itself.
+- **The plain plate** (no WebGL): `plateBase` draws the same plan in one ink
+  (`plateCrag` the crater as a hatched ring with its shadow, `drawFabric`
+  the buildings as solid shapes by kind and district, `plateWays`,
+  `plateMark`, `plateArt` each place's plan in the second ink), dark on bone
+  paper by day under the parchment theme and pale on black after dark and
+  under the dark theme. `fabric` lost its `blocks`, `yards`, `parks` and
+  `streets` (the buildings alone draw the town; the streets are the ground
+  between them) and its buildings gained `zone`.
+- `Game.UI.mapLit` (tests): whether the lit map is on, its view, its camera
+  and `sample()`, the brightness of the picture drawn now.
 
 `State.apply(diff)` is the only writer. It accepts the bookkeeper's
 `record_changes` shape (SPEC.md section 10) plus an `effects` array of the

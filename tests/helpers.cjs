@@ -35,6 +35,8 @@ function suite(name) {
                before the page's scripts run, on every load and reload. open({ story: 'default' })
                leaves the page's own default (tests/wave41-hollow.test.cjs). */
             if (opts.story !== 'default') await context.addInitScript(id => { window.NOVATRIA_DEFAULT_STORY = id; }, opts.story || 'low-water');
+            // Wave 42: open({ noGl: true }) asks for the plain plate where a plate's town would be drawn lit with WebGL.
+            if (opts.noGl) await context.addInitScript(() => { window.NOVATRIA_NO_GL = true; });
             await context.route('**/*', opts.route || (route => {
               const u = route.request().url();
               return /^(file|blob|data):/.test(u) ? route.continue() : route.abort();

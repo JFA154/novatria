@@ -10,8 +10,14 @@
    needs: water, rock, ash, deadwood and paved ground, walls, stairs,
    tunnels and canals, gatehouses and lamp posts that glow at night,
    the town drawn house by house (world.map.fabric: the Hollow's plan
-   generated with SettleMaker, offline, and only its geometry kept),
-   district names along an arc, and ash drifting over the whole map.
+   generated with SettleMaker, offline, and only its geometry kept).
+   Wave 42: the Hollow's map is a plate (world.map.style). Where WebGL is
+   to be had its town is drawn lit: one world under the day's light (the
+   crater's wall as rock, every house with its roof, shadows, lamplight and
+   lit windows after dark, the ward on the spire), from straight above in
+   2D under the map's names and to turn in 3D. Without WebGL (open({ noGl:
+   true })) it is the plain plate: one drawing in one ink, pale on black
+   after dark. District names run along an arc; ash drifts over the map.
    The other suites pin Low Water (tests/helpers.cjs); these open the page
    with its own default (open({ story: 'default' })).
    Run with: node tests/run.cjs wave41 */
@@ -124,8 +130,8 @@ s.test('a save of the Hollow loads back into the Hollow (the shipped pack by its
   assert.deepEqual(back, { town: 'The Hollow', same: true });
 });
 
-s.test('the Hollow\'s map is the crater: the ring of districts named along arcs, the Black Mere, rock, ash, deadwood and paved squares, walls, the Old Stair, tunnels, gatehouses and lamp posts, each place drawn as what it is, and ash drifting over it all', async h => {
-  const page = await h.open({ viewport: LAPTOP, story: 'default' });
+s.test('without WebGL the Hollow\'s map is a plate in one ink: the crater a hatched ring that throws its shadow, the mere one dark shape, the town a plan of solid buildings by district, walls as lines with a dot at each turn, gates and lamps, the districts named round the rim; nothing of the inked map is drawn', async h => {
+  const page = await h.open({ viewport: LAPTOP, story: 'default', noGl: true });
   await startDefault(page);
   await page.evaluate(() => { Game.UI.openPanel('places'); Game.UI.toggleMapView(); });
   await page.waitForSelector('.map.expanded .map-svg');
@@ -134,77 +140,162 @@ s.test('the Hollow\'s map is the crater: the ring of districts named along arcs,
     const svg = map.querySelector('.map-svg');
     const n = sel => svg.querySelectorAll(sel).length;
     const glyph = id => { const g = svg.querySelector(`.map-place[data-loc="${id}"]`); return g ? g.dataset.glyph : null; };
+    const F = Game.Pack.selected().world.map.fabric;
     return {
-      zones: n('.map-zone'), arcs: [...svg.querySelectorAll('.map-zone-label textPath')].map(t => t.textContent).sort(),
-      water: n('.ml-water'), flags: n('.mt-flags'), dead: n('.mt-dead'), cliffShade: n('.mt-cliff-shadow'),
-      wall: n('.mw-wall'), merlons: n('.mw-merlon'), stair: n('.mw-stair'), treads: n('.mw-tread'), tunnel: n('.mw-tunnel'),
-      gates: n('.mark-gate'), lamps: n('.mark-lamp'), places: n('.map-place'),
+      style: svg.dataset.style, lit: svg.dataset.lit, views: map.querySelectorAll('.map-view-btn').length, base: svg.querySelector('.map-base').getAttribute('class'),
+      rim: n('.pl-crag-rim'), hatch: n('.pl-hatch'), cast: n('.pl-crag-cast'), rings: n('.pl-crag-ring'), water: n('.pl-water'),
+      walls: n('.pl-wall'), townWall: n('.pl-wall-town'), towers: n('.pl-tower'), stair: n('.pl-stair-bed'), tunnel: n('.pl-tunnel'), gates: n('.mark-gate'), lamps: n('.mark-lamp'),
+      arcs: [...svg.querySelectorAll('.map-zone-label textPath')].map(t => t.textContent).sort(), zones: n('.map-zone'),
+      footprints: F.buildings.reduce((t, b) => t + (b.d.match(/M/g) || []).length, 0), groups: n('.mf-b'), zoned: n('.mf-b[data-zone]'), here: n('.mf-b.here'), fabricNodes: n('.map-fabric *'),
+      places: n('.map-place'), masses: n('.pt-mass'), star: n('.pt-ward-star'),
       glyphs: ['loc_spire', 'loc_great_forge', 'loc_glassworks', 'loc_pithead', 'loc_seed_hall', 'loc_library', 'loc_night_market', 'loc_cinder'].map(glyph),
-      weather: map.querySelector('.map-canvas').dataset.weather, drift: !!map.querySelector('.map-weather'),
-      title: map.querySelector('#map-title').textContent
+      old: n('.map-plot, .map-shadow, .map-compass, .map-cartouche, .mw-merlon, .mt-tuft, .b-wall, .mk-stone'),
+      weather: map.querySelector('.map-canvas').dataset.weather, inSave: JSON.parse(JSON.stringify(Game.State.town)).map.fabric === undefined,
+      title: [...svg.querySelectorAll('.pl-t-name')].map(t => t.textContent)
     };
   });
+  assert.equal(m.style, 'plate');
+  assert.equal(m.lit, '0');
+  assert.equal(m.views, 0, 'no 3D without WebGL');
+  assert.match(m.base, /pl-base/);
+  assert.ok(m.rim >= 1 && m.hatch === 2 && m.cast === 5 && m.rings === 3 && m.water === 1, 'the crater and the mere: ' + JSON.stringify(m));
+  assert.ok(m.walls >= 2 && m.townWall === 1 && m.towers === 1 && m.stair === 1 && m.tunnel >= 1 && m.gates >= 4 && m.lamps >= 4, 'walls, gates, lamps: ' + JSON.stringify(m));
   assert.equal(m.zones, 7);
-  assert.deepEqual(m.arcs, ['The Cisterns', 'The Delvings', 'The Kilns', 'The Lanterns', 'The Scree', 'The Terraces'], 'every district round the Spire named along its arc (the Spire\'s own name sits in its middle)');
-  assert.ok(m.water >= 1 && m.flags >= 1 && m.dead >= 1 && m.cliffShade >= 1, 'water, flagstones, deadwood, the cliff\'s shadow: ' + JSON.stringify(m));
-  assert.ok(m.wall >= 1 && m.merlons >= 1 && m.stair >= 1 && m.treads >= 1 && m.tunnel >= 1, 'walls, the stair and tunnels: ' + JSON.stringify(m));
-  assert.ok(m.gates >= 4 && m.lamps >= 4, 'gatehouses and lamps: ' + JSON.stringify(m));
+  assert.deepEqual(m.arcs, ['The Cisterns', 'The Delvings', 'The Kilns', 'The Lanterns', 'The Scree', 'The Terraces'], 'the districts round the Spire, named round the rim');
+  assert.ok(m.footprints > 900, 'over nine hundred buildings: ' + m.footprints);
+  assert.equal(m.zoned, m.groups, 'every group of buildings knows its district');
+  assert.ok(m.fabricNodes < 60, 'batched: ' + m.fabricNodes + ' nodes for the whole town');
   assert.equal(m.places, 25, 'every known place in town (the Ward Chamber is not known yet)');
+  assert.ok(m.masses >= 22 && m.star === 1, 'each place its plan in the second ink; the ward its star');
   assert.deepEqual(m.glyphs, ['spire', 'forge', 'glassworks', 'mine', 'temple', 'library', 'market', 'tavern']);
-  assert.deepEqual([m.weather, m.drift], ['ash', true]);
-  assert.equal(m.title, 'Map of The Hollow');
+  assert.equal(m.old, 0, 'nothing of the inked map');
+  assert.equal(m.weather, 'ash');
+  assert.equal(m.inSave, true, 'the fabric is drawing: it stays in the pack');
+  assert.deepEqual(m.title, ['The Hollow']);
 });
 
-s.test('the Hollow is drawn house by house: the built ground, yards, a park with trees, the streets, a thousand footprints by kind with their shadows and roof ridges, all batched into a few paths, and the district washes laid over them faint; the fabric stays in the pack, never in a save', async h => {
+s.test('the plain plate, two inks: under the parchment theme the plate is dark ink on bone paper by day and pale ink on black after dark, when the lamps glow and windows are lit; under the dark theme it is always pale on black', async h => {
+  const page = await h.open({ viewport: LAPTOP, story: 'default', noGl: true });
+  await startDefault(page);
+  const read = () => page.evaluate(() => {
+    const svg = document.querySelector('.map.expanded .map-svg');
+    const lum = c => { const v = c.match(/[\d.]+/g).map(Number); return (v[0] * 299 + v[1] * 587 + v[2] * 114) / 1000; };
+    const win = svg.querySelector('.mf-lights');
+    return { phase: svg.dataset.phase, paper: lum(getComputedStyle(svg.querySelector('.pl-paper')).fill), ink: lum(getComputedStyle(svg.querySelector('.mf-b')).fill), glow: getComputedStyle(svg.querySelector('.map-glows circle')).opacity,
+      windows: win ? (win.getAttribute('d').match(/M/g) || []).length : 0, winLit: win ? getComputedStyle(win).opacity : null, night: getComputedStyle(svg.querySelector('.map-night')).display, overflow: document.documentElement.scrollWidth > innerWidth };
+  });
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'parchment'; Game.UI.openPanel('places'); Game.UI.toggleMapView(); });
+  await page.waitForSelector('.map.expanded .map-svg');
+  const day = await read();
+  assert.ok(day.paper > 180 && day.ink < 60, 'by day, dark ink on bone paper: ' + JSON.stringify(day));
+  assert.equal(day.glow, '0');
+  await page.evaluate(() => { Game.UI.toggleMapView(); while (Game.state.time.phase !== 'night') Game.State.apply({ advanceTime: 'long' }); Game.UI.toggleMapView(); });
+  await page.waitForFunction(() => { const v = document.querySelector('.map.expanded .map-svg'); return v && v.dataset.phase === 'night'; });
+  const night = await read();
+  assert.ok(night.paper < 40 && night.ink > 180, 'after dark, pale ink on black: ' + JSON.stringify(night));
+  assert.equal(night.glow, '1');
+  assert.ok(night.windows > 30 && night.winLit === '1', 'windows lit across the town');
+  assert.equal(night.night, 'none', 'no blue veil over a plate: its own inks turn');
+  assert.equal(night.overflow, false);
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  const dark = await read();
+  assert.ok(dark.paper < 40 && dark.ink > 180, 'the dark theme: ' + JSON.stringify(dark));
+});
+
+s.test('where WebGL is to be had the plate\'s town is drawn lit: a kept canvas under the map\'s SVG shows the town as a world under the day\'s light, and the SVG keeps only what lies over it (the districts to point at, their names round the rim, the title, a pin and a name for each place); the picture is brighter by day than after dark, and zoomed in the canvas stays the size of the view', async h => {
   const page = await h.open({ viewport: LAPTOP, story: 'default' });
   await startDefault(page);
   await page.evaluate(() => { Game.UI.openPanel('places'); Game.UI.toggleMapView(); });
   await page.waitForSelector('.map.expanded .map-svg');
-  const r = await page.evaluate(() => {
-    const svg = document.querySelector('.map.expanded .map-svg');
+  if (!(await page.evaluate(() => Game.UI.mapLit.on))) {
+    // No WebGL in this browser: the plain plate, and nothing more to check here.
+    assert.equal(await page.evaluate(() => document.querySelector('.map.expanded .map-svg').dataset.lit), '0');
+    return;
+  }
+  await page.waitForFunction(() => { const c = document.querySelector('.map.expanded .map-canvas > canvas.mw-canvas'); return c && c.width > 100; });
+  const m = await page.evaluate(() => {
+    const map = document.querySelector('.map.expanded');
+    const svg = map.querySelector('.map-svg');
+    const c = map.querySelector('.map-canvas > canvas.mw-canvas');
     const n = sel => svg.querySelectorAll(sel).length;
-    const F = Game.Pack.selected().world.map.fabric;
-    const footprints = F.buildings.reduce((t, b) => t + (b.d.match(/M/g) || []).length, 0);
-    const kinds = [...svg.querySelectorAll('.mf-b')].map(p => p.getAttribute('class').replace('mf-b mf-b-', '')).sort();
-    const base = svg.querySelector('.map-base');
-    const order = [...base.children].map(c => c.getAttribute('class')).filter(c => ['map-fabric', 'map-zones'].includes(c));
-    const zone = svg.querySelector('.map-zone');
     return {
-      footprints, kinds, blocks: n('.mf-block'), yards: n('.mf-yard'), parks: n('.mf-park'), streets: n('.mf-street'), shadow: n('.mf-shadow'), ridges: n('.mf-ridge'), trees: n('.mf-tree'),
-      fabricNodes: n('.map-fabric *'), hasFabric: base.classList.contains('has-fabric'), order, wash: +getComputedStyle(zone).fillOpacity,
-      inSave: JSON.parse(JSON.stringify(Game.State.town)).map.fabric === undefined
+      lit: svg.dataset.lit, host: map.querySelector('.map-canvas').dataset.lit, first: map.querySelector('.map-canvas').firstElementChild === c, hidden: c.getAttribute('aria-hidden'),
+      size: [c.width, c.height], css: [c.offsetWidth, c.offsetHeight], view: [innerWidth, innerHeight],
+      drawn: n('.pl-paper, .mf-b, .pl-crag-rim, .pl-hatch, .pl-water, .pl-wall, .mark-gate, .mark-lamp, .pt-mass'),
+      zones: n('.map-zone'), arcs: [...svg.querySelectorAll('.map-zone-label textPath')].map(t => t.textContent).sort(), title: [...svg.querySelectorAll('.pl-t-name')].map(t => t.textContent), tunnel: n('.pl-tunnel'),
+      places: n('.map-place'), pins: n('.map-place .pl-pin'), here: n('.pl-here'), glyph: svg.querySelector('.map-place[data-loc="loc_great_forge"]').dataset.glyph,
+      views: [...map.querySelectorAll('.map-view-btn')].map(b => [b.textContent, b.getAttribute('aria-pressed')]), phase: [Game.UI.mapLit.phase, Game.state.time.phase],
+      roofs: Game.Pack.selected().world.map.areas.filter(a => a.kind === 'district').map(a => a.roofs).sort(), inSave: JSON.parse(JSON.stringify(Game.State.town)).map.fabric === undefined
     };
   });
-  assert.ok(r.footprints > 900, 'over nine hundred buildings: ' + r.footprints);
-  assert.deepEqual(r.kinds, ['civic', 'house', 'poor', 'rich', 'stall', 'temple', 'work']);
-  assert.deepEqual([r.blocks, r.yards, r.parks, r.shadow, r.ridges, r.trees], [1, 1, 1, 1, 1, 1]);
-  assert.ok(r.streets >= 2, 'streets by width');
-  assert.ok(r.fabricNodes < 30, 'batched: ' + r.fabricNodes + ' nodes for the whole town');
-  assert.equal(r.hasFabric, true);
-  assert.deepEqual(r.order, ['map-fabric', 'map-zones'], 'the district washes over the houses');
-  assert.ok(r.wash <= 0.06, 'and faint: ' + r.wash);
-  assert.equal(r.inSave, true, 'the fabric is drawing: it stays in the pack');
+  assert.deepEqual([m.lit, m.host, m.first, m.hidden], ['1', '1', true, 'true'], 'the canvas lies under the SVG: ' + JSON.stringify(m));
+  assert.ok(m.size[0] > 400 && m.size[1] > 300 && m.css[0] <= m.view[0] + 200 && m.css[1] <= m.view[1] + 200, 'the canvas is the view, no larger: ' + JSON.stringify(m));
+  assert.equal(m.drawn, 0, 'the picture carries the ground, the houses, the walls and the places\' buildings');
+  assert.equal(m.zones, 7);
+  assert.deepEqual(m.arcs, ['The Cisterns', 'The Delvings', 'The Kilns', 'The Lanterns', 'The Scree', 'The Terraces']);
+  assert.deepEqual(m.title, ['The Hollow']);
+  assert.ok(m.tunnel >= 1, 'what runs under the ground stays a drawn line');
+  assert.deepEqual([m.places, m.pins, m.here, m.glyph], [25, 25, 1, 'forge']);
+  assert.deepEqual(m.views, [['2D', 'true'], ['3D', 'false']]);
+  assert.equal(m.phase[0], m.phase[1], 'the light is the hour\'s');
+  assert.deepEqual(m.roofs, ['lead', 'pale', 'rust', 'shale', 'slate', 'thatch', 'tile'], 'each district its own roofs');
+  assert.equal(m.inSave, true);
+  // The picture: something is in it, and noon is brighter than night.
+  const read = phase => page.evaluate(ph => { while (Game.state.time.phase !== ph) Game.State.apply({ advanceTime: 'long' }); Game.UI.toggleMapView(); Game.UI.toggleMapView(); return Game.UI.mapLit.sample(); }, phase);
+  const day = await read('afternoon');
+  const night = await read('night');
+  assert.ok(day && day.hi - day.lo > 40, 'by day the picture has light and shade in it: ' + JSON.stringify(day));
+  assert.ok(night && night.mean < day.mean - 25 && night.hi - night.lo > 15, 'after dark it is darker, with lights in it: ' + JSON.stringify([day, night]));
+  // Zoomed in, the map's sheet grows and pans; the canvas stays the size of the view and is drawn for where it is.
+  await page.evaluate(() => { Game.UI.zoomMap(2, null); });
+  await page.waitForFunction(() => document.querySelector('.map.expanded .map-pan').dataset.zoom === '2');
+  await page.waitForTimeout(250);
+  const z = await page.evaluate(() => { const map = document.querySelector('.map.expanded'), c = map.querySelector('canvas.mw-canvas'), host = map.querySelector('.map-canvas'); return { host: host.offsetWidth, css: c.offsetWidth, left: parseFloat(c.style.left), view: innerWidth, kept: c.isConnected }; });
+  assert.ok(z.kept && z.host > z.view * 1.5 && z.css <= z.view + 200 && z.left > 0, 'zoomed: ' + JSON.stringify(z));
 });
 
-s.test('at night the Hollow\'s lamp posts glow, and a district\'s place lights its windows; nothing on the large map runs off the page at laptop size', async h => {
+s.test('the lit town has a second view, 3D: 2D and 3D in the map\'s bar; 3D puts the same canvas on a stage with every known place named over it, a name pressed asks "Go to ...?", a drag turns the town and the wheel comes nearer, and 2D brings the map back', async h => {
   const page = await h.open({ viewport: LAPTOP, story: 'default' });
   await startDefault(page);
-  await page.evaluate(() => { while (Game.state.time.phase !== 'night') Game.State.apply({ advanceTime: 'long' }); Game.UI.openPanel('places'); Game.UI.toggleMapView(); });
+  await page.evaluate(() => { Game.UI.openPanel('places'); Game.UI.toggleMapView(); });
   await page.waitForSelector('.map.expanded .map-svg');
+  if (!(await page.evaluate(() => Game.UI.mapLit.on))) {
+    assert.equal(await page.$('.map-view-btn'), null, 'no WebGL in this browser: the view is not offered');
+    return;
+  }
+  await page.evaluate(() => { window.__mw = document.querySelector('canvas.mw-canvas'); });
+  await page.click('.map-view-btn[data-view="3d"]');
+  await page.waitForSelector('.map.in-3d .map-3d > canvas.mw-canvas');
+  await page.waitForFunction(() => [...document.querySelectorAll('.m3-label')].every(b => /translate/.test(b.style.transform)));
   const r = await page.evaluate(() => {
-    const svg = document.querySelector('.map.expanded .map-svg');
-    const glows = [...svg.querySelectorAll('.map-glows circle')];
-    const win = svg.querySelector('.mf-lights');
-    return { phase: svg.dataset.phase, glows: glows.length, lit: getComputedStyle(glows[0]).opacity, windows: win ? (win.getAttribute('d').match(/M/g) || []).length : 0, winLit: win ? getComputedStyle(win).opacity : null,
-      overNight: win ? win.compareDocumentPosition(svg.querySelector('.map-night')) === Node.DOCUMENT_POSITION_PRECEDING : false, overflow: document.documentElement.scrollWidth > innerWidth };
+    const st = document.querySelector('.map-3d');
+    const c = st.querySelector('canvas');
+    return { labels: st.querySelectorAll('.m3-label').length, here: [...st.querySelectorAll('.m3-label[data-here="1"]')].map(b => b.textContent), size: [c.width > 100, c.height > 100], same: c === window.__mw,
+      sheet: getComputedStyle(document.querySelector('.map.expanded .map-pan')).display, pressed: [...document.querySelectorAll('.map-view-btn')].map(b => b.getAttribute('aria-pressed')), view3d: Game.UI.mapLit.view3d };
   });
-  assert.equal(r.phase, 'night');
-  assert.ok(r.windows > 30, 'windows lit across the town: ' + r.windows);
-  assert.equal(r.winLit, '1');
-  assert.equal(r.overNight, true, 'the lit windows are drawn over the night\'s shade');
-  assert.ok(r.glows >= 4, 'a glow for each lamp post');
-  assert.equal(r.lit, '1');
-  assert.equal(r.overflow, false);
+  assert.equal(r.labels, 25);
+  assert.deepEqual(r.here, ['Rockfall']);
+  assert.deepEqual(r.size, [true, true]);
+  assert.equal(r.same, true, 'one canvas for both views');
+  assert.equal(r.sheet, 'none', 'the map\'s sheet is put by while the town is turned');
+  assert.deepEqual(r.pressed, ['false', 'true']);
+  assert.equal(r.view3d, true);
+  // A drag turns it; the wheel comes nearer.
+  const before = await page.evaluate(() => ({ az: Game.UI.mapLit.goal.az, dist: Game.UI.mapLit.goal.dist }));
+  // (From a corner of the stage, where no name stands.)
+  const box = await page.evaluate(() => { const q = document.querySelector('.map-3d').getBoundingClientRect(); return { x: q.right - 200, y: q.top + 24 }; });
+  await page.mouse.move(box.x, box.y); await page.mouse.down(); await page.mouse.move(box.x + 120, box.y, { steps: 4 }); await page.mouse.up();
+  await page.mouse.wheel(0, -200);
+  const after = await page.evaluate(() => ({ az: Game.UI.mapLit.goal.az, dist: Game.UI.mapLit.goal.dist }));
+  assert.ok(Math.abs(after.az - before.az) > 0.3, 'turned: ' + JSON.stringify([before, after]));
+  assert.ok(after.dist < before.dist, 'nearer: ' + JSON.stringify([before, after]));
+  await page.evaluate(() => document.querySelector('.m3-label[data-loc="loc_kettle"]').click());
+  await page.waitForSelector('.m3-chip');
+  assert.match(await page.textContent('.m3-chip'), /^Go to Gall's Kettle\?$/);
+  assert.equal(await page.evaluate(() => window.__mw === document.querySelector('.map-3d > canvas.mw-canvas') && window.__mw.isConnected), true, 'the canvas is kept between renders');
+  await page.click('.map-view-btn[data-view="2d"]');
+  await page.waitForFunction(() => !document.querySelector('.map.in-3d'));
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.map.expanded .map-pan')).display !== 'none' && document.querySelector('.map.expanded .map-canvas > canvas.mw-canvas') === window.__mw), true, 'and back under the map');
 });
 
 s.test('the name check reads a story\'s own words: setting.locale.nameAllow and brandPhrases and the people offstage are names the content may use, and without them the same words are flagged', async h => {

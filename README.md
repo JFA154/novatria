@@ -70,27 +70,49 @@ test suites play: `tests/helpers.cjs` pins it for every page they open).
 Settings saved before wave 41 that still named Low Water, the old default,
 move to the Hollow once; choosing Lockett's Ferry again afterwards sticks.
 
-**The map** is a walled city drawn house by house, the way a D&D city map
-is: about a thousand building footprints with their shadows and roof ridges,
-streets and lanes, yards, a park of trees, paved squares and the city wall,
-inside the crater's black cliff and its scree ring, with deadwood on the rim
-and ash drifting over the sheet (still, with reduced motion). The seven
-districts are walled off from one another, with a gatehouse where a main
-street crosses, and are named around the crater wall; each place stands on
-its own plot as a drawing of what it is (the Spire with its violet ward, the
-forges, the glassworks cone, the mine headframes, the Night Market's
-awnings), lamp posts glow at lamplighting, and after dark windows light all
-over town. The city plan was generated with
+**The map** is the town itself, lit. Where the browser has WebGL (nearly
+every one does) the Hollow is drawn as a world under the day's light: the
+crater's wall stands as banded rock three times the height of its houses,
+about a thousand houses have walls and pitched roofs in their district's own
+stuff (slate in the Lanterns, fired tile in the Kilns, thatch on the
+Terraces, rusted tin in the Scree), each place a player can go is a building
+of its own kind with a red roof (the forge's stacks, the glassworks' kiln,
+the pithead frames, the Night Market's awnings), the Black Mere is water,
+and the Spire stands over all of it with the violet ward at its top. One sun
+casts every shadow, and it moves with the story's clock: morning light comes
+in low over the rim, by afternoon half the floor is in the wall's shade, at
+evening the far wall burns orange while the town below is already lighting
+its windows, and at night there is no sun at all, only lamps (most in the
+richer streets), windows and the ward.
+
+The map has two views of that one world. **2D** is the town from straight
+above, under the map's names: the districts written round the rim, a pin
+and a name for every place you know, the dotted ways from where you stand,
+zoom and drag as before. **3D** (on the expanded map) comes down from above
+and lets you turn the town (drag), come nearer (wheel, pinch, + and -) and
+read it: each place's name stands over its building, a name pressed asks
+"Go to ...?" as the map does, a thin gold light marks where you are, ash
+falls through the hollow and the near wall sinks out of the way of the eye.
+It is drawn by hand with WebGL in the page (no libraries, no downloads): one
+mesh of about 270,000 points, a shadow map, lamplight painted onto the
+ground, bloom, and a soft focus in 3D. A slow machine gets a smaller
+picture and then a still one; with reduced motion it is still from the
+start. Without WebGL the map is the plain plate instead: the same plan in
+one ink (dark on bone paper by day, pale on black after dark), from above
+only.
+
+The city plan was generated with
 [SettleMaker](https://github.com/barrulus/settlemaker) 4.0.0 (a GPL-3.0
 TypeScript port of watabou's
 [TownGeneratorOS](https://github.com/watabou/TownGeneratorOS), the engine of
 the Medieval Fantasy City Generator), seed 21, population 6,000, with the
-Black Mere given as water, run offline; only its geometry ships, drawn in the
-game's own ink. The pieces are general map data, so any story can use them
-(`docs/CREATOR_GUIDE.md`): `world.map.fabric` (the town house by house:
-built ground, yards, parks, streets by width, footprints by kind, trees),
-area kinds `water`, `rock`, `ash`, `deadwood` and `paved`; way kinds `wall`,
-`stair`, `tunnel` and `canal`; mark kinds `gate` and `lamp`; a district's
+Black Mere given as water, run offline; only its geometry ships, and every
+wall, roof and light is the game's own. The pieces are general map data, so
+any story can use them (`docs/CREATOR_GUIDE.md`): `world.map.style` of
+`plate`, `world.map.fabric` (the town house by house: footprints by kind and
+district, and trees), a district's `roofs`, a cliff's `height`, area kinds
+`water`, `rock`, `ash`, `deadwood` and `paved`; way kinds `wall`, `stair`,
+`tunnel` and `canal`; mark kinds `gate` and `lamp`; a district's
 `label.path` to write its name along; and `weather` of ash, snow or rain.
 
 # One-Town Text RPG: Lockett's Ferry

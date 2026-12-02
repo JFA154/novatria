@@ -682,7 +682,7 @@ of each field is in [Examples, by path](#examples-by-path).
 
 <!-- Written by node tests/guide-doc.cjs from Pack.SCHEMA in index.html; do not edit by hand (tests/run.cjs runs it with --check). -->
 
-Every field of pack format 1: 478 fields in 121 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
+Every field of pack format 1: 477 fields in 120 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
 
 #### `packFormat`: Pack format
 
@@ -819,6 +819,8 @@ A section. The town: its places, people, factions and what is going on. Needs `n
 - `world.map.areas[].kind`: one of `district`, `woods`, `pines`, `fields`, `hills`, `cliff`, `marsh`, `yard`, `rock`, `water`, `ash`, `deadwood`, `paved`. **Kind**.
 - `world.map.areas[].d`: one line of text, up to 4,000 characters. **Outline**. An SVG path in map units ("M x,y L x,y ... Z"); a cliff's is an open line.
 - `world.map.areas[].note`: one line of text, up to 500 characters. **Note**. One line the player reads when they point at a district.
+- `world.map.areas[].height`: a number, 0 to 80. **Height**. A cliff on a plate map: how far its face runs down from the line (to the right of the way it is drawn), in map units. It is hatched, deepest where it is turned from the light, and a closed one that drops inward (a crater) casts its shadow on its floor. Where the town is drawn lit, the wall stands three times this high.
+- `world.map.areas[].roofs`: one of `slate`, `tile`, `lead`, `shale`, `rust`, `thatch`, `pale`. **Roofs**. A district on a plate map with a town on it: what its houses are roofed and walled with where the town is drawn lit (slate, tile, lead, shale, rust, thatch, pale). Left out, the district's name picks one.
 - `world.map.areas[].label`: a section.
 - `world.map.areas[].label.x`: a number. **x**.
 - `world.map.areas[].label.y`: a number. **y**.
@@ -837,19 +839,14 @@ A section. The town: its places, people, factions and what is going on. Needs `n
 - `world.map.marks[].rotate`: a number. **Rotate**.
 - `world.map.marks[].label`: one line of text, up to 500 characters. **Label**.
 - `world.map.weather`: one of `ash`, `snow`, `rain`. **Weather**. What falls over the whole map, drifting: ash, snow or rain. Left out: nothing falls.
-- `world.map.fabric`: a section. **The town house by house**. The town drawn house by house, as a city map is (traced, or made with a city generator): drawing only, as the rest of the map is; nothing in the story reads it.
-- `world.map.fabric.blocks`: one line of text, up to 400,000 characters. **Built ground**. The built-up blocks, as one SVG path of closed shapes: the ground the houses stand on; the gaps between them read as streets.
-- `world.map.fabric.yards`: one line of text, up to 400,000 characters. **Yards**. Yards and garden plots, as one SVG path of closed shapes.
-- `world.map.fabric.parks`: one line of text, up to 400,000 characters. **Parks**. Parks and commons, as one SVG path of closed shapes; trees stand in them.
-- `world.map.fabric.streets`: a list of records. **Streets**. Streets by width: each an SVG path of open lines, drawn as lanes over the built ground.
-- `world.map.fabric.streets[]`: one record.
-- `world.map.fabric.streets[].w`: a number, 0.2 to 12. **Width**.
-- `world.map.fabric.streets[].d`: one line of text, up to 400,000 characters. **Lines**.
-- `world.map.fabric.buildings`: a list of records. **Buildings**. Building footprints by kind (house, rich, poor, work, civic, temple, stall): each an SVG path of closed shapes, drawn from above with a shadow.
+- `world.map.style`: one of `ink`, `plate`. **Style**. How the map is drawn: ink (the default: inked on parchment, each place drawn standing) or plate (with a town on it, fabric, and WebGL to be had: the town as a world under the day's light, from above in 2D and to turn in 3D; without, an engraver's plate in one ink, seen from straight above: the town a plan of solid buildings, the places a player can go in a second ink, pale lines on black after dark).
+- `world.map.fabric`: a section. **The town house by house**. The town drawn house by house, as a city plan is (traced, or made with a city generator): drawing only, as the rest of the map is; nothing in the story reads it.
+- `world.map.fabric.buildings`: a list of records. **Buildings**. Building footprints by kind (house, rich, poor, work, civic, temple, stall): each an SVG path of closed shapes, drawn solid in the map's ink; the streets are the paper left between them.
 - `world.map.fabric.buildings[]`: one record.
 - `world.map.fabric.buildings[].kind`: one of `house`, `rich`, `poor`, `work`, `civic`, `temple`, `stall`. **Kind**.
+- `world.map.fabric.buildings[].zone`: one line of text, up to 500 characters. **District**. The name of the district these stand in: they light up with it when it is pointed at.
 - `world.map.fabric.buildings[].d`: one line of text, up to 400,000 characters. **Footprints**.
-- `world.map.fabric.trees`: a list, each a number. **Trees**. Trees, as x, y pairs one after another.
+- `world.map.fabric.trees`: a list, each a number. **Trees**. Trees, as x, y pairs one after another: a park is a field of dots.
 - `world.locations`: a list of records. **Places**.
 - `world.locations[]`: one record.
 - `world.locations[].id`: an id starting `loc_`. **Id**.
@@ -1407,17 +1404,30 @@ The labels and help above say what most fields are. These need more:
   gatehouse) and `lamp` (glows at evening and night); a district's
   `label.path` writes its name along a line (round a crater's rim); and
   `weather` drifts ash, snow or rain over the whole sheet.
-  **`fabric` draws the town house by house**, as a D&D city map does:
-  `blocks` (the built ground), `yards`, `parks`, `streets` (each `{ w, d }`,
-  a width and its lines), `buildings` (each `{ kind, d }`: `house`, `rich`,
-  `poor`, `work`, `civic`, `temple` or `stall`) and `trees` (x, y pairs).
-  Each is one SVG path of many shapes, so a thousand houses stay quick.
-  Trace them from a plan, or generate them: the Hollow's are a SettleMaker
-  city (a GPL-3.0 port of watabou's TownGeneratorOS, run on your own
-  computer; its GeoJSON's buildings, streets, greens and wards, scaled into
-  your map's units). Leave plots clear where your places stand: a place's
-  drawing goes on top. Like the rest of the map it is drawing only and is
-  never copied into a save.
+  **`fabric` is the town house by house**: `buildings` (each
+  `{ kind, zone, d }`: `house`, `rich`, `poor`, `work`, `civic`, `temple`
+  or `stall`; the district's name; one SVG path of many closed footprints,
+  so a thousand houses stay quick) and `trees` (x, y pairs). Trace them
+  from a plan, or generate them: the Hollow's are a SettleMaker city (a
+  GPL-3.0 port of watabou's TownGeneratorOS, run on your own computer; its
+  GeoJSON's buildings and wards, scaled into your map's units). Leave plots
+  clear where your places stand.
+  **`style: "plate"`** draws the map as the Hollow's is. With a `fabric`,
+  and in a browser with WebGL, the town is drawn lit: a world under the
+  day's light (morning, afternoon, evening, night), from straight above in
+  2D and to turn in 3D. The houses stand as high as their kind, in their
+  district's stuff (an area's `roofs`: `slate`, `tile`, `lead`, `shale`,
+  `rust`, `thatch` or `pale`; left out, the district's name picks one); a
+  `cliff` area with a `height` stands three times that high (a closed one
+  is a crater); `water` is water; `wall` ways are walls with a tower at
+  each turn, `stair` ways climb the rock, `gate`, `lamp` and `boat` marks
+  are built; and each place is a building of its own kind by its `type`
+  (spire, court, fort, chamber, tavern, mine, rockfall, shanty, yard,
+  drain, pumphouse, weir, bathhouse, cistern, forge, glassworks, lamphall,
+  ashhall, library, market, granary, field, temple, office; anything else
+  a plain hall). Without WebGL, or without a `fabric`, a plate is one
+  drawing in one ink from above. Like the rest of the map it is drawing
+  only and is never copied into a save.
 - **`world.npcs[]`.** `presence` is `here` (scheduled, met in scenes),
   `away` (alive and elsewhere: `where` and `reach` say where and how) or
   `dead` (`died` and `buried`). A minor (under 18) is never a romance. The
