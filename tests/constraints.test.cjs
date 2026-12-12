@@ -13,7 +13,7 @@ const { suite, quickStart, sendText, ROOT, GAME_PATH, GAME_URL } = require('./he
 const s = suite('constraints');
 const FONT = /^https:\/\/fonts\.googleapis\.com\/css2\?family=Literata/;
 
-s.test('index.html is one self-contained file: inline CSS and classic scripts, one font link, no modules', async () => {
+s.test('index.html uses inline CSS, classic scripts, one font link, local WebP art assets, and no modules', async () => {
   const html = fs.readFileSync(GAME_PATH, 'utf8');
   const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]);
   assert.equal(links.length, 1, 'one <link>: ' + links.join(' '));
@@ -26,7 +26,10 @@ s.test('index.html is one self-contained file: inline CSS and classic scripts, o
   // own because a script element cannot nest; only scripts with no attributes are code.
   const PACK_ATTRS = /^type="application\/json" id="pack-[a-z0-9-]+"$/;
   assert.deepEqual(scripts.filter(a => a !== '' && !PACK_ATTRS.test(a)), [], 'no src, type="module" or other attributes on <script>');
-  for (const tag of ['iframe', 'img', 'video', 'audio', 'object', 'embed', 'base']) assert.ok(!new RegExp(`<${tag}\\b`, 'i').test(html), 'no <' + tag + '>');
+  for (const tag of ['iframe', 'video', 'audio', 'object', 'embed', 'base']) assert.ok(!new RegExp(`<${tag}\\b`, 'i').test(html), 'no <' + tag + '>');
+  const assetRefs = [...new Set([...html.matchAll(/assets\/[a-z0-9_/-]+\.webp/gi)].map(m => m[0]))];
+  assert.ok(assetRefs.length >= 10, 'references local WebP art assets');
+  for (const rel of assetRefs) assert.ok(fs.existsSync(path.join(ROOT, rel)), 'asset exists on disk: ' + rel);
   const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   // The pack's JSON is excluded from the code scan below (its prose is story, not code), and nothing in it may end the element early.
   const packs = blocks.filter(m => PACK_ATTRS.test(m[1].trim()));
