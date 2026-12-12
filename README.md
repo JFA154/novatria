@@ -1778,6 +1778,21 @@ quoting the sentence each value came from, and invents nothing.
   `packs/starport.json`, a second, smaller story (credits after the number,
   a security chief for the law, a brig), shipped as a file to import so the
   page stays its size.
+- **A title picture.** A pack can carry one picture (`meta.cover`: an
+  image embedded in the pack and a line saying what it shows), and the
+  title screen shows it in a frame 13 wide by 6 high, laid on the page's
+  own paper: a band over the story's name on a phone (it gives way on a
+  short screen, so the buttons stay above the fold), beside the buttons on
+  a laptop, on a lamp-lit sheet under the dark theme. Lockett's Ferry has
+  the old bridge in ink and wash, from the bank at the town end (the owner:
+  "I want to try to use gemini for graphics"; drawn with Gemini from the
+  town's own description, its paper made white so the page shows through
+  and its sign repainted to the five tons the bridge is posted at). A pack
+  without one shows none. `node tests/pack-cover.cjs picture.png` puts a
+  picture into `packs/low-water.json` and the page; the editor keeps a
+  pack's picture as it is and shows it on the JSON tab. A save in the
+  browser does not carry it; an exported file carries its whole story,
+  as it did.
 - **Sharing is by file only.** Export opens a share sheet (Download, Share,
   Copy JSON); import cleans and checks every pack first and refuses one with
   an error, naming where. A pack never holds a key or a save, and there is

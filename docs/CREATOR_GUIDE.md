@@ -126,6 +126,16 @@ applied without their tap); **Your story, in your words** (`meta.storyText`,
 up to 40,000 characters, kept in the pack and never sent to the game's
 narrator), with the converter's card under it; and Problems.
 
+**A title picture** (`meta.cover`) is not in the forms: it is set in the
+pack's JSON, and the editor keeps it as it is. `image` is the picture
+itself as a data: URI of a WebP, JPEG or PNG (up to 300,000 characters,
+about 220 KB; 1300 by 600 at about 100 KB is plenty) and `alt` one line
+saying what it shows. The title screen shows it 13 wide by 6 high, cut
+from the middle if it is another shape, and lays it on the page's own
+paper, so white in the picture is the page: a drawing on white paper sits
+on the parchment as if inked there. Nothing but an embedded image is ever
+shown (an address on the web is refused by the check and by the page).
+
 **World** has its own strip of lists:
 
 - **Town**: the town's name, setting (the paragraph the narrator reads every
@@ -672,7 +682,7 @@ of each field is in [Examples, by path](#examples-by-path).
 
 <!-- Written by node tests/guide-doc.cjs from Pack.SCHEMA in index.html; do not edit by hand (tests/run.cjs runs it with --check). -->
 
-Every field of pack format 1: 468 fields in 118 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
+Every field of pack format 1: 470 fields in 119 sections and records, in the order the editor shows them. In a path, `[]` is any entry of a list and `{}` any value of a map. Each entry gives the path, what it takes, the editor's label in bold and its help. Every section and record may also carry `notes` (text, up to 600 characters): a remark for you and other authors, shown in the editor and never sent to a prompt. "Not in the forms" marks what the editor shows only on the JSON tab; "read-only" what it shows and never lets you type over.
 
 #### `packFormat`: Pack format
 
@@ -694,6 +704,9 @@ A section. What the story card, the title screen and New game show. Needs `id`, 
 - `meta.language`: one line of text, up to 500 characters. **Language**. The language the story is written in, as a short code such as en.
 - `meta.lints`: a list, each one line of text, up to 500 characters. **Lint sets**. Extra checks for this story (the built-in story uses lockett-house). Leave it empty unless you want one.
 - `meta.minGameVersion`: one line of text, up to 500 characters. **Needs game version**. The oldest game version this story needs. Leave it empty for any.
+- `meta.cover`: a section. **Title picture**. The picture on the title screen, over the story's name. It is shown 13 wide by 6 high and laid on the page's own paper, so white in the picture is the page. Set in the pack file; the editor keeps it as it is. (not in the forms)
+- `meta.cover.image`: one line of text, up to 300,000 characters, in the form `^data:image/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$`. **Picture**. The picture itself, written into the pack as a data: URI of a WebP, JPEG or PNG (it starts "data:image/webp;base64,"). About 1300 by 600 and 100 KB is plenty. (not in the forms)
+- `meta.cover.alt`: one line of text, up to 500 characters. **What it shows**. One line for a player who cannot see the picture. (not in the forms)
 
 #### `setting`: Setting
 
@@ -1506,7 +1519,11 @@ Every pack starts with the format it is written in.
   "rating": "adult",
   "contentWarnings": ["sex", "violence", "drug deaths", "drug dealing", "smuggling", "blackmail"],
   "tags": ["modern", "small town", "crime", "river"],
-  "lints": ["lockett-house"]
+  "lints": ["lockett-house"],
+  "cover": {
+    "image": "data:image/webp;base64,UklGRi7YAQBXRUJQVlA4WAoAA…",
+    "alt": "An ink and wash drawing of the old green steel truss bridge over the Lusk River, seen from the muddy bank at the town end…"
+  }
 }
 ```
 

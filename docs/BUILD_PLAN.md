@@ -383,6 +383,24 @@ field) and the top bar's Map button open and close it. A save of the
 built-in town from before the drawn map borrows the built-in pack's
 drawing (it is drawing only; the story never reads it).
 
+Wave 41 (the title picture; the owner: "I want to try to use gemini for graphics", "so we can put in the project now"): a pack may carry one picture, `meta.cover = { image, alt }`, where
+`image` is a data: URI of a WebP, JPEG or PNG (`Pack.COVER_MAX`, 300,000
+characters) and `alt` says what it shows. `Pack.cover(pack)` returns it
+only when it is an embedded image, and `UI.renderTitle` puts nothing else
+in the picture's `src` (the page's `img-src` is `data: blob:` as it was).
+The title shows it in a 13:6 frame, multiplied onto `--art-paper` (the
+page under parchment, a lamp-lit sheet under the dark theme): a band over
+the name below 900px wide (not shown when the window is under 720px high,
+so the buttons stay above the fold), and from 900px beside the buttons,
+level with New game and no taller than the five of them, running on past
+the column. The picture is in `meta`, which no save in the browser
+carries (a save names its pack by id and hash) and the story checks never
+read; an exported file carries the whole pack as before. Low Water's is
+the old bridge in ink and wash, made with Gemini; `tests/pack-cover.cjs`
+cuts a picture to the frame, writes it into the pack as a 1300 by 600
+WebP and inlines the pack again. The editor keeps it and shows it on the
+JSON tab only.
+
 The ways between places come from `exits` (one per connected pair, a gentle
 curve toward open space, never into the river): drawn as roads in a town
 without `ways`, else as a red dotted path from where the player is (and an
