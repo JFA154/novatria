@@ -1790,7 +1790,8 @@ quoting the sentence each value came from, and invents nothing.
   and its sign repainted to the five tons the bridge is posted at). A pack
   without one shows none. `node tests/pack-cover.cjs picture.png` puts a
   picture into `packs/low-water.json` and the page; the editor keeps a
-  pack's picture as it is and shows it on the JSON tab. A save in the
+  pack's picture as it is, and its JSON tab shows how the picture starts
+  and its size (Copy JSON and Download .json give all of it). A save in the
   browser does not carry it; an exported file carries its whole story,
   as it did.
 - **Sharing is by file only.** Export opens a share sheet (Download, Share,

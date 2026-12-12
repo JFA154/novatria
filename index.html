@@ -319,13 +319,16 @@ textarea.input.intimate-direction { min-height: 9em; resize: vertical; line-heig
 .title-name:focus { outline: none; }
 .title-tagline { font-family: var(--read-font); font-size: calc(var(--read-size) + 1px); line-height: 1.45; margin: 0; max-width: 30em; }
 /* The story's title picture (meta.cover), in a frame 13 wide by 6 high so
-   the page never moves when it arrives. It is multiplied onto the paper
-   under it, so white in the picture is the page. On a phone it is a band
+   the page never moves when it arrives. It is the frame's own background
+   (this page has no img element, by rule), multiplied onto the paper under
+   it, so white in the picture is the page. On a phone it is a band
    over the name, and it gives way on a short screen so the buttons stay
    above the fold; on a wide screen it sits beside the buttons and runs on
    past the column towards the edge, never taller than the five buttons. */
-.title-art { order: -1; margin: 0 0 16px; background: var(--art-paper); border-radius: var(--radius); overflow: hidden; }
-.title-art img { display: block; width: 100%; height: auto; aspect-ratio: 13 / 6; object-fit: cover; mix-blend-mode: multiply; }
+.title-art {
+  order: -1; margin: 0 0 16px; aspect-ratio: 13 / 6; border-radius: var(--radius);
+  background: var(--art-paper) center / cover no-repeat; background-blend-mode: multiply;
+}
 @media (max-height: 719px) and (max-width: 899px) { .title-art { display: none; } }
 @media (min-width: 900px) {
   .title-wrap.has-art { display: grid; grid-template-columns: 320px minmax(0, 1fr); column-gap: 28px; align-content: center; }
@@ -2328,7 +2331,7 @@ details.people-group[open] > summary::after { transform: rotate(-135deg); }
         <h1 id="title-name" class="title-name" tabindex="-1">Novatria</h1>
         <p id="title-tagline" class="title-tagline"></p>
         <!-- The story pack's title picture (meta.cover), when it has one (UI.renderTitle). -->
-        <figure class="title-art" id="title-art" hidden><img id="title-art-img" alt="" decoding="async" width="1300" height="600"></figure>
+        <div class="title-art" id="title-art" hidden></div>
         <div class="menu-list" id="menu-list">
           <button type="button" class="btn primary" id="btn-new">New game</button>
           <!-- With an autosave, this group comes first and Continue is the primary button (UI.renderTitle). -->
@@ -10991,7 +10994,7 @@ const Pack = (() => {
   /* A story's title picture is one image embedded in the pack: a data: URI
      of a WebP, JPEG or PNG. The page's content security policy shows
      embedded images and no others, and nothing else is ever put in the
-     picture's src. It lives in meta, which a save in this browser does
+     frame that shows it. It lives in meta, which a save in this browser does
      not carry (it names its pack by id and hash); an exported file carries
      its whole story, the picture with it, and so does a save of an added
      story on a device that cannot keep the Library, which is why the cap
@@ -41942,7 +41945,7 @@ const UI = (() => {
   let sheetOpener = null;
 
   function camel(id) { return id.replace(/-([a-z])/g, (m, c) => c.toUpperCase()); }
-  const IDS = ['scene', 'app', 'banner', 'banner-text', 'banner-close', 'title-name', 'title-tagline', 'title-art', 'title-art-img', 'title-setting', 'title-setting-more', 'title-more', 'btn-new', 'btn-continue', 'btn-load',
+  const IDS = ['scene', 'app', 'banner', 'banner-text', 'banner-close', 'title-name', 'title-tagline', 'title-art', 'title-setting', 'title-setting-more', 'title-more', 'btn-new', 'btn-continue', 'btn-load',
     'btn-settings', 'btn-theme', 'title-mode', 'title-mode-text', 'title-mode-act', 'continue-sub', 'title-broken', 'title-broken-text', 'btn-broken-download',
     'create-scroll', 'create-form-view', 'create-summary-view', 'create-mode-view', 'create-steps', 'cr-count', 'cr-random', 'summary-title', 'create-title', 'mode-title',
     'choose-claude', 'choose-demo', 'mode-key', 'mode-key-input', 'mode-remember', 'mode-key-err', 'mode-key-go', 'mode-cancel',
@@ -42625,9 +42628,11 @@ const UI = (() => {
     const cover = Pack.cover(pack);
     if ((cover ? cover.image : '') !== coverShown) {
       coverShown = cover ? cover.image : '';
-      if (cover) d.titleArtImg.src = cover.image; else d.titleArtImg.removeAttribute('src');
+      d.titleArt.style.backgroundImage = cover ? `url("${cover.image}")` : '';
     }
-    d.titleArtImg.alt = cover ? cover.alt : '';
+    // Said as a picture when the pack says what it shows; else it is decoration and is passed over.
+    if (cover && cover.alt) { d.titleArt.setAttribute('role', 'img'); d.titleArt.setAttribute('aria-label', cover.alt); d.titleArt.removeAttribute('aria-hidden'); }
+    else { d.titleArt.removeAttribute('role'); d.titleArt.removeAttribute('aria-label'); d.titleArt.setAttribute('aria-hidden', 'true'); }
     d.titleArt.hidden = !cover;
     d.titleArt.parentNode.classList.toggle('has-art', !!cover);
     document.title = t.name;
@@ -53200,6 +53205,11 @@ const Creator = (() => {
      slow to draw on a phone and nobody reads it there. */
   const JSON_FULL = 400 * 1024;
   const JSON_HEAD = 200;
+  /* A picture in the pack (meta.cover.image) is one line some hundred
+     thousand letters long: the view shows how it starts and how big it is,
+     and the file counted for the cut is the file as shown. */
+  const JSON_PICTURE = /("data:image\/[a-z]+;base64,[A-Za-z0-9+\/]{24})([A-Za-z0-9+\/=]{400,})"/g;
+  function jsonShown(text) { return text.replace(JSON_PICTURE, (m, head, rest) => `${head}… (a picture, ${kb(head.length + rest.length - 1)}; Copy JSON and Download .json give all of it)"`); }
   function renderJson() {
     const pre = el('pre', { class: 'cr-pre', id: 'creator-json', tabindex: '0', 'aria-label': 'The story pack as JSON' });
     const sec = el('section', { class: 'cr-section cr-json' },
@@ -53225,8 +53235,9 @@ const Creator = (() => {
     const text = Pack.format(state.draft);
     const bytes = byteLength(text);
     const lines = text.split('\n').length - 1;
-    const cut = bytes > JSON_FULL;
-    view.textContent = cut ? text.split('\n').slice(0, JSON_HEAD).join('\n') + '\n' : text;
+    const shown = jsonShown(text);
+    const cut = byteLength(shown) > JSON_FULL;
+    view.textContent = cut ? shown.split('\n').slice(0, JSON_HEAD).join('\n') + '\n' : shown;
     const sec = view.closest('.cr-json');
     const stats = sec ? sec.querySelector('.cr-json-stats') : null;
     const note = sec ? sec.querySelector('.cr-json-cut') : null;

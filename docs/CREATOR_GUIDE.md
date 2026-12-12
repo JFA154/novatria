@@ -134,7 +134,9 @@ saying what it shows. The title screen shows it 13 wide by 6 high, cut
 from the middle if it is another shape, and lays it on the page's own
 paper, so white in the picture is the page: a drawing on white paper sits
 on the parchment as if inked there. Nothing but an embedded image is ever
-shown (an address on the web is refused by the check and by the page).
+shown (an address on the web is refused by the check and by the page). The
+JSON tab shows the picture by how it starts and its size; Copy JSON and
+Download .json give all of it.
 
 **World** has its own strip of lists:
 

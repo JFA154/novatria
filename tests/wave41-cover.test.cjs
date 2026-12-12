@@ -16,15 +16,20 @@ const { suite, quickStart, LAPTOP, PHONE } = require('./helpers.cjs');
 
 const s = suite('wave41-cover');
 
+/* The picture is the frame's own background (the page has no img element: tests/constraints.test.cjs), so what
+   is measured is the frame, and the picture's own size is read by loading the same data: URI. */
 const measure = page => page.evaluate(async () => {
-  const img = document.getElementById('title-art-img');
-  if (img.getAttribute('src')) await img.decode();
+  const frame = document.getElementById('title-art');
+  const url = (frame.style.backgroundImage.match(/^url\("(.*)"\)$/) || [])[1] || '';
+  const img = new Image();
+  if (url) { img.src = url; await img.decode(); }
   const box = id => { const r = document.getElementById(id).getBoundingClientRect(); return { left: Math.round(r.left), top: Math.round(r.top), right: Math.round(r.right), bottom: Math.round(r.bottom), width: Math.round(r.width), height: Math.round(r.height) }; };
   const seen = id => { const e = document.getElementById(id); const r = e.getBoundingClientRect(); return !e.closest('[hidden]') && r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight; };
   const art = document.getElementById('title-art');
   return {
-    hidden: art.hidden, shown: getComputedStyle(art).display !== 'none', src: (img.getAttribute('src') || '').slice(0, 23), alt: img.alt,
-    natural: [img.naturalWidth, img.naturalHeight], blend: getComputedStyle(img).mixBlendMode, paper: getComputedStyle(art).backgroundColor,
+    hidden: art.hidden, shown: getComputedStyle(art).display !== 'none', src: url.slice(0, 23), alt: art.getAttribute('aria-label') || '', role: art.getAttribute('role'),
+    natural: [img.naturalWidth, img.naturalHeight], blend: getComputedStyle(art).backgroundBlendMode, paper: getComputedStyle(art).backgroundColor,
+    imgs: document.querySelectorAll('img').length,
     art: box('title-art'), name: box('title-name'), menu: box('menu-list'), chip: box('title-mode'),
     controls: ['btn-new', 'btn-continue', 'btn-load', 'btn-settings', 'title-mode'].filter(id => !seen(id)),
     wide: document.documentElement.scrollWidth > window.innerWidth, hasArt: art.parentNode.classList.contains('has-art')
@@ -47,8 +52,10 @@ s.test('the title shows the pack\'s picture: Lockett\'s Ferry has the bridge, em
   assert.equal(t.hidden, false);
   assert.equal(t.src, 'data:image/webp;base64,');
   assert.equal(t.alt, pack.alt);
+  assert.equal(t.role, 'img', 'said as a picture, with what it shows');
   assert.deepEqual(t.natural, [1300, 600]);
   assert.equal(t.blend, 'multiply', 'it is laid on the paper under it');
+  assert.equal(t.imgs, 0, 'the page still has no img element');
 });
 
 s.test('on a laptop the picture sits beside the buttons, no taller than they are, and nothing is pushed below the fold; in the dark it lies on a sheet of paper, on parchment on the page itself', async h => {
@@ -105,8 +112,8 @@ s.test('a pack with no picture, or one that is not an embedded image, shows none
       edit(c.meta);
       P.setPreview(c);
       Game.UI.renderTitle();
-      const art = document.getElementById('title-art'), img = document.getElementById('title-art-img');
-      out[name] = { hidden: art.hidden, src: img.getAttribute('src'), alt: img.alt, hasArt: art.parentNode.classList.contains('has-art'), read: P.cover(c) };
+      const art = document.getElementById('title-art');
+      out[name] = { hidden: art.hidden, src: art.style.backgroundImage, alt: art.getAttribute('aria-label') || '', hasArt: art.parentNode.classList.contains('has-art'), read: P.cover(c) };
     };
     await show('none', m => { delete m.cover; });
     await show('remote', m => { m.cover.image = 'https://example.com/bridge.webp'; });
@@ -119,9 +126,9 @@ s.test('a pack with no picture, or one that is not an embedded image, shows none
     Game.UI.renderTitle();
     return out;
   });
-  for (const k of ['none', 'remote', 'svg', 'script', 'number', 'notObject']) assert.deepEqual(r[k], { hidden: true, src: null, alt: '', hasArt: false, read: null }, k);
+  for (const k of ['none', 'remote', 'svg', 'script', 'number', 'notObject']) assert.deepEqual(r[k], { hidden: true, src: '', alt: '', hasArt: false, read: null }, k);
   assert.equal(r.noAlt.hidden, false);
-  assert.equal(r.noAlt.alt, '', 'a picture with no line about it is shown with an empty alt');
+  assert.equal(r.noAlt.alt, '', 'a picture with no line about it is shown and passed over by a screen reader');
   const after = await measure(page);
   assert.equal(after.hidden, false, 'the built-in pack\'s picture is back');
   assert.deepEqual(after.art, before.art);

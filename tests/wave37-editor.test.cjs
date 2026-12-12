@@ -702,9 +702,12 @@ s.test('the JSON tab shows Pack.format of the draft with its line count and size
   await page.click('#creator-tab-json');
   const v = await page.evaluate(() => {
     const text = Game.Pack.format(Game.Creator.state.draft);
-    return { same: document.getElementById('creator-json').textContent === text, stats: document.querySelector('.cr-json-stats').textContent, lines: text.split('\n').length - 1, kb: Math.round(new TextEncoder().encode(text).length / 1024), cut: document.querySelector('.cr-json-cut').hidden };
+    // Wave 41: the pack's title picture (meta.cover.image) is shown by how it starts and its size; the counts are the whole file's.
+    const shown = text.replace(/("data:image\/[a-z]+;base64,[A-Za-z0-9+\/]{24})([A-Za-z0-9+\/=]{400,})"/g, (m, head, rest) => `${head}… (a picture, ${Math.round((head.length + rest.length - 1) / 1024)} KB; Copy JSON and Download .json give all of it)"`);
+    return { same: document.getElementById('creator-json').textContent === shown, picture: shown !== text, stats: document.querySelector('.cr-json-stats').textContent, lines: text.split('\n').length - 1, kb: Math.round(new TextEncoder().encode(text).length / 1024), cut: document.querySelector('.cr-json-cut').hidden };
   });
   assert.equal(v.same, true);
+  assert.equal(v.picture, true, 'the copy of Low Water has its picture');
   assert.equal(v.stats, `${v.lines.toLocaleString('en-US')} lines · ${v.kb} KB`);
   assert.equal(v.cut, true);
   assert.deepEqual(await page.$$eval('.cr-json-bar button', bs => bs.map(b => [b.id, b.textContent])), [['creator-json-copy', 'Copy JSON'], ['creator-json-download', 'Download .json'], ['creator-json-import', 'Import']]);
